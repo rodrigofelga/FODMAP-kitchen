@@ -23,7 +23,10 @@ Resume from here if a session stops. The research is in `docs/research/barcode-s
 - [x] Engine 1.0.1: fixes from real-product validation (guide-name fragments, alcohol-only lists, oil sources, purpose notes, granola contents)
 - [x] Real-product validation against live Open Food Facts — `docs/testing/product-scanner-validation.md`
 - [x] Docs (architecture, evidence, setup, testing), README, CHANGELOG, version 1.1.0
-- [ ] Commit, push, `npm run deploy`, production smoke test
+- [x] Commit `bae19ad`, push, `npm run deploy` (Cloudflare version `623afe0a-c2fd-4dcd-b97b-edb31b6c5ea0`, 13 Dec 2026), production smoke test (Worker endpoints, 56 browser tests against production, one live Open Food Facts lookup)
+
+## Rollback
+Previous version: `ad460b37-ed12-42ec-9230-795974e3b7da`. Roll back with `npx wrangler rollback ad460b37-ed12-42ec-9230-795974e3b7da`, or revert `bae19ad` and redeploy. The scanner database is separate, so a rollback leaves profiles, plans and lists untouched.
 
 ## Not done / follow-ups
 - Physical iPhone and Android camera testing has not been done (only desktop browsers with no camera, and mocked providers).
