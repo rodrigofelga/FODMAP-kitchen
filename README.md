@@ -6,9 +6,10 @@ A mobile-first, offline-capable Progressive Web App for following a low-FODMAP d
 - **Recipes** — 81 complete recipes (20 breakfast, 21 lunch, 20 dinner, 20 snacks), mostly Brazilian-style. Each has quantities, servings, timings, method, substitutions and an automatically computed dietary-suitability panel.
 - **Ingredient Matcher** — pick what you have; get ready-to-cook and near-match recipes, with missing items listed and reasons for every inclusion or exclusion.
 - **Meal Planner** — 7 days × breakfast, lunch, dinner and snack. Auto-generate a week, edit slots, keep several saved plans, and get a grocery list scaled to your household.
+- **Product scanner** (from the Food Guide) — scan a packaged product's barcode with the camera, type it, search by name, photograph the ingredient list (read on the device), or paste ingredients. Each ingredient is checked against the guide in English, Portuguese and French, and the product gets EAT, LIMIT, AVOID or a neutral CHECK when the evidence is insufficient. Other digestive triggers (caffeine, alcohol, carbonation, acidity, chilli, high fat) are listed separately. Includes history, favourites, grocery-list integration and a local-only food and symptom journal. Product data come from Open Food Facts. See `docs/architecture/product-scanner.md`.
 - **Settings** — household profiles, elimination/reintroduction phase, strict LIMIT handling, tolerated foods, excluded ingredients, diet filters, offline status, install, backup/restore and the dietary disclaimer.
 
-No accounts, no servers, no paid services: everything runs in the browser, and data is kept in IndexedDB on the device.
+No accounts and no paid services. Everything runs in the browser, and data is kept in IndexedDB on the device. The only network requests are barcode lookups and product searches (Open Food Facts, plus free identification fallbacks through the app's Worker) and the optional shared grocery list. Journal entries and label photos never leave the device.
 
 ## Dietary rules the app enforces
 
@@ -18,6 +19,7 @@ No accounts, no servers, no paid services: everything runs in the browser, and d
 | LIMIT / CHECK foods are never treated as safe: each one is shown with its per-serving amount | `evaluateRecipe` |
 | The recipe library contains no AVOID foods | `tests/unit/data.test.ts` |
 | LIMIT foods labelled "small portion" stay within conservative per-serving caps in our recipes (an editorial QA guard, not source data) | `tests/unit/data.test.ts` |
+| A scanned product is EAT only when its complete ingredient list is fully recognised and free of LIMIT/AVOID, uncertain and approximate matches; missing data gives CHECK, never EAT | `src/lib/scanner/analyze.ts` · `tests/unit/scanner.test.ts` |
 | Pantry items the guide does not classify (rice flour, tapioca starch, sugar…) are labelled "Not in guide" | `src/data/pantry.ts` |
 
 ## Food photography
@@ -59,11 +61,19 @@ src/data/pantry.ts        unclassified pantry staples
 src/data/recipes/*.ts     recipes by meal
 src/data/images.json      photo metadata (generated)
 src/lib/                  analysis, matcher, planner, storage
+src/lib/scanner/          barcode parsing, ingredient lexicon + analyzer, providers, scanner database
+worker/                   Cloudflare Worker: assets, shared lists, product identification gateway
 src/pages/                screens
 scripts/                  image + icon generators
 tests/unit, tests/e2e     Vitest and Playwright suites
 ```
 
+## Documentation
+
+- Product scanner: `docs/architecture/product-scanner.md`, `docs/research/ingredient-classification-evidence.md`, `docs/research/barcode-scanner-api-audit.md`, `docs/setup/product-provider-configuration.md`, `docs/testing/product-scanner-validation.md`
+- Food Guide evidence: `docs/research/fodmap-evidence-notes.md`
+- Changes: `CHANGELOG.md`
+
 ## Disclaimer
 
-This app organises a personal food guide. It is not medical advice. Work with a doctor or registered dietitian on the elimination and reintroduction phases.
+This app organises a personal food guide. It is not medical advice. Product classifications are ingredient-based and educational; products are not laboratory-tested, and labels change, so always read the current package. Work with a doctor or registered dietitian on the elimination and reintroduction phases.

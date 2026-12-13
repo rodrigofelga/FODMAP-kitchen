@@ -1,6 +1,7 @@
 import type { ShopCategory } from '../lib/listModel';
 import type { Meal } from '../data/types';
 import { plural } from './core';
+import { SCANNER_EN } from './scanner.en';
 
 /**
  * English interface strings. This object defines the shape (and therefore the
@@ -12,6 +13,7 @@ import { plural } from './core';
  */
 export const en = {
   langName: 'English',
+  scanner: SCANNER_EN,
   common: {
     appName: 'My FODMAP Kitchen',
     loading: 'Loading your kitchen…',

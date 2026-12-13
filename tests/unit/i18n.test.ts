@@ -84,7 +84,8 @@ describe('interface strings', () => {
   it('every pt-BR string is non-empty and none is left in English', () => {
     const enLeaves = new Map(leaves(en));
     // Identical by design: the brand name, "min" and metric units (the same in both languages), and the internal diet keys.
-    const sameAllowed = /^(shopping\.(whatsapp|email)|common\.appName|common\.minutes|units\.|settings\.diets\[\d\]\[0\])/;
+    // Scanner: FODMAP group names, provider brand names and metric units are the same words in both languages.
+    const sameAllowed = /^(shopping\.(whatsapp|email)|common\.appName|common\.minutes|units\.|settings\.diets\[\d\]\[0\]|scanner\.(groups|result\.providers|journal\.units)\.)/;
     expect(ptBR.settings.diets.map((d) => d[0])).toEqual(en.settings.diets.map((d) => d[0]));
     let compared = 0;
     for (const [path, value] of leaves(ptBR)) {

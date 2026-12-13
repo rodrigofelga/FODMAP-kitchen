@@ -1,10 +1,12 @@
 import type { Meal } from '../data/types';
 import { plural } from './core';
 import type { Messages } from './en';
+import { SCANNER_PT } from './scanner.pt-BR';
 
 /** Brazilian Portuguese interface strings. Must have exactly the same keys and parameters as `en`. */
 export const ptBR: Messages = {
   langName: 'Português (Brasil)',
+  scanner: SCANNER_PT,
   common: {
     appName: 'My FODMAP Kitchen',
     loading: 'Abrindo sua cozinha…',

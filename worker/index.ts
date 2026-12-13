@@ -16,6 +16,7 @@
  * over WebSockets (hibernation API, so idle connections cost nothing).
  */
 import { DurableObject } from 'cloudflare:workers';
+import { handleProducts } from './products';
 import { applyOp, sanitizeDoc, sanitizeOp, type ListDoc, type ListOp } from '../src/lib/listModel';
 
 const MAX_BODY = 256 * 1024;
@@ -61,9 +62,10 @@ async function readJson(req: Request): Promise<unknown> {
 const LIST_ID = /^[A-Za-z0-9_-]{22}$/;
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+    if (url.pathname.startsWith('/api/products/')) return handleProducts(req, env as Env & { COSMOS_TOKEN?: string }, ctx, url);
     const m = url.pathname.match(/^\/api\/lists(?:\/([^/]+))?(\/[a-z]+(?:\/[A-Za-z0-9_-]+)?)?\/?$/);
     if (!m) return json({ error: 'not_found' }, 404);
     let listId = m[1];

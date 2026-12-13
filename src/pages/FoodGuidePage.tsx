@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CATEGORY_ORDER, FOODS, type FoodCategory, type FoodStatus } from '../data/foods';
 import { RECIPES } from '../data/recipes';
 import { foodMatches } from '../lib/search';
 import { useStore } from '../lib/store';
-import { IconSearch } from '../components/Icons';
+import { IconScan, IconSearch } from '../components/Icons';
 import { useI18n } from '../i18n/context';
 import { categoryLabel, ingredientName } from '../i18n/content';
 import { SOURCES } from '../data/sources';
@@ -48,6 +49,14 @@ export function FoodGuidePage() {
         {g.howLimit} <strong>{m.status.avoid}</strong>
         {g.howAvoid}
       </div>
+
+      <Link to="/scan" className="card scan-entry-link">
+        <IconScan />
+        <span>
+          <strong>{m.scanner.entry}</strong>
+          <span className="small muted">{m.scanner.entryHint}</span>
+        </span>
+      </Link>
 
       <label className="search">
         <IconSearch />

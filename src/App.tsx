@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppProvider } from './components/AppProvider';
 import { Layout } from './components/Layout';
@@ -15,6 +16,10 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { LanguageProvider } from './i18n/LanguageProvider';
 import { useI18n } from './i18n/context';
 
+// The scanner (camera, barcode and OCR libraries) loads only when opened.
+const ScannerPage = lazy(() => import('./pages/ScannerPage'));
+const ProductPage = lazy(() => import('./pages/ProductPage'));
+
 function Gate() {
   const { loaded } = useStore();
   const { m } = useI18n();
@@ -30,6 +35,8 @@ function Gate() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="guide" element={<FoodGuidePage />} />
+        <Route path="scan" element={<Suspense fallback={<p className="empty">{m.common.loading}</p>}><ScannerPage /></Suspense>} />
+        <Route path="scan/p/:id" element={<Suspense fallback={<p className="empty">{m.common.loading}</p>}><ProductPage /></Suspense>} />
         <Route path="recipes" element={<RecipesPage />} />
         <Route path="recipes/:id" element={<RecipeDetailPage />} />
         <Route path="matcher" element={<MatcherPage />} />
