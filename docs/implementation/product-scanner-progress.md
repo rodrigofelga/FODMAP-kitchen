@@ -32,3 +32,11 @@ Previous version: `ad460b37-ed12-42ec-9230-795974e3b7da`. Roll back with `npx wr
 - Physical iPhone and Android camera testing has not been done (only desktop browsers with no camera, and mocked providers).
 - Cosmos remains disabled until its free tier is verified and a token is stored as a Worker secret.
 - The lexicon will need additions as real labels reveal unrecognised ingredients (they give CHECK, never EAT).
+
+## v1.1.1 (OCR, clinical validation, journal)
+- [x] OCR review: original text kept, language sections, text left out with reasons, label declarations, cut-off word suggestions, multiple photos, drag-crop, zoom (`src/lib/scanner/ocrText.ts`, `LabelOcr.tsx`)
+- [x] Engine 1.0.2: fixes from 229 real Open Food Facts products (`docs/testing/product-scanner-validation.md` §3)
+- [x] Journal: manual foods and meals, extended symptoms, diet phase and start date, history, trends, backup/restore, CSV, clinician PDF
+- [x] UPCitemdb quota shared across Worker isolates; Open Food Facts `app_version`
+- [ ] Physical-device acceptance: `docs/testing/device-acceptance-checklist.md`
+- Detailed checklist and decisions: `docs/implementation/v1.1.1-checklist.md`

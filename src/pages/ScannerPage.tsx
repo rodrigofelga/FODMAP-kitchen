@@ -144,10 +144,11 @@ export function ScannerPage() {
     }
   };
 
-  const saveUser = async (txt: string, done: boolean, source: 'ocr' | 'manual') => {
+  const saveUser = async (txt: string, done: boolean, source: 'ocr' | 'manual', labelInfo?: string[]) => {
     const existing = missing ? await productDb.get(`gtin:${missing.key}`) : undefined;
     const base = userProduct(name.trim() || (missing ? `${t.manual.defaultName} (${missing.raw})` : t.manual.defaultName), txt, done, source, missing ?? undefined);
-    const p: ProductRecord = existing ? { ...existing, ingredientsText: txt, ingredientsSource: source, ingredientsComplete: done, userCorrected: true, inHistory: true, scannedAt: Date.now() } : base;
+    const info = labelInfo?.length ? { labelInfo } : {};
+    const p: ProductRecord = existing ? { ...existing, ingredientsText: txt, ingredientsSource: source, ingredientsComplete: done, userCorrected: true, inHistory: true, scannedAt: Date.now(), ...info } : { ...base, ...info };
     await saveProduct(p);
     setMissing(null);
     nav(`/scan/p/${encodeURIComponent(p.id)}`);
@@ -319,7 +320,7 @@ export function ScannerPage() {
         </section>
       )}
 
-      {mode === 'ocr' && <LabelOcr onConfirm={(txt, done) => void saveUser(txt, done, 'ocr')} onCancel={() => setMode('home')} />}
+      {mode === 'ocr' && <LabelOcr onConfirm={(txt, done, info) => void saveUser(txt, done, 'ocr', info)} onCancel={() => setMode('home')} />}
 
       <section className="section">
         <div className="chips" role="tablist" aria-label={t.search.saved}>

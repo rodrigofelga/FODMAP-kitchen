@@ -142,8 +142,46 @@ test('consumption and symptoms are logged locally with a non-causal summary', as
   await page.getByLabel(/^Bloating/).fill('5');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText(/Test crackers: logged 1×; symptoms recorded within 24 h after 1 of them/)).toBeVisible();
-  await expect(page.getByText(/does not show that a product caused a symptom/)).toBeVisible();
+  await expect(page.getByText(/does not show that anything caused a symptom/)).toBeVisible();
   // Journal data never leaves the device.
+  expect(calls).toHaveLength(0);
+});
+
+test('symptoms and meals can be logged without a product, then backed up and exported', async ({ page }) => {
+  const calls = await mockProviders(page);
+  await page.goto('/scan');
+  await page.getByRole('tab', { name: 'Journal' }).click();
+  await expect(page.getByText(/Your journal exists only in this browser/)).toBeVisible();
+  await page.getByRole('button', { name: 'Log symptoms' }).click();
+  await page.getByLabel(/^Pain under the left ribs/).fill('4');
+  await page.getByLabel(/Stool form/).selectOption('6');
+  await page.getByLabel(/Number of bowel movements/).fill('3');
+  await page.getByLabel('Felt incomplete evacuation').check();
+  await page.getByLabel(/Body position/).selectOption('lying');
+  await page.getByLabel('Walking').check();
+  await page.getByLabel(/Medications or supplements/).fill('Peppermint oil 1 capsule');
+  await page.getByLabel('Weight (optional)').fill('150');
+  await page.getByLabel('Weight unit').selectOption('lb');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Log food, drink or meal' }).click();
+  await page.getByLabel('Type').selectOption('meal');
+  await page.getByLabel('What did you have?').fill('Rice, grilled chicken and carrots');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('Had 1 serving of Rice, grilled chicken and carrots')).toBeVisible();
+  await expect(page.getByText(/Pain under the left ribs 4\/10; Bristol 6; Bowel movements: 3; Felt incomplete evacuation; Lying down; Got better after: Walking/)).toBeVisible();
+  await page.getByRole('button', { name: 'Month' }).click();
+  await expect(page.getByText(/1 food entry, 1 symptom entry/)).toBeVisible();
+  const [backup] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download backup (JSON)' }).click()]);
+  expect(backup.suggestedFilename()).toMatch(/^fodmap-kitchen-journal-\d{4}-\d{2}-\d{2}\.json$/);
+  const [csv] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export spreadsheet (CSV)' }).click()]);
+  expect(csv.suggestedFilename()).toMatch(/\.csv$/);
+  const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Report for your clinician/ }).click()]);
+  expect(pdf.suggestedFilename()).toMatch(/\.pdf$/);
+  // Restoring the same backup adds nothing and overwrites nothing.
+  const path = await backup.path();
+  page.once('dialog', (d) => void d.accept());
+  await page.locator('.scan-journal input[type=file]').setInputFiles(path!);
+  await expect(page.getByText(/Restored 0 entries. 2 already on this device were kept unchanged/)).toBeVisible();
   expect(calls).toHaveLength(0);
 });
 

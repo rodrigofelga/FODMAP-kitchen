@@ -18,7 +18,9 @@ export interface DietPrefs {
 
 export interface Preferences {
   /** During elimination, AVOID foods are always excluded. */
-  phase: 'elimination' | 'reintroduction';
+  phase: 'elimination' | 'reintroduction' | 'personalization';
+  /** Day the current phase started (YYYY-MM-DD), entered by the user. Phases never advance automatically. */
+  phaseStart?: string;
   /** 'warn' shows LIMIT foods with portion checks; 'exclude' hides recipes that need them. */
   limitHandling: 'warn' | 'exclude';
   /** LIMIT foods the user has personally reintroduced and tolerates. */

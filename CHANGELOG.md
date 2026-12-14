@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.1.1 — 2026-12-14
+
+### Label OCR
+- The original recognised text is kept and can be viewed at any time. The cleaned ingredient list is shown separately and can be edited.
+- Ingredient sections are detected per language (English, French, Portuguese), including OCR-damaged headings and labels where a heading was cut off. On bilingual and trilingual labels you choose which list to analyse; the other list is never silently dropped.
+- Text left out (nutrition table, preparation and packaging text, overlap between photos) is listed with the reason and can be added back.
+- "Contains", "May contain", lactose-, sugar- and gluten-free claims, sweetener and laxative warnings, and serving size are kept as "Other label information" and saved with the product. They are never analysed as ingredients.
+- Cut-off words are highlighted with a suggested completion ("throsine" → "erythrosine") that is applied only if you tap it. While one remains, the list cannot be marked complete, so the verdict cannot be EAT.
+- Bullets and OCR misreadings of bullets (•, ●, +, ¢, a lone "e" in English or French) become separators. Portuguese "e", additive numbers (E330, INS 330), decimals and brackets are preserved.
+- Up to 6 photos per label: add, replace, remove, and crop or rotate each one. Lines repeated between photos are detected.
+- Drag-to-crop frame with corner and edge handles, reset, full-screen zoom, and photo tips in both languages. Everything still runs on the device.
+
+### Ingredient analysis (engine 1.0.2)
+- Checked against 229 real Open Food Facts products from Canada, the United States and Brazil. The saved records are a permanent regression test. See `docs/testing/product-scanner-validation.md`.
+- Fixed: a word taken from a Food Guide synonym ("pure" from "Purê / compota de maçã") no longer stands for the whole food.
+- Fixed: dairy in a product that lists lactase is read as lactose-free.
+- Fixed: lists starting with "Contains", and lists followed by an allergen statement without a full stop, are no longer lost.
+- Fixed: nutrition-table words no longer add trigger tags.
+- Hops identify a beer even without a category. Wheat, honey and other high-FODMAP ingredients in a beer still count.
+- More ingredients recognised: iron salts, enzymes and flour-treatment agents, ascorbyl palmitate, Portuguese phosphate names, food colours (tartrazine, sunset yellow, allura red, erythrosine and others), and triticale.
+
+### Journal
+- Log foods, drinks and meals without scanning a product.
+- More symptoms (stomach and left-rib pain, trapped gas, reflux, burping, fullness, reduced appetite, anal discomfort), bowel movements, incomplete evacuation, body position, before/after eating, what gave relief, medications or supplements, and weight in kg or lb.
+- Daily, weekly and monthly history with summaries and an 8-week trend.
+- Backup to a file and restore it (existing entries are never overwritten), CSV export, and a Letter-size PDF report for your clinician.
+- Diet phase gains "Personalization" and a start date. The phase never changes by itself.
+- A notice explains that the journal exists only on this device.
+
+### Product providers
+- The UPCitemdb fallback now uses a daily and per-minute quota shared by every Worker instance (80/day, 5/minute, below the free plan's limits) and caches answers for 7 days.
+- Open Food Facts requests also send the app version.
+
 ## 1.1.0 — 2026-12-13
 
 ### Added — Product scanner and ingredient analyzer

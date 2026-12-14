@@ -114,7 +114,8 @@ export function normalizeData(raw: unknown): AppData {
       const prefs: Preferences = {
         ...DEFAULT_PREFERENCES,
         ...prefsIn,
-        phase: prefsIn.phase === 'reintroduction' ? 'reintroduction' : 'elimination',
+        phase: prefsIn.phase === 'reintroduction' || prefsIn.phase === 'personalization' ? prefsIn.phase : 'elimination',
+        phaseStart: typeof prefsIn.phaseStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(prefsIn.phaseStart) ? prefsIn.phaseStart : undefined,
         limitHandling: prefsIn.limitHandling === 'exclude' ? 'exclude' : 'warn',
         tolerated: arr(prefsIn.tolerated),
         excluded: arr(prefsIn.excluded),

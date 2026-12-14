@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkDigit, createDetectionFilter, expandUpcE, lookupCodes, parseBarcode, validCheckDigit } from '../../src/lib/scanner/barcode';
 import { analyzeProduct, normKey, parseIngredients, type ProductVerdict } from '../../src/lib/scanner/analyze';
 import { CODE_INDEX, LEXICON, LEXICON_BY_ID } from '../../src/lib/scanner/lexicon';
+import { prepareOcrText } from '../../src/lib/scanner/ocrText';
 import { FOOD_BY_ID } from '../../src/data/foods';
 import { SOURCE_BY_ID } from '../../src/data/sources';
 import { associations } from '../../src/lib/scanner/journal';
@@ -338,7 +339,7 @@ describe('product providers', () => {
   it('identifies itself without personal data', async () => {
     const calls = mockFetch(() => ({ status: 200, body: { status: 'success', product: OFF_PRODUCT } }));
     await offLookup(gtin('3017620422003'), 'en');
-    expect(calls[0]).toMatch(/^https:\/\/world\.openfoodfacts\.org\/api\/v3\/product\/3017620422003\?fields=.*&app_name=MyFODMAPKitchen$/);
+    expect(calls[0]).toMatch(/^https:\/\/world\.openfoodfacts\.org\/api\/v3\/product\/3017620422003\?fields=.*&app_name=MyFODMAPKitchen&app_version=1\.1\.1$/);
     expect(calls[0]).not.toMatch(/@|email/i);
   });
 
@@ -494,6 +495,24 @@ describe('worker product gateway', () => {
     expect((await call('/api/products/upc/4006381333931')).status).toBe(429);
     expect(f).toHaveBeenCalledTimes(1);
   });
+
+  it('enforces the shared daily quota before calling UPCitemdb, fails closed, and does not spend quota on cache hits', async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ items: [{ title: 'Tea' }] }), { status: 200 }));
+    vi.stubGlobal('fetch', f);
+    const url = '/api/products/upc/0036000291452';
+    const req = (q: (p: string, d: number, m: number) => Promise<boolean>) => handleProducts(new Request(`https://app.test${url}`), {}, ctx, new URL(`https://app.test${url}`), q);
+    const denied = vi.fn(async () => false);
+    expect((await req(denied)).status).toBe(429);
+    expect(f).not.toHaveBeenCalled();
+    expect((await req(async () => Promise.reject(new Error('down')))).status).toBe(429);
+    expect(f).not.toHaveBeenCalled();
+    const allowed = vi.fn(async (_p: string, perDay: number, perMinute: number) => perDay <= 100 && perMinute <= 6);
+    expect((await req(allowed)).status).toBe(200);
+    expect(allowed).toHaveBeenCalledWith('upcitemdb', 80, 5);
+    await req(allowed);
+    expect(allowed).toHaveBeenCalledTimes(1);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
 });
 
 // ───────────────────────── Journal and grocery ─────────────────────────
@@ -538,5 +557,114 @@ describe('grocery list integration', () => {
     const data = defaultData();
     const profile = { ...data.profiles[0], plans: [] };
     expect(addToActiveList(profile, productItem('Tea', undefined, 'EAT', undefined, 1)).result).toBe('noPlan');
+  });
+});
+
+describe('label OCR clean-up (real bilingual label photo, Dec 2026)', () => {
+  // Text Tesseract returned for a photo of a Canadian bilingual label, as reported by the user.
+  const OCR = [
+    'E Protein /Protéines049 1',
+    '| Sodium 5 mg 8',
+    'M Calcium O mg 3',
+    '4 Ng [ *5 % or less is a little, 15 % or more is a lot a',
+    '+ | Ingredients: Enriched wheat flour e =',
+    '| | Tapioca starch + Sugar ¢ Canola oil e',
+    'k Sodium bicarbonate e Ammonium',
+    'k e e Salt e Natural flavour e',
+    '1 throsine e Sunset yellow',
+    '* Rocou * Erythrosine e',
+    '; PLACE. IF CUPS LOSE THEIR',
+    'VEN TO 150°C (300°F), THEN TURN',
+  ].join('\n');
+
+  it('keeps only the ingredient section and turns misread bullets into commas', () => {
+    const r = prepareOcrText(OCR);
+    expect(r.trimmed).toBe(true);
+    expect(r.text.startsWith('Enriched wheat flour, Tapioca starch, Sugar, Canola oil,')).toBe(true);
+    expect(r.text).not.toMatch(/Protein|Sodium 5 mg|PLACE|150°C|\[/);
+    const names = parseIngredients(r.text).nodes.map((n) => n.text);
+    expect(names).toContain('Salt');
+    expect(names).toContain('Natural flavour');
+    expect(names).toContain('Erythrosine');
+  });
+
+  it('the unbalanced bracket from the nutrition table no longer swallows the list', () => {
+    const nodes = parseIngredients(prepareOcrText(OCR).text).nodes;
+    expect(nodes.length).toBeGreaterThan(8);
+    expect(nodes[0].status).toBe('avoid');
+    expect(analyzeProduct({ ingredientsText: prepareOcrText(OCR).text, complete: false, categories: [] }).verdict).toBe('avoid');
+  });
+
+  it('keeps Portuguese "e" as a word and keeps E-numbers', () => {
+    const r = prepareOcrText('Informação nutricional\nIngredientes: farinha de trigo, mono e diglicerídeos,\ncorante e 160a.\nValidade: ver embalagem');
+    expect(r.text).toBe('farinha de trigo, mono e diglicerídeos, corante e 160a.');
+    expect(prepareOcrText('Ingredients: water • sugar, acid e 330').text).toBe('water, sugar, acid e 330');
+  });
+
+  it('keeps an allergen statement and stops after it; joins hyphenated line breaks', () => {
+    const r = prepareOcrText('Ingredients: rice, pota-\ntoes, salt.\nContains: soy.\nDistributed by X');
+    expect(r.text).toBe('rice, potatoes, salt.');
+  });
+
+  it('leaves text without an ingredient header for the user to edit', () => {
+    const r = prepareOcrText('rice\nsalt');
+    expect(r).toEqual({ text: 'rice\nsalt', trimmed: false });
+  });
+
+  it('recognises named synthetic colours', () => {
+    for (const c of ['Erythrosine', 'Sunset yellow FCF', 'Allura red', 'Rouge allura', 'Tartrazine', 'Brilliant blue FCF', 'Amarelo crepúsculo']) {
+      expect(parseIngredients(c).nodes[0].status, c).toBe('neutral');
+    }
+  });
+});
+
+describe('validation fixes (v1.1.1, real Open Food Facts lists)', () => {
+  const v = (ingredientsText: string, categories: string[] = []) => analyzeProduct({ ingredientsText, categories, complete: true }).verdict;
+  it('a word from a Food Guide synonym never stands for the whole food', () => {
+    expect(v('Pure Organic Maple Syrup')).toBe('eat'); // not "Purê / compota de maçã" (applesauce)
+    expect(v('Laranja')).not.toBe('limit'); // not "Pimentão amarelo/laranja"
+    expect(v('Caranguejo')).toBe('eat'); // all-single-word synonyms still work
+  });
+  it('a list that starts with "Contains" is still a list', () => {
+    expect(v('Contains pure filtered water, concentrated apple juice, less than 0.5% of: calcium citrate, vitamin c (ascorbic acid).')).toBe('avoid');
+    expect(analyzeProduct({ ingredientsText: 'Rice, salt. Contains: milk.', complete: true }).precautions).toEqual(['Contains: milk']);
+  });
+  it('minerals, enzymes and antioxidants used in staples are recognised', () => {
+    expect(v('Long grain rice enriched with niacin, Ferric phosphate, Thiamine mononitrate, Folic acid')).toBe('eat');
+    expect(v('Rice flour, enzymes, L-cysteine hydrochloride, ascorbyl palmitate')).toBe('eat');
+  });
+  it('hops identify a beer without a category; barley and malt are not counted twice, other high-FODMAP ingredients are', () => {
+    expect(v('Water, barley malt, hops')).toBe('limit');
+    expect(v('Water, wheat malt, barley malt, hops')).toBe('avoid');
+    expect(v('Water, barley malt, honey, hops')).toBe('avoid');
+    expect(v('Water, barley malt, honey', ['en:beers'])).toBe('avoid');
+    expect(v('Water, barley malt', ['en:beers'])).toBe('limit');
+  });
+  it('lactase in the list makes lactose-only dairy lactose-free; other FODMAPs still count', () => {
+    expect(v('Milk, lactase enzyme, vitamin D3.')).toBe('eat');
+    expect(v('Leite pasteurizado integral, enzima lactase, fermento lácteo')).toBe('eat');
+    expect(v('Skim milk, cream, lactase, active bacterial cultures')).toBe('eat');
+    expect(v('Skim milk, fructose, lactase')).toBe('avoid');
+    expect(v('Milk, vitamin D3')).toBe('avoid');
+  });
+  it('a guessed match adds no trigger ("valor energético" is not an energy drink)', () => {
+    expect(analyzeProduct({ ingredientsText: 'Polpa de goiaba, r energetico', complete: true }).triggers).toEqual([]);
+  });
+  it('OFF allergen markup is removed from ingredient texts', () => {
+    expect(offRecord({ code: '0000000000017', ingredients_text_en: '_Whey_ protein isolate, _almonds_' }, null, 'en', 0)!.ingredientsText).toBe('Whey protein isolate, almonds');
+  });
+});
+
+describe('allergen statements without a full stop (v1.1.1)', () => {
+  it('do not carry the ingredient list away', () => {
+    const a = analyzeProduct({ ingredientsText: 'Batata, Óleo Vegetal, Sal, Contém Glúten, Pode Conter Traços De Soja.', complete: true });
+    expect(a.flat.map((n) => n.text)).toEqual(['Batata', 'Óleo Vegetal', 'Sal']);
+    expect(a.precautions.length).toBe(2);
+  });
+});
+
+describe('conjunctions between commas (v1.1.1)', () => {
+  it('are not unknown ingredients', () => {
+    expect(analyzeProduct({ ingredientsText: 'Rice, sugar, and less than 2% of: salt', complete: true }).verdict).toBe('eat');
   });
 });

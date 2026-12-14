@@ -220,8 +220,16 @@ export function SettingsPage() {
             <button aria-pressed={prefs.phase === 'reintroduction'} onClick={() => setPrefs((p) => ({ ...p, phase: 'reintroduction' }))}>
               {s.reintroduction}
             </button>
+            <button aria-pressed={prefs.phase === 'personalization'} onClick={() => setPrefs((p) => ({ ...p, phase: 'personalization' }))}>
+              {s.personalization}
+            </button>
           </div>
           <span className="small muted">{s.phaseHint}</span>
+        </div>
+        <div className="field">
+          <label htmlFor="phase-start">{s.phaseStart}</label>
+          <input id="phase-start" type="date" value={prefs.phaseStart ?? ''} onChange={(e) => setPrefs((p) => ({ ...p, phaseStart: e.target.value || undefined }))} />
+          <span className="small muted">{s.phaseStartHint}</span>
         </div>
         <div className="field">
           <span className="label">{s.limitFoods}</span>

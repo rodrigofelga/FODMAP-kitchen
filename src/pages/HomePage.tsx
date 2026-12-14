@@ -81,7 +81,7 @@ export function HomePage() {
     <>
       <section className="hero">
         <span className="small muted">
-          {m.days[todayIndex()]} · {prefs.phase === 'elimination' ? h.elimination : h.reintroduction}
+          {m.days[todayIndex()]} · {prefs.phase === 'elimination' ? h.elimination : prefs.phase === 'personalization' ? h.personalization : h.reintroduction}
         </span>
         <h1>{h.greeting(profile.name && !DEFAULT_NAMES.has(profile.name) ? profile.name : null)}</h1>
         <p className="muted" style={{ margin: 0 }}>

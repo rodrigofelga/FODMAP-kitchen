@@ -1,0 +1,35 @@
+# Device acceptance checklist (v1.1.1)
+
+Manual checks on real phones. **Nothing here counts as passed until it has been done on a physical device.** Automated browser tests (Playwright on desktop Edge, including a 375 × 812 "mobile" viewport) and text-only OCR fixtures do not replace these checks. In particular, a text fixture does not show how well OCR reads a real photograph.
+
+Mark each cell ✅ pass, ❌ fail (with a note) or — not applicable. Record the date, device model, OS and browser version.
+
+| # | Check | iPhone Safari | iPhone PWA (Home Screen) | Android Chrome | Android PWA |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Settings shows version 1.1.1; an older installed app offers "Update" and keeps all data after updating | | | | |
+| 2 | Barcode: camera opens with the rear lens, reads a real EAN-13/UPC-A, and the camera light goes off on close | | | | |
+| 3 | Barcode: a known product loads from Open Food Facts with attribution; a second lookup works offline from the device | | | | |
+| 4 | OCR: the photo picker opens the camera; photo orientation is correct (portrait and landscape) | | | | |
+| 5 | OCR: the crop frame can be dragged by its corners and edges with a finger; Reset restores the full photo | | | | |
+| 6 | OCR: Rotate, Zoom (pinch inside the zoom view) and Higher contrast work | | | | |
+| 7 | OCR: a second and third photo can be added, replaced and removed; each keeps its own crop | | | | |
+| 8 | OCR: **the bilingual Canadian label from the first iPhone test** shows separate English and French lists; the French list is not lost; nutrition and "Place. If cups lose their…" text appears under "Text left out" | | | | |
+| 9 | OCR: cut-off words ("throsine") are highlighted with a suggestion, which changes nothing until tapped | | | | |
+| 10 | OCR: "Contains", "May contain" and "lactose-free" lines appear under "Other label information", not in the list | | | | |
+| 11 | OCR: "Ingredient list" / "Original text" switch works; the list is editable; the complete-list box is disabled while a cut-off word remains | | | | |
+| 12 | OCR: no network request carries the photo (check that OCR still works in airplane mode once the OCR files have loaded) | | | | |
+| 13 | Journal: log symptoms (several, with Bristol type, position, relief, medication, weight in kg and in lb) and a meal without a product | | | | |
+| 14 | Journal: Day / Week / Month history, previous/next, trend bars and associations display correctly | | | | |
+| 15 | Journal: JSON backup downloads; restoring the same file adds 0 entries and changes nothing | | | | |
+| 16 | Journal: CSV opens in a spreadsheet app with accents intact | | | | |
+| 17 | Journal: the clinician PDF opens, is Letter size and lists the chosen period | | | | |
+| 18 | Journal: deleting an entry asks for confirmation | | | | |
+| 19 | Settings: diet phase (elimination, reintroduction, personalization) and start date are saved; the phase never changes by itself | | | | |
+| 20 | Offline: with the network off, the Food Guide, saved products and journal open | | | | |
+| 21 | Portuguese: switching the language translates the scanner, OCR and journal screens | | | | |
+
+## Results
+
+| Date | Device | OS / browser | Tester | Result |
+| --- | --- | --- | --- | --- |
+| | | | | Not yet tested on a physical device |

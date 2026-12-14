@@ -65,7 +65,12 @@ export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    if (url.pathname.startsWith('/api/products/')) return handleProducts(req, env as Env & { COSMOS_TOKEN?: string }, ctx, url);
+    if (url.pathname.startsWith('/api/products/')) {
+      // One reserved instance of the existing Durable Object namespace keeps the provider quota
+      // shared across all Worker isolates (the name cannot collide with a list id, see LIST_ID).
+      const quota = (provider: string, perDay: number, perMinute: number) => env.LISTS.get(env.LISTS.idFromName(`quota:${provider}`)).takeQuota(perDay, perMinute);
+      return handleProducts(req, env as Env & { COSMOS_TOKEN?: string }, ctx, url, quota);
+    }
     const m = url.pathname.match(/^\/api\/lists(?:\/([^/]+))?(\/[a-z]+(?:\/[A-Za-z0-9_-]+)?)?\/?$/);
     if (!m) return json({ error: 'not_found' }, 404);
     let listId = m[1];
@@ -113,6 +118,24 @@ export class ShoppingList extends DurableObject<Env> {
     });
     // Keep-alive pings are answered without waking the object.
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+  }
+
+  /**
+   * Shared provider quota (used only by the reserved "quota:<provider>" instances):
+   * returns true and counts the call when today's (UTC) and this minute's limits allow it.
+   */
+  async takeQuota(perDay: number, perMinute: number): Promise<boolean> {
+    const now = Date.now();
+    const day = new Date(now).toISOString().slice(0, 10);
+    const minute = Math.floor(now / 60000);
+    const q = (await this.ctx.storage.get<{ day: string; n: number; minute: number; m: number }>('quota')) ?? { day, n: 0, minute, m: 0 };
+    if (q.day !== day) Object.assign(q, { day, n: 0 });
+    if (q.minute !== minute) Object.assign(q, { minute, m: 0 });
+    if (q.n >= perDay || q.m >= perMinute) return false;
+    q.n++;
+    q.m++;
+    await this.ctx.storage.put('quota', q);
+    return true;
   }
 
   private async save() {

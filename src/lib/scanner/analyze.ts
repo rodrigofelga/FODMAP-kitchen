@@ -12,7 +12,7 @@ import { CODE_INDEX, LEXICON, LEXICON_BY_ID, PRECAUTION_MARKERS, SOURCE_WORDS, t
  */
 
 /** Bump when classification rules change; shown with each result. */
-export const ENGINE_VERSION = '1.0.1';
+export const ENGINE_VERSION = '1.0.2';
 
 export type ProductVerdict = 'eat' | 'limit' | 'avoid' | 'check';
 export type ItemStatus = LexStatus | 'unknown';
@@ -152,14 +152,22 @@ function addTerm(map: Map<string, Term[]>, words: string[], ref: MatchRef, prior
   allTerms.push(t);
 }
 
+/** Words that are never a food name on their own (colours, claims, forms). */
+const FRAGMENT_STOP = new Set(['vermelho', 'vermelha', 'laranja', 'amarelo', 'amarela', 'verde', 'green', 'gold', 'diet', 'zero', 'light', 'pure', 'plain', 'simples']);
+
+/** Guide aliases that mean something else on a label ("valor energético" in a nutrition table). */
+const LABEL_AMBIGUOUS = new Set(['energetico']);
+
 function cleanGuideName(s: string): string[] {
-  return s
-    .replace(/\([^)]*\)/g, ' ')
-    // Only the part before the first comma is a name ("White wine, dry" must not make "dry" a term).
-    .split(',')[0]
-    .split(/[/;]| or | ou /)
-    .map((x) => normKey(x))
-    .filter((x) => x.length >= 3 && !/^\d+$/.test(x));
+  const name = s.replace(/\([^)]*\)/g, ' ').split(',')[0]; // "White wine, dry" must not make "dry" a term.
+  const whole = normKey(name);
+  // "onion/garlic" (no spaces) is a variant inside one name, not a list of synonyms.
+  const parts = name.split(/\s\/\s|;| or | ou /).map((x) => normKey(x)).filter(Boolean);
+  // A one-word part only stands alone when every part is one word ("Caranguejo / siri"). Otherwise it is
+  // part of a longer name ("Purê / compota de maçã" must not make "pure" mean applesauce).
+  const allSingle = parts.every((x) => !x.includes(' '));
+  const keep = parts.length > 1 ? parts.filter((x) => (allSingle || x.includes(' ')) && !FRAGMENT_STOP.has(x)) : parts;
+  return [...new Set([whole, ...keep])].filter((x) => x.length >= 3 && !/^\d+$/.test(x) && !LABEL_AMBIGUOUS.has(x));
 }
 
 function getIndex(): Map<string, Term[]> {
@@ -299,6 +307,9 @@ export function splitStatements(raw: string): { list: string; precautions: strin
     .replace(/\b(?:cont[ée]m\s+)?menos de\s+\d+(?:[.,]\d+)?\s*%\s+de\s*[:]?/gi, ', ')
     .replace(/\b(?:contient\s+)?moins de\s+\d+(?:[.,]\d+)?\s*%\s+de\s*[:]?/gi, ', ')
     .replace(/\band\s*\/\s*or\b|\be\s*\/\s*ou\b|\bet\s*\/\s*ou\b/gi, ',');
+  // An allergen or precaution statement that follows the list without a full stop ("Batata, Sal, Contém Glúten, Pode Conter Soja")
+  // starts a new sentence, so it cannot carry the list away with it. "Contains 2% or less of" was handled above.
+  text = text.replace(/(?<!\b(?:may|also|pode|podem|peut|n[aã]o))(?:[,;]\s*|\s+)(?=(?:pode(?:m)? conter|may (?:also )?contain|peut contenir|contains?|cont[eé]m|contient|n[aã]o cont[eé]m|al[eé]rgicos|al[eé]rg[eê]nicos|allergens?|allergy advice)(?![\p{L}\p{N}])(?!\s*(?:less|\d|menos|moins|one or more|um ou mais|un ou plusieurs)))/giu, '. ');
   // Sentences: periods outside brackets, or line breaks.
   const sentences: string[] = [];
   let depth = 0;
@@ -323,6 +334,11 @@ export function splitStatements(raw: string): { list: string; precautions: strin
     const allergenStatement = /^(contain|contem|contient|allergen|allergy advice|alergico|alergenico|nao contem gluten|contem gluten|sem gluten|gluten free)\b/.test(k) && !/^(contain|contem|contient) (less|menos|moins)\b/.test(k);
     if (allergenStatement || PRECAUTION_MARKERS.some((m) => ` ${k} `.includes(` ${normKey(m)} `))) precautions.push(t);
     else keep.push(t);
+  }
+  // "Contains pure filtered water, concentrated apple juice, …" is the whole list, not an allergen statement.
+  if (!keep.length && precautions.length) {
+    const i = precautions.findIndex((p) => /^(contains?|contem|contient)\s*:?\s/i.test(normKey(p) + ' ') && (p.match(/,/g)?.length ?? 0) >= 2);
+    if (i >= 0) keep.push(precautions.splice(i, 1)[0].replace(/^\s*(contains?|cont[eé]m|contient)\s*:?\s*/i, ''));
   }
   return { list: keep.join(', '), precautions };
 }
@@ -349,6 +365,8 @@ function isClaimOnly(text: string): boolean {
 function parseToken(raw: string, depth: number): IngredientNode | null {
   let text = raw.replace(PCT, ' ').replace(/\s+/g, ' ').trim().replace(/^[\s,.:;*-]+|[\s,.:;*]+$/g, '');
   if (!text) return null;
+  // A conjunction left between commas ("nonfat dry milk, and less than 0.5% of: …") is not an ingredient.
+  if (/^(and|or|e|ou|et|y)$/i.test(text)) return null;
   // "Emulsifier: lecithins" — the part after a top-level colon is the ingredient.
   let d = 0;
   for (let i = 0; i < text.length; i++) {
@@ -415,7 +433,7 @@ function parseToken(raw: string, depth: number): IngredientNode | null {
   const words = normKey(mergedText).split(' ').filter(Boolean);
   const hits = findHits(words);
   const negated = hits.filter((h) => isNegated(words, h));
-  for (const h of hits) if (!negated.includes(h)) node.matches.push(h.term.ref);
+  for (const h of hits) if (!negated.includes(h)) node.matches.push(lactaseInList && isLactoseOnly(h.term.ref) ? lactoseFreeRef() : h.term.ref);
   for (const h of negated) node.claims.push(words.slice(Math.max(0, h.start - 1), h.end + 1).join(' '));
   node.matches.push(...codesIn(parentText));
   if (!node.matches.length && !node.children.length && words.length) {
@@ -444,12 +462,25 @@ function parseToken(raw: string, depth: number): IngredientNode | null {
   return node;
 }
 
+/**
+ * Lactase in the list means the manufacturer broke down the lactose (that is how lactose-free milk is made),
+ * so dairy whose only FODMAP is lactose reads as lactose-free dairy. Other FODMAPs in the product still count.
+ */
+let lactaseInList = false;
+const isLactoseOnly = (r: MatchRef) => (r.status === 'avoid' || r.status === 'limit') && r.groups.length > 0 && r.groups.every((g) => g === 'lactose');
+const lactoseFreeRef = () => lexRef(LEXICON_BY_ID.get('lactose-free-milk')!);
+
 export function parseIngredients(raw: string): { nodes: IngredientNode[]; precautions: string[] } {
   const { list, precautions } = splitStatements(raw);
+  lactaseInList = findHits(normKey(list).split(' ').filter(Boolean)).some((h) => h.term.ref.id === 'lactase');
   const nodes: IngredientNode[] = [];
-  for (const tok of splitTop(list)) {
-    const n = parseToken(tok, 0);
-    if (n) nodes.push(n);
+  try {
+    for (const tok of splitTop(list)) {
+      const n = parseToken(tok, 0);
+      if (n) nodes.push(n);
+    }
+  } finally {
+    lactaseInList = false;
   }
   return { nodes, precautions };
 }
@@ -498,20 +529,27 @@ export function analyzeProduct(input: ProductInput): ProductAnalysis {
   const groups = new Set<FodmapGroup>();
   for (const n of flat)
     for (const m of n.matches) {
-      if (m.trigger) triggers.add(m.trigger);
-      // Every trigger of the linked Food Guide record (e.g. orange juice: acidity).
-      const foodId = m.kind === 'food' ? m.id : LEXICON_BY_ID.get(m.id)?.food;
-      for (const tr of (foodId && FOOD_BY_ID.get(foodId)?.triggers) || []) triggers.add(tr);
+      // A guessed (fuzzy) match is not evidence of a trigger ("valor energético" is not an energy drink).
+      if (!n.fuzzy) {
+        if (m.trigger) triggers.add(m.trigger);
+        // Every trigger of the linked Food Guide record (e.g. orange juice: acidity).
+        const foodId = m.kind === 'food' ? m.id : LEXICON_BY_ID.get(m.id)?.food;
+        for (const tr of (foodId && FOOD_BY_ID.get(foodId)?.triggers) || []) triggers.add(tr);
+      }
       if (m.status === 'avoid' || m.status === 'limit' || m.status === 'uncertain') for (const g of m.groups) groups.add(g);
     }
   // NHS front-of-pack: "high" fat is more than 17.5 g per 100 g.
   if (input.fat100 !== undefined && input.fat100 > 17.5) triggers.add('fat');
 
   const base = { ingredients: nodes, flat, precautions, triggers: [...triggers], groups: [...groups], engineVersion: ENGINE_VERSION };
-  const rule = categoryRule(cats);
+  const matchesId = (n: IngredientNode, ids: string[]) => n.matches.some((m) => ids.includes(m.id));
+  // Hops are only used in beer: without an OFF category, the list itself identifies a beer (wheat still counts).
+  const rule = categoryRule(cats) ?? (flat.some((n) => matchesId(n, ['hops'])) ? { food: 'beer', verdict: 'limit' as const, reason: 'beer' as const } : null);
   if (rule) {
-    // A category rule never makes a product look better than its ingredients.
-    const anyAvoid = flat.some((n) => n.status === 'avoid') && rule.reason !== 'beer' && rule.reason !== 'wine' && rule.reason !== 'spirit';
+    // A category rule never makes a product look better than its ingredients. Beer is brewed from barley
+    // and malt (the Food Guide beer record already accounts for them); any other high-FODMAP ingredient counts.
+    const exempt = (n: IngredientNode) => (rule.reason === 'beer' ? n.matches.every((m) => m.id === 'barley' || m.id === 'malt') : rule.reason === 'wine' || rule.reason === 'spirit');
+    const anyAvoid = flat.some((n) => n.status === 'avoid' && !exempt(n));
     const verdict = anyAvoid ? 'avoid' : rule.verdict;
     const reasons: Reason[] = [rule.reason];
     if (!nodes.length) reasons.push('noIngredients');
@@ -537,4 +575,31 @@ export function analyzeProduct(input: ProductInput): ProductAnalysis {
     reasons.push('allClear');
   }
   return { ...base, verdict, reasons, evidence: verdict === 'check' ? 'insufficient' : 'ingredients' };
+}
+
+// ---------- OCR support ----------
+
+let vocab: string[] | null = null;
+
+/**
+ * Suggests the full word for a fragment that looks cut off at the edge of a
+ * photo ("throsine" → "erythrosine", "bicarbo" → "bicarbonate"). Returns null
+ * when there is no single plausible completion. A suggestion is only shown to
+ * the user; it is never applied without their confirmation.
+ */
+export function completionFor(fragment: string): string | null {
+  const f = normKey(fragment);
+  if (f.length < 4 || f.includes(' ') || /\d/.test(f)) return null;
+  if (getIndex().get(f)?.some((t) => t.words.length === 1)) return null; // already a whole known word
+  if (!vocab) vocab = [...new Set(allTerms.flatMap((t) => t.words).filter((w) => w.length >= 6 && !/\d/.test(w)))];
+  if (vocab.includes(f)) return null;
+  const found = vocab.filter((w) => w.length >= f.length + 2 && (w.endsWith(f) || w.startsWith(f)));
+  if (!found.length || found.length > 2) return null;
+  return found.sort((a, b) => a.length - b.length)[0];
+}
+
+/** True when the words are a known ingredient term (or contain one). */
+export function isKnownText(text: string): boolean {
+  const words = normKey(text).split(' ').filter(Boolean);
+  return words.length > 0 && (findHits(words).length > 0 || codesIn(text).length > 0);
 }

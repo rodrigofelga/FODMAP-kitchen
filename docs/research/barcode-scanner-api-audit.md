@@ -24,7 +24,7 @@ Verified against official documentation and live test calls on 13 Dec 2026. "Ver
 ### Open Food Facts — ENABLED (primary)
 - **Docs:** https://openfoodfacts.github.io/openfoodfacts-server/api/ (read 13 Dec 2026, server v2.132.0).
 - **Version:** API v3 (latest v3.6) is "current — recommended"; v2 is deprecated. The scanner uses `GET https://world.openfoodfacts.org/api/v3/product/{code}?fields=…`.
-- **Auth:** none for reads; a custom User-Agent is requested. Browsers cannot set `User-Agent`, so requests send `app_name=MyFODMAPKitchen` as a query parameter, and no personal contact details.
+- **Auth:** none for reads; OFF asks for a custom User-Agent in the form `AppName/Version (ContactEmail)`. Browsers cannot set `User-Agent`, and OFF documents no read-side alternative (its `app_name`/`app_version`/`app_uuid` parameters are documented for write queries). Requests send `app_name=MyFODMAPKitchen&app_version=1.1.1` anyway, and no personal contact details. **Re-checked 13 Dec 2026:** routing reads through the Worker so a custom User-Agent could be set was evaluated and rejected: OFF limits are per IP (15 product reads, 10 searches per minute) and apply per user when requests come from users' devices, whereas a Worker proxy would pool every user behind shared Cloudflare egress addresses and risk a ban. OFF also asks API users to fill in a short usage form; that is for the project owner to do (pending).
 - **Rate limits:** 15 req/min/IP for product reads; 10 req/min/IP for searches ("don't use it for search-as-you-type"). Limits apply **per user** when requests come from users' devices. Global limits can also return HTTP 503.
 - **Decision:** called **directly from the browser** (CORS works, verified), never through the Worker. Proxying would put every user behind Cloudflare's shared egress IPs and hit 15/min almost immediately. The client enforces ≤10 product reads/min and ≤6 searches/min per device, and search runs only on submit.
 - **Search:** Search-a-licious `https://search.openfoodfacts.org/search?q=…` (verified 200 with CORS), with `cgi/search.pl` as a fallback (verified 200; `api/v2/search` returned 503 during testing).
@@ -41,9 +41,10 @@ Verified against official documentation and live test calls on 13 Dec 2026. "Ver
   - only valid GTINs are accepted;
   - fixed upstream URL (no open proxy);
   - 4 s timeout;
-  - successful and not-found answers stored in the Cloudflare Cache API (free) for 30 days;
+  - successful and not-found answers stored in the Cloudflare Cache API (free) for 7 days (no caching terms are published, so retention is kept short);
   - a 429 opens a circuit breaker until `Retry-After` (cached so all isolates in the data centre respect it);
-  - a per-isolate cap of 60 upstream calls/day.
+  - a quota shared across isolates in a reserved Durable Object instance: 80 calls/day and 5/minute (documented free limits, re-checked 13 Dec 2026: 100 combined requests/day, 6 lookups/minute, 429 with `EXCEED_LIMIT`/`TOO_FAST`), failing closed;
+  - a per-isolate cap of 60 upstream calls/day as a secondary guard.
   - Global enforcement across all data centres is not possible without a paid or extra resource. Because the only consequence of exceeding the free quota is a 429 (no cost), the provider stays enabled and degrades gracefully.
 - **Licence/caching:** the terms do not grant redistribution of offers data. Only title, brand and category are shown; images and offers are discarded, and nothing is persisted beyond the user's own scan history.
 

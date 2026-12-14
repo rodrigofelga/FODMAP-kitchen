@@ -15,6 +15,8 @@ import type { ProductRecord, ProviderId } from './types';
 export const OFF_BASE = 'https://world.openfoodfacts.org';
 export const OFF_SEARCH = 'https://search.openfoodfacts.org/search';
 const APP = 'MyFODMAPKitchen';
+/** Browsers cannot set a custom User-Agent, so the app identifies itself with these parameters (no personal data). */
+const APP_VERSION = '1.1.1';
 /** Cached products are refreshed after this long when online. */
 export const STALE_AFTER_MS = 30 * 24 * 3600 * 1000;
 
@@ -182,6 +184,8 @@ export function offRecord(raw: unknown, gtin: Gtin | null, lang: string, now = D
     ingredients = cleanText(p.ingredients_text, 4000);
     ingredientsLang = cleanText(p.lang, 5);
   }
+  // OFF marks allergens as _milk_ in ingredient texts.
+  ingredients = ingredients?.replace(/_([^_]+)_/g, '$1');
   const name = want.map((l) => cleanText(p[`product_name_${l}`], 200)).find(Boolean) ?? cleanText(p.product_name, 200) ?? cleanText(p.generic_name, 200) ?? '';
   const states = cleanTags(p.states_tags, 60);
   const nutr = p.nutriments && typeof p.nutriments === 'object' ? (p.nutriments as Record<string, unknown>) : {};
@@ -222,7 +226,7 @@ export function offRecord(raw: unknown, gtin: Gtin | null, lang: string, now = D
 export async function offLookup(g: Gtin, lang: string): Promise<ProductRecord | null> {
   for (const code of lookupCodes(g).slice(0, 2)) {
     if (!takeBudget('offProduct')) throw new ProviderError('rate_limited', 'off');
-    const { status, body } = await fetchJson(`${OFF_BASE}/api/v3/product/${code}?fields=${OFF_FIELDS}&app_name=${APP}`, 'off');
+    const { status, body } = await fetchJson(`${OFF_BASE}/api/v3/product/${code}?fields=${OFF_FIELDS}&app_name=${APP}&app_version=${APP_VERSION}`, 'off');
     const b = body as { status?: string; product?: unknown } | null;
     if (status === 404 || b?.status === 'failure' || !b?.product) continue;
     if (status !== 200) throw new ProviderError('invalid_response', 'off');
@@ -257,7 +261,7 @@ export async function offSearch(q: string): Promise<SearchHit[]> {
     return parse((body as { hits?: unknown })?.hits);
   } catch (e) {
     if (e instanceof ProviderError && e.code === 'offline') throw e;
-    const { body } = await fetchJson(`${OFF_BASE}/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&json=1&page_size=20&fields=code,product_name,brands&app_name=${APP}`, 'off', { retries: 0 });
+    const { body } = await fetchJson(`${OFF_BASE}/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&json=1&page_size=20&fields=code,product_name,brands&app_name=${APP}&app_version=${APP_VERSION}`, 'off', { retries: 0 });
     return parse((body as { products?: unknown })?.products);
   }
 }

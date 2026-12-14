@@ -13,7 +13,7 @@ import { addToActiveList, productItem } from '../lib/scanner/groceryLink';
 import { logDb, productDb } from '../lib/scanner/productDb';
 import { lookupBarcode, ProviderError } from '../lib/scanner/providers';
 import { parseBarcode } from '../lib/scanner/barcode';
-import type { ConsumptionEntry, ProductRecord } from '../lib/scanner/types';
+import { MEALS, UNITS, type ConsumptionEntry, type ProductRecord } from '../lib/scanner/types';
 import { analyse, localInput, newId, notifyScanner, saveProduct, tagLabel, useSaved, VERDICT_RANK } from '../lib/scanner/useScanner';
 import { LabelOcr } from '../components/scanner/LabelOcr';
 import { VerdictBadge } from '../components/scanner/VerdictBadge';
@@ -119,8 +119,8 @@ export function ProductPage() {
     notifyScanner();
   };
 
-  const saveText = async (text: string, complete: boolean, source: 'manual' | 'ocr') => {
-    await update({ ...p, ingredientsText: text, ingredientsComplete: complete, ingredientsSource: source, userCorrected: true });
+  const saveText = async (text: string, complete: boolean, source: 'manual' | 'ocr', labelInfo?: string[]) => {
+    await update({ ...p, ingredientsText: text, ingredientsComplete: complete, ingredientsSource: source, userCorrected: true, ...(labelInfo?.length ? { labelInfo } : {}) });
     setEdit('none');
   };
 
@@ -134,7 +134,7 @@ export function ProductPage() {
   const saveLog = async () => {
     const quantity = Number(qty.replace(',', '.'));
     if (!(quantity > 0)) return;
-    await logDb.put({ id: newId('c'), kind: 'consumption', productId: p.id, productName: p.name, at: new Date(at).getTime() || Date.now(), quantity, unit, meal, note: note.trim().slice(0, 500) || undefined });
+    await logDb.put({ id: newId('c'), kind: 'consumption', productId: p.id, productName: p.name, source: 'product', at: new Date(at).getTime() || Date.now(), quantity, unit, meal, note: note.trim().slice(0, 500) || undefined });
     setEdit('none');
     setNote('');
     setMsg(t.journal.saved);
@@ -267,6 +267,17 @@ export function ProductPage() {
               </ul>
             </>
           )}
+          {!!p.labelInfo?.length && (
+            <>
+              <h3 className="small">{t.result.labelInfoTitle}</h3>
+              <p className="small muted">{t.result.labelInfoHint}</p>
+              <ul className="small muted">
+                {p.labelInfo.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+            </>
+          )}
         </section>
 
         <div className="row scan-buttons">
@@ -327,7 +338,7 @@ export function ProductPage() {
             </div>
           </section>
         )}
-        {edit === 'ocr' && <LabelOcr onConfirm={(text, complete) => void saveText(text, complete, 'ocr')} onCancel={() => setEdit('none')} />}
+        {edit === 'ocr' && <LabelOcr onConfirm={(text, complete, info) => void saveText(text, complete, 'ocr', info)} onCancel={() => setEdit('none')} />}
         {edit === 'log' && (
           <section className="card">
             <h2>{t.journal.consumptionTitle}</h2>
@@ -340,7 +351,7 @@ export function ProductPage() {
               <div className="field">
                 <label htmlFor="log-unit">{t.journal.unit}</label>
                 <select id="log-unit" value={unit} onChange={(e) => setUnit(e.target.value as ConsumptionEntry['unit'])}>
-                  {(['serving', 'unit', 'g', 'ml'] as const).map((u) => (
+                  {UNITS.map((u) => (
                     <option key={u} value={u}>
                       {t.journal.units[u]}
                     </option>
@@ -350,9 +361,9 @@ export function ProductPage() {
               <div className="field">
                 <label htmlFor="log-meal">{t.journal.meal}</label>
                 <select id="log-meal" value={meal} onChange={(e) => setMeal(e.target.value as ConsumptionEntry['meal'])}>
-                  {(['breakfast', 'lunch', 'dinner', 'snack'] as const).map((x) => (
+                  {MEALS.map((x) => (
                     <option key={x} value={x}>
-                      {m.meals[x]}
+                      {t.journal.meals[x]}
                     </option>
                   ))}
                 </select>

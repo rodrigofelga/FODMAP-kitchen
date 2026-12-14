@@ -37,26 +37,40 @@ export interface ProductRecord {
   inHistory: boolean;
   scannedAt: number;
   userCorrected: boolean;
+  /** Label declarations captured with OCR ("may contain…", "lactose-free", serving size). Shown, never analysed as ingredients. */
+  labelInfo?: string[];
   /** Free-text note the user attached. */
   note?: string;
 }
 
 export type LogKind = 'consumption' | 'symptoms';
 
+export const UNITS = ['g', 'ml', 'serving', 'unit', 'cup', 'tbsp', 'tsp', 'oz', 'slice', 'piece'] as const;
+export type Unit = (typeof UNITS)[number];
+export const MEALS = ['breakfast', 'lunch', 'dinner', 'snack', 'drink', 'other'] as const;
+export type Meal = (typeof MEALS)[number];
+
 export interface ConsumptionEntry {
   id: string;
   kind: 'consumption';
+  /** `gtin:…`/`manual:…` for a saved product, `food:<slug>` for a food or meal typed in the journal. */
   productId: string;
   productName: string;
+  /** What was logged; entries from before v1.1.1 are products. */
+  source?: 'product' | 'food' | 'meal';
   at: number;
   quantity: number;
-  unit: 'g' | 'ml' | 'serving' | 'unit';
-  meal: 'breakfast' | 'lunch' | 'dinner' | 'snack';
+  unit: Unit;
+  meal: Meal;
   note?: string;
 }
 
-export const SYMPTOMS = ['pain', 'upperDiscomfort', 'bloating', 'gas', 'nausea', 'reflux', 'acidBurping', 'fullness', 'bowelChange'] as const;
+export const SYMPTOMS = ['pain', 'upperDiscomfort', 'leftRibPain', 'bloating', 'gas', 'nausea', 'reflux', 'acidBurping', 'fullness', 'reducedAppetite', 'analDiscomfort', 'bowelChange'] as const;
 export type Symptom = (typeof SYMPTOMS)[number];
+
+export const POSITIONS = ['lying', 'sitting', 'standing', 'walking', 'any'] as const;
+export const TIMINGS = ['fasting', 'beforeEating', 'afterEating', 'night', 'unrelated'] as const;
+export const RELIEF = ['eating', 'walking', 'burping', 'passingGas', 'bowelMovement', 'nothing'] as const;
 
 export interface SymptomEntry {
   id: string;
@@ -66,6 +80,17 @@ export interface SymptomEntry {
   scores: Partial<Record<Symptom, number>>;
   /** Bristol stool form 1–7, optional. */
   stool?: number;
+  /** Bowel movements since the last entry or that day, as the user counts them. */
+  bowelMovements?: number;
+  /** Feeling of incomplete evacuation. */
+  incomplete?: boolean;
+  position?: (typeof POSITIONS)[number];
+  timing?: (typeof TIMINGS)[number];
+  /** What made symptoms better, if anything. */
+  relief?: (typeof RELIEF)[number][];
+  /** Free text: name, dose, time. */
+  medications?: string;
+  weight?: { value: number; unit: 'kg' | 'lb' };
   note?: string;
 }
 

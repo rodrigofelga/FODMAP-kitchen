@@ -1,0 +1,4050 @@
+{
+ "source": "Open Food Facts (https://world.openfoodfacts.org), search.openfoodfacts.org, retrieved 2026-12-14T00:11:28.572Z",
+ "licence": "Open Database License (ODbL) 1.0; individual contents under the Database Contents License (DbCL) 1.0. Excerpt used only as a test fixture.",
+ "products": [
+  {
+   "market": "CA",
+   "query": "white rice",
+   "code": "0016655204090",
+   "product_name": "White Rice",
+   "brands": "Natures Emporium",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "0.25 cup (45 g)"
+  },
+  {
+   "market": "CA",
+   "query": "white rice",
+   "code": "0813546020483",
+   "product_name": "White Rice",
+   "brands": "nutristore",
+   "lang": "en",
+   "ingredients_text": "Long grain rice enriched with niacin, Ferric phosphate, Thiamine mononitrate, Folic acid",
+   "ingredients_text_en": "Long grain rice enriched with niacin, Ferric phosphate, Thiamine mononitrate, Folic acid",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "49 g"
+  },
+  {
+   "market": "CA",
+   "query": "white rice",
+   "code": "0059749902373",
+   "product_name": "Riz blanc - grains longs",
+   "brands": "selection",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "0.25 cup (45 g)"
+  },
+  {
+   "market": "CA",
+   "query": "rice cakes",
+   "code": "0055577107874",
+   "product_name": "Rice Cakes",
+   "brands": "QUAKER",
+   "lang": "en",
+   "ingredients_text": "whole grain brown rice, corn (with germ removed), seasoning (cheddar cheese (cultured milk, salt, enzymes), salt, whey imilk buttermilk, milk ingredients, corn maltodextrin, natural and artificial flavour, corn starch, modified corn starch, citric acid, yeastextract, potassium chloride, tricalcium phosphate, onion powder, ascorbic acid, tocopherols, ascorbyl palmitate), milk ingredients, butter blend (butter (cream, salt, skim milk powder, tocopherols, ascorbyl palmitate, silicon dioxide), sunflower oil, glucose solids, salt, natural and artificial flavours (soy, milk, mustard), modified corn starch, lacticacid. contains milk, soy, and mustard ingredients. danotiueatin toasted od microalave deceal dacto drecedve erecunecs",
+   "ingredients_text_en": "whole grain brown rice, corn (with germ removed), seasoning (cheddar cheese (cultured milk, salt, enzymes), salt, whey imilk buttermilk, milk ingredients, corn maltodextrin, natural and artificial flavour, corn starch, modified corn starch, citric acid, yeastextract, potassium chloride, tricalcium phosphate, onion powder, ascorbic acid, tocopherols, ascorbyl palmitate), milk ingredients, butter blend (butter (cream, salt, skim milk powder, tocopherols, ascorbyl palmitate, silicon dioxide), sunflower oil, glucose solids, salt, natural and artificial flavours (soy, milk, mustard), modified corn starch, lacticacid. contains milk, soy, and mustard ingredients. danotiueatin toasted od microalave deceal dacto drecedve erecunecs",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 16.6666666666667
+   },
+   "serving_size": "12g"
+  },
+  {
+   "market": "CA",
+   "query": "rice cakes",
+   "code": "0060383109837",
+   "product_name": "Rice Cake",
+   "brands": "PC",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 20
+   },
+   "serving_size": "1 rice cake (15 g)"
+  },
+  {
+   "market": "CA",
+   "query": "rice cakes",
+   "code": "0751488669257",
+   "product_name": "Rice cake",
+   "brands": "ilios",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 cake (10 g)"
+  },
+  {
+   "market": "CA",
+   "query": "maple syrup",
+   "code": "0059749973762",
+   "product_name": "Maple Syrup",
+   "brands": "life-smart",
+   "lang": "en",
+   "ingredients_text": "Organic Maple Syrup 100%",
+   "ingredients_text_en": "Organic Maple Syrup 100%",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "60 ml"
+  },
+  {
+   "market": "CA",
+   "query": "maple syrup",
+   "code": "0096619679133",
+   "product_name": "Maple Syrup",
+   "brands": "Kirkland",
+   "lang": "en",
+   "ingredients_text": "Pure Organic Maple Syrup",
+   "ingredients_text_en": "Pure Organic Maple Syrup",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 serving (30 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "maple syrup",
+   "code": "0056183100686",
+   "product_name": "Maple Syrup",
+   "brands": "the-maple-treat",
+   "lang": "en",
+   "ingredients_text": "Maple syrup",
+   "ingredients_text_en": "Maple syrup",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "olive oil",
+   "code": "0041736000053",
+   "product_name": "Olive Oil",
+   "brands": "Filippo Berio",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 90
+   },
+   "serving_size": "2 Portions (10 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "olive oil",
+   "code": "0061361545258",
+   "product_name": "Olive Oil",
+   "brands": "urban-gourmet",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 90
+   },
+   "serving_size": "1 portion (10 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "olive oil",
+   "code": "0061736004515",
+   "product_name": "Olive Oil",
+   "brands": "Filippo Berio",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 90
+   },
+   "serving_size": "1 serving (10 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "tuna in water",
+   "code": "0065302006273",
+   "product_name": "Albacore Tuna Flaked in Water",
+   "brands": "Ocean's",
+   "lang": "en",
+   "ingredients_text": "white tuna",
+   "ingredients_text_en": "white tuna",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0.91
+   }
+  },
+  {
+   "market": "CA",
+   "query": "tuna in water",
+   "code": "0066942112294",
+   "product_name": "Flaked Light Tuna in Water",
+   "brands": "Admiral",
+   "lang": "en",
+   "ingredients_text": "Tuna, Water, Vegetable broth (peas & carrots), Salt",
+   "ingredients_text_en": "Tuna, Water, Vegetable broth (peas & carrots), Salt",
+   "ingredients_text_fr": "Thon, Eau, Bouillon de légumes (pois et carrottes), Sel",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0.909090909090909
+   },
+   "serving_size": "55 g"
+  },
+  {
+   "market": "CA",
+   "query": "tuna in water",
+   "code": "0055742501988",
+   "product_name": "Chunk light tuna in water",
+   "brands": "compliments",
+   "lang": "en",
+   "ingredients_text": "Thon, eau et sel",
+   "ingredients_text_en": "Thon, eau et sel",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0.83
+   }
+  },
+  {
+   "market": "CA",
+   "query": "potato chips",
+   "code": "0064100852617",
+   "product_name": "Potato Chips",
+   "brands": "pringles",
+   "lang": "en",
+   "ingredients_text": "Dried potatoes, vegetable oil, rice flour, wheat starch, maltodextrin, mono-and diglycerides, salt, citric acid.",
+   "ingredients_text_en": "Dried potatoes, vegetable oil, rice flour, wheat starch, maltodextrin, mono-and diglycerides, salt, citric acid.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 34.33
+   },
+   "serving_size": "1 PACKAGE (67 g)"
+  },
+  {
+   "market": "CA",
+   "query": "potato chips",
+   "code": "0628678211216",
+   "product_name": "Potato Chips",
+   "brands": "humble",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 36
+   }
+  },
+  {
+   "market": "CA",
+   "query": "potato chips",
+   "code": "0673879000602",
+   "product_name": "Potato Chips",
+   "brands": "Covered Bridge",
+   "lang": "en",
+   "ingredients_text": "Russet potatoes, Canola oil, Vinegar powder (maltodextrin, vinegar), Cane sugar, Sea salt, Yeast, Citric acid",
+   "ingredients_text_en": "Russet potatoes, Canola oil, Vinegar powder (maltodextrin, vinegar), Cane sugar, Sea salt, Yeast, Citric acid",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 28
+   },
+   "serving_size": "50 g"
+  },
+  {
+   "market": "CA",
+   "query": "lactose free milk",
+   "code": "0066800106410",
+   "product_name": "Lactose Free Milk",
+   "brands": "neilson",
+   "lang": "en",
+   "ingredients_text": "",
+   "ingredients_text_en": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 3.2
+   },
+   "serving_size": "1 cup (250 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "lactose free milk",
+   "code": "0068200148403",
+   "product_name": "Lait sans lactose",
+   "brands": "Lactantia",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 3.2
+   },
+   "serving_size": "1 serving (250 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "lactose free milk",
+   "code": "0065244174221",
+   "product_name": "Lait sans lactose 2%",
+   "brands": "Nutrinor",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 2
+   },
+   "serving_size": "1 tasse (250 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "granola bar",
+   "code": "0065633335000",
+   "product_name": "Granola Bar",
+   "brands": "nature-valley",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 16.6666666666667
+   },
+   "serving_size": "1 bar (30 g)"
+  },
+  {
+   "market": "CA",
+   "query": "granola bar",
+   "code": "0096619199778",
+   "product_name": "Granola Bars",
+   "brands": "Kirkland Signature",
+   "lang": "en",
+   "ingredients_text": "milk chocolate (sugar, cocoa butter, milk ingredients, chocolate liquor, soya lecithin, vanilla powder) • caramel fondant (glucose, sugar, milk ingredients, coconut oil, monoglycerides, soya lecithin, salt, pectin) • sugars (glucose, sugar, fructose, honey) • granola (whole rolled oats, sugar, canola oil [canola oil, ascorbic acid, natural flavour], fancy molasses, sodium bicarbonate, soya lecithin) • crisp rice (rice flour, sugar, calcium carbonate, barley malt extract [corn syrup solids, barley malt extract], salt) • frosted crisp rice (rice flour, sugar, canola oil [canola oil, ascorbic acid, natural flavour), calcium carbonate, salt, fancy molasses, sodium bicarbonate, soya lecithin) • canola oil (canola oil, ascorbic acid, natural flavour) • glycerin • dried unsweetened coconut • soya lecithin natural flavour salt• wheat flakes. contains: barley • milk • oats • soya •",
+   "ingredients_text_en": "milk chocolate (sugar, cocoa butter, milk ingredients, chocolate liquor, soya lecithin, vanilla powder) • caramel fondant (glucose, sugar, milk ingredients, coconut oil, monoglycerides, soya lecithin, salt, pectin) • sugars (glucose, sugar, fructose, honey) • granola (whole rolled oats, sugar, canola oil [canola oil, ascorbic acid, natural flavour], fancy molasses, sodium bicarbonate, soya lecithin) • crisp rice (rice flour, sugar, calcium carbonate, barley malt extract [corn syrup solids, barley malt extract], salt) • frosted crisp rice (rice flour, sugar, canola oil [canola oil, ascorbic acid, natural flavour), calcium carbonate, salt, fancy molasses, sodium bicarbonate, soya lecithin) • canola oil (canola oil, ascorbic acid, natural flavour) • glycerin • dried unsweetened coconut • soya lecithin natural flavour salt• wheat flakes. contains: barley • milk • oats • soya •",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 16.1290322580645
+   },
+   "serving_size": "1 bar (31 g)"
+  },
+  {
+   "market": "CA",
+   "query": "granola bar",
+   "code": "0064100123939",
+   "product_name": "Granola bar",
+   "brands": "special-k",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "pasta sauce",
+   "code": "0057000012460",
+   "product_name": "Pasta Sauce",
+   "brands": "classico",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0.416666666666667
+   },
+   "serving_size": "1 portion (0.5 cup)"
+  },
+  {
+   "market": "CA",
+   "query": "pasta sauce",
+   "code": "0058641006332",
+   "product_name": "Pasta Sauce",
+   "brands": "Paese Mio",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 4.16666666666667
+   },
+   "serving_size": "1 portion (0.5 cup)"
+  },
+  {
+   "market": "CA",
+   "query": "pasta sauce",
+   "code": "0063211060362",
+   "product_name": "Pasta sauce",
+   "brands": "prego",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0.8
+   },
+   "serving_size": "1 portion (0.5 cup)"
+  },
+  {
+   "market": "CA",
+   "query": "crackers",
+   "code": "0059749999021",
+   "product_name": "Crackers",
+   "brands": "irresistible",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 16.6666666666667
+   },
+   "serving_size": "4 crackers (18 g)"
+  },
+  {
+   "market": "CA",
+   "query": "crackers",
+   "code": "0061243710651",
+   "product_name": "crackers",
+   "brands": "Lesley Stowe Fine Foods",
+   "lang": "en",
+   "ingredients_text": "Unbleached wheat flour, Sugars (sugar, brown sugar, honey) Pumpkin seeds, Cranberries, Flax seeds, Hazelnuts, Organic skim milk powder, Sesame seeds, Baking soda, Sea salt, Sunflower oil, Citric acid.",
+   "ingredients_text_en": "Unbleached wheat flour, Sugars (sugar, brown sugar, honey) Pumpkin seeds, Cranberries, Flax seeds, Hazelnuts, Organic skim milk powder, Sesame seeds, Baking soda, Sea salt, Sunflower oil, Citric acid.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 12.5
+   },
+   "serving_size": "4 crackers (20 g)"
+  },
+  {
+   "market": "CA",
+   "query": "crackers",
+   "code": "00008735",
+   "product_name": "Crackers",
+   "brands": "premium-plus",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 7.36842105263158
+   },
+   "serving_size": "19g"
+  },
+  {
+   "market": "CA",
+   "query": "ice cream cones",
+   "code": "0059332354169",
+   "product_name": "Cones",
+   "brands": "bonbon-rio",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 cone (4 g)"
+  },
+  {
+   "market": "CA",
+   "query": "ice cream cones",
+   "code": "0628915083330",
+   "product_name": "Ice cream cones",
+   "brands": "great-value",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "1unit"
+  },
+  {
+   "market": "CA",
+   "query": "ice cream cones",
+   "code": "0060383202613",
+   "product_name": "Ice Cream Cones",
+   "brands": "unknown",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   }
+  },
+  {
+   "market": "CA",
+   "query": "yogurt",
+   "code": "0056920060211",
+   "product_name": "Yoplait source",
+   "brands": "Yoplait Source",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   }
+  },
+  {
+   "market": "CA",
+   "query": "yogurt",
+   "code": "0061483040105",
+   "product_name": "3.25% Dahi Yogurt",
+   "brands": "Suraj",
+   "lang": "fr",
+   "ingredients_text": "Lait écrémé, Crème, Poudre de lait écrémé, Culture bactérienne.",
+   "ingredients_text_en": "",
+   "ingredients_text_fr": "Lait écrémé, Crème, Poudre de lait écrémé, Culture bactérienne.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 3.42857142857143
+   },
+   "serving_size": "175g"
+  },
+  {
+   "market": "CA",
+   "query": "yogurt",
+   "code": "0068200357706",
+   "product_name": "Yogurt",
+   "brands": "dahi",
+   "lang": "en",
+   "ingredients_text": "SKIM MILK, CREAM, MILK PROTEIN CONCENTRATE, ACTIVE BACTERIAL CULTURES",
+   "ingredients_text_en": "SKIM MILK, CREAM, MILK PROTEIN CONCENTRATE, ACTIVE BACTERIAL CULTURES",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 2.5
+   },
+   "serving_size": "125 g"
+  },
+  {
+   "market": "CA",
+   "query": "soup",
+   "code": "1064277838710",
+   "product_name": "soup",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "cooking try this chic brown rica chicken fat, chicken meat, vegetable oil (corn, canola and/or soybean), cream (milk), yeast extract, soy protein isolate, onion powder, vinegar, beta carotene, flavour (contains celery). ingrédients : bouillon de poulet (eau, fond de poulet), amidon de maïs modifié, farine de blé, gras de poulet, viande de poulet, huile végétále (maïs, canola ou/et soya), crème (lait), extrait de levure, isolat de protéines de soya, poudre d'oignon, vinaigre, bệta-carotène, savéur (contient céleri). idéa pour cuisine essayez a poule t a acon zas 2% predado le site : www.cookwithcampbells.ca/ www.cuisinezaveccampb mpany mc/md utilisée sous licence de la campbell soup company 1-800-410",
+   "ingredients_text_en": "cooking try this chic brown rica chicken fat, chicken meat, vegetable oil (corn, canola and/or soybean), cream (milk), yeast extract, soy protein isolate, onion powder, vinegar, beta carotene, flavour (contains celery). ingrédients : bouillon de poulet (eau, fond de poulet), amidon de maïs modifié, farine de blé, gras de poulet, viande de poulet, huile végétále (maïs, canola ou/et soya), crème (lait), extrait de levure, isolat de protéines de soya, poudre d'oignon, vinaigre, bệta-carotène, savéur (contient céleri). idéa pour cuisine essayez a poule t a acon zas 2% predado le site : www.cookwithcampbells.ca/ www.cuisinezaveccampb mpany mc/md utilisée sous licence de la campbell soup company 1-800-410",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "soup",
+   "code": "0063211102406",
+   "product_name": "Soup",
+   "brands": "campbells",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "125ml"
+  },
+  {
+   "market": "CA",
+   "query": "soup",
+   "code": "0808912038742",
+   "product_name": "Soup",
+   "brands": "Farm Boy",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 5.83333333333333
+   },
+   "serving_size": "1 portion (1 cup)"
+  },
+  {
+   "market": "CA",
+   "query": "bread",
+   "code": "0068788050013",
+   "product_name": "bread",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "enriched wheat flour, water, granulated sugar, shortening, yeast, salt",
+   "ingredients_text_en": "enriched wheat flour, water, granulated sugar, shortening, yeast, salt",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "bread",
+   "code": "0064947130220",
+   "product_name": "Bread",
+   "brands": "Wonder",
+   "lang": "en",
+   "ingredients_text": "Enriched wheat flour, Water, Sugar, Vegetable oil, Yeast, Salt, Defatted soy flour, Calcium propionate, Vegetable monoglycerides, Sodium stearoyl-2-lactylate, Sorbic acid, Enzymes, Ascorbic acid, Wheat gluten, L-cysteine hydrochloride",
+   "ingredients_text_en": "Enriched wheat flour, Water, Sugar, Vegetable oil, Yeast, Salt, Defatted soy flour, Calcium propionate, Vegetable monoglycerides, Sodium stearoyl-2-lactylate, Sorbic acid, Enzymes, Ascorbic acid, Wheat gluten, L-cysteine hydrochloride",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 3.17460317460317
+   },
+   "serving_size": "63 g"
+  },
+  {
+   "market": "CA",
+   "query": "bread",
+   "code": "0219354804992",
+   "product_name": "Bread",
+   "brands": "farm-boy",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 3.57142857142857
+   },
+   "serving_size": "2 slices (56 g)"
+  },
+  {
+   "market": "CA",
+   "query": "ketchup",
+   "code": "0062639324773",
+   "product_name": "Ketchup",
+   "brands": "Western Family",
+   "lang": "en",
+   "ingredients_text": "tomatoes, sugar, vinegar, salt, spices, _celery_, onion powder, garlic powder,",
+   "ingredients_text_en": "tomatoes, sugar, vinegar, salt, spices, _celery_, onion powder, garlic powder,",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   }
+  },
+  {
+   "market": "CA",
+   "query": "ketchup",
+   "code": "05732401",
+   "product_name": "Ketchup",
+   "brands": "heinz",
+   "lang": "fr",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   }
+  },
+  {
+   "market": "CA",
+   "query": "ketchup",
+   "code": "0055742545999",
+   "product_name": "Ketchup",
+   "brands": "compliments",
+   "lang": "en",
+   "ingredients_text": "",
+   "ingredients_text_en": "",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "cereal",
+   "code": "0065633132849",
+   "product_name": "Cereal",
+   "brands": "Honey Nut Cheerios",
+   "lang": "en",
+   "ingredients_text": "Whole grain oats, sugars (sugar, honey, golden syrup), corn starch, salt, calcium carbonate, high monounsaturated canola oil, high monounsaturated sunflower oil, trisodium phosphate, tocopherols, natural almond flavor, monoglycerides, iron, niacinamide (vitamin B3), calcium pantothenate (vitamin B5), pyridoxine hydrochloride (vitamin B6), folate. Contains: oats, almonds.",
+   "ingredients_text_en": "Whole grain oats, sugars (sugar, honey, golden syrup), corn starch, salt, calcium carbonate, high monounsaturated canola oil, high monounsaturated sunflower oil, trisodium phosphate, tocopherols, natural almond flavor, monoglycerides, iron, niacinamide (vitamin B3), calcium pantothenate (vitamin B5), pyridoxine hydrochloride (vitamin B6), folate. Contains: oats, almonds.",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 5.40540540540541
+   },
+   "serving_size": "1 serving (37 g)"
+  },
+  {
+   "market": "CA",
+   "query": "cereal",
+   "code": "0065000138207",
+   "product_name": "oat cereal",
+   "brands": "nestle",
+   "lang": "en",
+   "ingredients_text": "Oat flour*, Dry skim milk, Canola oilt, High oleic sunflower oil*, Sunflower oil*, Bifidobacterium lactis, Dipotassium phosphate, Amylaset. Vitamins and Iron: Thiamine mononitrate+, Riboflavint, Niacinamide, Ferrous Fumarate. Contains: Oat, Milk. May contain: Wheat, Barley, Rye.",
+   "ingredients_text_en": "Oat flour*, Dry skim milk, Canola oilt, High oleic sunflower oil*, Sunflower oil*, Bifidobacterium lactis, Dipotassium phosphate, Amylaset. Vitamins and Iron: Thiamine mononitrate+, Riboflavint, Niacinamide, Ferrous Fumarate. Contains: Oat, Milk. May contain: Wheat, Barley, Rye.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 12.5
+   }
+  },
+  {
+   "market": "CA",
+   "query": "cereal",
+   "code": "0800794110011",
+   "product_name": "Cereal Crackers",
+   "brands": "Watson",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 25
+   },
+   "serving_size": "20 craquelins (20 g)"
+  },
+  {
+   "market": "CA",
+   "query": "beer",
+   "code": "0062067567353",
+   "product_name": "Beer",
+   "brands": "Budweiser",
+   "lang": "en",
+   "ingredients_text": "barley",
+   "ingredients_text_en": "barley",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "beer",
+   "code": "0062067382178",
+   "product_name": "Stella Artois",
+   "brands": "Stella Artois",
+   "lang": "fr",
+   "ingredients_text": "Alcool",
+   "ingredients_text_fr": "Alcool",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "beer",
+   "code": "88005362",
+   "product_name": "Bière",
+   "brands": "Cass",
+   "lang": "fr",
+   "ingredients_text": "malt d'orge, malt, amidon, eau",
+   "ingredients_text_en": "hop, malt, starch, water",
+   "ingredients_text_fr": "malt d'orge, malt, amidon, eau",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "33 cl"
+  },
+  {
+   "market": "US",
+   "query": "rice noodles",
+   "code": "0081652086048",
+   "product_name": "Rice noodle",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Rice flour, tapioca starch, water.",
+   "ingredients_text_en": "Rice flour, tapioca starch, water.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "50 g (50 g)"
+  },
+  {
+   "market": "US",
+   "query": "rice noodles",
+   "code": "0085968009104",
+   "product_name": "Rice noodles",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "white rice tapioca starch",
+   "ingredients_text_en": "white rice tapioca starch",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   }
+  },
+  {
+   "market": "US",
+   "query": "rice noodles",
+   "code": "0634913000187",
+   "product_name": "Rice noodle",
+   "brands": "Woo kee",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 1.99
+   },
+   "serving_size": "151g"
+  },
+  {
+   "market": "US",
+   "query": "polenta",
+   "code": "4260042317221",
+   "product_name": "Polenta",
+   "brands": "Bio Company",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 1
+   }
+  },
+  {
+   "market": "US",
+   "query": "polenta",
+   "code": "8005417020957",
+   "product_name": "Polenta",
+   "brands": "Fior Di Maiella",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 3
+   },
+   "serving_size": "0.5 cup dry (50 g)"
+  },
+  {
+   "market": "US",
+   "query": "polenta",
+   "code": "0041224721500",
+   "product_name": "Polenta",
+   "brands": "Roland",
+   "lang": "en",
+   "ingredients_text": "CORNMEAL",
+   "ingredients_text_en": "CORNMEAL",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 1.25
+   },
+   "serving_size": "0.25 cup (40 g)"
+  },
+  {
+   "market": "US",
+   "query": "sparkling water",
+   "code": "0007203671737",
+   "product_name": "Sparkling water",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Carbonated water, natural flavor.",
+   "ingredients_text_en": "Carbonated water, natural flavor.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 CAN (355 ml)"
+  },
+  {
+   "market": "US",
+   "query": "sparkling water",
+   "code": "0012993112042",
+   "product_name": "Sparkling Water",
+   "brands": "Winter Brook Corporation",
+   "lang": "en",
+   "ingredients_text": "CARBONATED WATER, NATURAL FLAVOR.",
+   "ingredients_text_en": "CARBONATED WATER, NATURAL FLAVOR.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "355g"
+  },
+  {
+   "market": "US",
+   "query": "sparkling water",
+   "code": "0012993221034",
+   "product_name": "Sparkling Water",
+   "brands": "La Croix",
+   "lang": "en",
+   "ingredients_text": "CARBONATED WATER, NATURAL FLAVOR.",
+   "ingredients_text_en": "CARBONATED WATER, NATURAL FLAVOR.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "355g"
+  },
+  {
+   "market": "US",
+   "query": "ground coffee",
+   "code": "0021130451333",
+   "product_name": "Ground coffee",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "US",
+   "query": "ground coffee",
+   "code": "0025500304519",
+   "product_name": "Ground coffee",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "coffee",
+   "ingredients_text_en": "coffee",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "177ml"
+  },
+  {
+   "market": "US",
+   "query": "ground coffee",
+   "code": "0043000083741",
+   "product_name": "Coffee - Ground",
+   "brands": "maxwell-house",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "US",
+   "query": "green tea",
+   "code": "0072392339990",
+   "product_name": "Green tea, green",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Citric acid, natural flavors, green tea powder, potassium citrate, aspartameâ€ , contains 2% or less of the following: ascorbic acid (vitamin c), acesulfame potassium, calcium silicate.",
+   "ingredients_text_en": "Citric acid, natural flavors, green tea powder, potassium citrate, aspartameâ€ , contains 2% or less of the following: ascorbic acid (vitamin c), acesulfame potassium, calcium silicate.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "0.5 STICK (0.6 g)"
+  },
+  {
+   "market": "US",
+   "query": "green tea",
+   "code": "0000105000219",
+   "product_name": "Green Tea",
+   "brands": "Lagg's",
+   "lang": "en",
+   "ingredients_text": "GREEN TEA.",
+   "ingredients_text_en": "GREEN TEA.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "30.05047g"
+  },
+  {
+   "market": "US",
+   "query": "green tea",
+   "code": "0007078439254",
+   "product_name": "Green Tea",
+   "brands": "Tops",
+   "lang": "en",
+   "ingredients_text": "Green tea.",
+   "ingredients_text_en": "Green tea.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 TEA BAG (1.8 g)"
+  },
+  {
+   "market": "US",
+   "query": "honey",
+   "code": "0716286000350",
+   "product_name": "Honey",
+   "brands": "Champlain Valley Apiaries",
+   "lang": "en",
+   "ingredients_text": "",
+   "ingredients_text_en": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 Tbsp (21 g)"
+  },
+  {
+   "market": "US",
+   "query": "honey",
+   "code": "0021273100167",
+   "product_name": "Pure Clover Honey",
+   "brands": "Gunter's",
+   "lang": "en",
+   "ingredients_text": "",
+   "ingredients_text_en": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 tbsp (21g)"
+  },
+  {
+   "market": "US",
+   "query": "honey",
+   "code": "0036800446427",
+   "product_name": "U.s. grade a honey",
+   "brands": "food-club",
+   "lang": "en",
+   "ingredients_text": "Honey.",
+   "ingredients_text_en": "Honey.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 Tbsp (21 g)"
+  },
+  {
+   "market": "US",
+   "query": "protein bar",
+   "code": "0850087638074",
+   "product_name": "Protein Bar Reimagined™ Chocolate Brownie",
+   "brands": "Blood Sugar Friendly",
+   "lang": "en",
+   "ingredients_text": "Milk Protein Concentrate, Soluble Tapioca Fiber, Milk Protein Isolate, Allulose Syrup, Allulose, Whey Protein Crisps (Whey Protein Isolate, Tapioca Starch, Salt), Creatine Monohydrate, Cocoa Butter, Avocado Oil, Cocoa (Processed with Alkali), Plant-Fiber Emulsifier, Natural Chocolate Flavor, Coconut Oil, Himalayan Pink Salt, Tocotrienols (DeltaGold®), Fermented Reb M (OnoSweet®), Rosemary Extract, Ascorbyl Palmitate, Heat-Treated Lactobacillus casei.",
+   "ingredients_text_en": "Milk Protein Concentrate, Soluble Tapioca Fiber, Milk Protein Isolate, Allulose Syrup, Allulose, Whey Protein Crisps (Whey Protein Isolate, Tapioca Starch, Salt), Creatine Monohydrate, Cocoa Butter, Avocado Oil, Cocoa (Processed with Alkali), Plant-Fiber Emulsifier, Natural Chocolate Flavor, Coconut Oil, Himalayan Pink Salt, Tocotrienols (DeltaGold®), Fermented Reb M (OnoSweet®), Rosemary Extract, Ascorbyl Palmitate, Heat-Treated Lactobacillus casei.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 13.3333333333333
+   },
+   "serving_size": "1 bar (60 g)"
+  },
+  {
+   "market": "US",
+   "query": "protein bar",
+   "code": "0850087638081",
+   "product_name": "Protein Bar Reimagined™ Raspberry Shortcake",
+   "brands": "Blood Sugar Friendly",
+   "lang": "en",
+   "ingredients_text": "Milk Protein Concentrate, Soluble Tapioca Fiber, Milk Protein Isolate, Allulose Syrup, Allulose, Whey Protein Crisps (Whey Protein Isolate, Tapioca Starch, Salt), Creatine Monohydrate, Cocoa Butter, Avocado Oil, Plant-Fiber Emulsifier, Natural Raspberry Flavor, Coconut Oil, Natural Flavor, Himalayan Pink Salt, Tocotrienols (DeltaGold®), Fermented Reb M (OnoSweet®), Rosemary Extract, Ascorbyl Palmitate, Heat-Treated Lactobacillus casei.",
+   "ingredients_text_en": "Milk Protein Concentrate, Soluble Tapioca Fiber, Milk Protein Isolate, Allulose Syrup, Allulose, Whey Protein Crisps (Whey Protein Isolate, Tapioca Starch, Salt), Creatine Monohydrate, Cocoa Butter, Avocado Oil, Plant-Fiber Emulsifier, Natural Raspberry Flavor, Coconut Oil, Natural Flavor, Himalayan Pink Salt, Tocotrienols (DeltaGold®), Fermented Reb M (OnoSweet®), Rosemary Extract, Ascorbyl Palmitate, Heat-Treated Lactobacillus casei.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 13.3333333333333
+   },
+   "serving_size": "1 bar (60 g)"
+  },
+  {
+   "market": "US",
+   "query": "protein bar",
+   "code": "0857970007016",
+   "product_name": "Uncoated Protein Bar Double Chocolate Chunk",
+   "brands": "AtLast!",
+   "lang": "en",
+   "ingredients_text": "Protein blend (_whey_ protein isolate, _milk_ protein isolate, _milk_ protein concentrate), polydextrose, _almonds_, erythritol, glycerin, unsweetened chocolate, cocoa butter, soluble corn fiber, natural & artificial flavors, salt, sucralose.",
+   "ingredients_text_en": "Protein blend (_whey_ protein isolate, _milk_ protein isolate, _milk_ protein concentrate), polydextrose, _almonds_, erythritol, glycerin, unsweetened chocolate, cocoa butter, soluble corn fiber, natural & artificial flavors, salt, sucralose.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 11.6666666666667
+   },
+   "serving_size": "1 bar (60 g)"
+  },
+  {
+   "market": "US",
+   "query": "sugar free gum",
+   "code": "0009800306060",
+   "product_name": "Sugar free gum",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Xylitol, gum base, isomalt, sorbitol, natural and artificial flavors, gum arabic, less than 2% of: talc, magnesium stearate, gelatin, acesulfame potassium, acetylated mono and di-glycerides as emulsifier, sucralose, carnauba wax, bht (to maintain freshness).",
+   "ingredients_text_en": "Xylitol, gum base, isomalt, sorbitol, natural and artificial flavors, gum arabic, less than 2% of: talc, magnesium stearate, gelatin, acesulfame potassium, acetylated mono and di-glycerides as emulsifier, sucralose, carnauba wax, bht (to maintain freshness).",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "6 PIECES (3 g)"
+  },
+  {
+   "market": "US",
+   "query": "sugar free gum",
+   "code": "0012546674737",
+   "product_name": "Sugar free gum",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Sorbitol, gum base, xylitol, glycerin, natural and artificial flavoring, mannitol; less than 2% of: acesulfame potassium, aspartame, bht (to maintain freshness), blue 1 lake, calcium casein peptone-calcium phosphate (lactose-free milk derivative), soy lecithin and yellow 5 lake.",
+   "ingredients_text_en": "Sorbitol, gum base, xylitol, glycerin, natural and artificial flavoring, mannitol; less than 2% of: acesulfame potassium, aspartame, bht (to maintain freshness), blue 1 lake, calcium casein peptone-calcium phosphate (lactose-free milk derivative), soy lecithin and yellow 5 lake.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 PIECE (1.9 g)"
+  },
+  {
+   "market": "US",
+   "query": "sugar free gum",
+   "code": "0022000050151",
+   "product_name": "Sugar free gum",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Made of: sorbitol, gum base, glycerol, natural and artificial flavors; less than 2% of: hydrogenated starch hydrolysate, aspartame-acesulfame, aspartame, mannitol, acesulfame k, soy lecithin, xylitol, bht (to maintain freshness), colors (blue 1 lake, beta-carotene).",
+   "ingredients_text_en": "Made of: sorbitol, gum base, glycerol, natural and artificial flavors; less than 2% of: hydrogenated starch hydrolysate, aspartame-acesulfame, aspartame, mannitol, acesulfame k, soy lecithin, xylitol, bht (to maintain freshness), colors (blue 1 lake, beta-carotene).",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 PIECE (1.9 g)"
+  },
+  {
+   "market": "US",
+   "query": "salad dressing",
+   "code": "0021000644254",
+   "product_name": "Zesty Italian Dressing",
+   "brands": "Kraft",
+   "lang": "en",
+   "ingredients_text": "Vinegar, Water, Blend Of Vegetable Oils (Soybean Oil, Canola Oil), Sugar, Salt, Garlic, Contains Less Than 2% Of Red Bell Peppers, Onions, Xanthan Gum, Spice, Oleoresin Paprika (Color), Potassium Sorbate And Calcium Disodium EDTA (To Protect Flavor)",
+   "ingredients_text_en": "Vinegar, Water, Blend Of Vegetable Oils (Soybean Oil, Canola Oil), Sugar, Salt, Garlic, Contains Less Than 2% Of Red Bell Peppers, Onions, Xanthan Gum, Spice, Oleoresin Paprika (Color), Potassium Sorbate And Calcium Disodium EDTA (To Protect Flavor)",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 14.5
+   },
+   "serving_size": "1 serving (31 g)"
+  },
+  {
+   "market": "US",
+   "query": "salad dressing",
+   "code": "0021000028207",
+   "product_name": "Honey Mustard Dressing",
+   "brands": "Kraft",
+   "lang": "en",
+   "ingredients_text": "WATER, SOYBEAN OIL, VINEGAR, SUGAR, HONEY, DIJON MUSTARD (WATER, MUSTARD SEED, VINEGAR, SALT, WHITE WINE, CITRIC ACID, TARTARIC ACID, FRUIT PECTIN, SUGAR, SPICE), MODIFIED CORNSTARCH, 2% SALT, EGG YOLKS, MUSTARD SEED, NATURAL FLAVOR, SORBIC ACID, CALCIUM DISODIUM EDTA (TO PROTECT FLAVOR), DRIED ONIONS, SPICE, BETA CAROTENE (COLOR).",
+   "ingredients_text_en": "WATER, SOYBEAN OIL, VINEGAR, SUGAR, HONEY, DIJON MUSTARD (WATER, MUSTARD SEED, VINEGAR, SALT, WHITE WINE, CITRIC ACID, TARTARIC ACID, FRUIT PECTIN, SUGAR, SPICE), MODIFIED CORNSTARCH, 2% SALT, EGG YOLKS, MUSTARD SEED, NATURAL FLAVOR, SORBIC ACID, CALCIUM DISODIUM EDTA (TO PROTECT FLAVOR), DRIED ONIONS, SPICE, BETA CAROTENE (COLOR).",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 15.625
+   },
+   "serving_size": "2 tbsp (32 g)"
+  },
+  {
+   "market": "US",
+   "query": "salad dressing",
+   "code": "0021000642731",
+   "product_name": "Fat Free Thousand Island Dressing",
+   "brands": "Kraft",
+   "lang": "en",
+   "ingredients_text": "TOMATO PURÉE (WATER, TOMATO PASTE), HIGH FRUCTOSE CORN SYRUP, VINEGAR, CORN SYRUP, WATER, CHOPPED PICKLES (CUCUMBERS, VINEGAR, SALT, XANTHAN GUM, POTASSIUM SORBATE (AS A PRESERVATIVE), CALCIUM CHLORIDE, OLEORESIN TURMERIC), MODIFIED FOOD STARCH, SALT 2%, MALTODEXTRIN, VEGETABLE OIL (SOYBEAN OIL, CANOLA OIL), ARTIFICIAL COLOR, XANTHAN GUM, MUSTARD FLOUR, PHOSPHORIC ACID, DRIED ONIONS, GUAR GUM, SPICES (CELERY), YELLOW 6, ARTIFICIAL FLAVOR, RED 40, NATURAL FLAVOR (CELERY), BLUE 1, POTASSIUM SORBATE (TO PROTECT FLAVOR), CALCIUM DISODIUM EDTA (TO PROTECT FLAVOR).",
+   "ingredients_text_en": "TOMATO PURÉE (WATER, TOMATO PASTE), HIGH FRUCTOSE CORN SYRUP, VINEGAR, CORN SYRUP, WATER, CHOPPED PICKLES (CUCUMBERS, VINEGAR, SALT, XANTHAN GUM, POTASSIUM SORBATE (AS A PRESERVATIVE), CALCIUM CHLORIDE, OLEORESIN TURMERIC), MODIFIED FOOD STARCH, SALT 2%, MALTODEXTRIN, VEGETABLE OIL (SOYBEAN OIL, CANOLA OIL), ARTIFICIAL COLOR, XANTHAN GUM, MUSTARD FLOUR, PHOSPHORIC ACID, DRIED ONIONS, GUAR GUM, SPICES (CELERY), YELLOW 6, ARTIFICIAL FLAVOR, RED 40, NATURAL FLAVOR (CELERY), BLUE 1, POTASSIUM SORBATE (TO PROTECT FLAVOR), CALCIUM DISODIUM EDTA (TO PROTECT FLAVOR).",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "2tbsp (33 g)"
+  },
+  {
+   "market": "US",
+   "query": "chicken broth",
+   "code": "0049884040788",
+   "product_name": "Chicken broth",
+   "brands": "1st-of",
+   "lang": "en",
+   "ingredients_text": "",
+   "ingredients_text_en": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "US",
+   "query": "chicken broth",
+   "code": "0002114045023",
+   "product_name": "Boneless skinless chicken tenderloins",
+   "brands": "Winn Dixie",
+   "lang": "en",
+   "ingredients_text": "chicken broth.",
+   "ingredients_text_en": "chicken broth.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0.71
+   },
+   "serving_size": "2 PIECES (140 g)"
+  },
+  {
+   "market": "US",
+   "query": "chicken broth",
+   "code": "0210646006162",
+   "product_name": "Heritage farm, chicken thighs",
+   "brands": "Heritage Farm",
+   "lang": "en",
+   "ingredients_text": "Chicken broth, carrageenan, salt",
+   "ingredients_text_en": "Chicken broth, carrageenan, salt",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 14.29
+   },
+   "serving_size": "4 ONZ (112 g)"
+  },
+  {
+   "market": "US",
+   "query": "garlic infused olive oil",
+   "code": "0850596004179",
+   "product_name": "Garlic Infused Olive Oil",
+   "brands": "seasons",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 93.3
+   },
+   "serving_size": "1 tbsp. (15 ml)"
+  },
+  {
+   "market": "US",
+   "query": "garlic infused olive oil",
+   "code": "0011110033338",
+   "product_name": "Garlic infused olive oil",
+   "brands": "Kroger",
+   "lang": "en",
+   "ingredients_text": "olive oil, garlic, dried garlic, spice extract.",
+   "ingredients_text_en": "olive oil, garlic, dried garlic, spice extract.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 86.666666666667
+   }
+  },
+  {
+   "market": "US",
+   "query": "garlic infused olive oil",
+   "code": "0085239987100",
+   "product_name": "Garlic Infused Olive Oil",
+   "brands": "good-gather",
+   "lang": "en",
+   "ingredients_text": "OLIVE OIL GARLIC, DEHYDRATED GARLIC, CONTAINS 2% OR LESS OF: ROASTED GARLIC EXTRACT.",
+   "ingredients_text_en": "OLIVE OIL GARLIC, DEHYDRATED GARLIC, CONTAINS 2% OR LESS OF: ROASTED GARLIC EXTRACT.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 80
+   },
+   "serving_size": "1 portion (15 ml)"
+  },
+  {
+   "market": "US",
+   "query": "apple juice",
+   "code": "02505901",
+   "product_name": "Apple Juice",
+   "brands": "minute-maid",
+   "lang": "en",
+   "ingredients_text": "Contains pure filtered water, concentrated apple juice, less than 0.5% of: calcium citrate (calcium source), vitamin c (ascorbic acid), potassium phosphate.",
+   "ingredients_text_en": "Contains pure filtered water, concentrated apple juice, less than 0.5% of: calcium citrate (calcium source), vitamin c (ascorbic acid), potassium phosphate.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "6 OZ (177 ml)"
+  },
+  {
+   "market": "US",
+   "query": "apple juice",
+   "code": "0001110021243",
+   "product_name": "Apple Juice",
+   "brands": "Kroger",
+   "lang": "en",
+   "ingredients_text": "Apple juice from concentrate (water, apple juice concentrate), ascorbic acid.",
+   "ingredients_text_en": "Apple juice from concentrate (water, apple juice concentrate), ascorbic acid.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "300 ml (1 CONTAINER)"
+  },
+  {
+   "market": "US",
+   "query": "apple juice",
+   "code": "0007203640760",
+   "product_name": "Apple juice",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Concentrated apple juice, water, ascorbic acid (vitamin c).",
+   "ingredients_text_en": "Concentrated apple juice, water, ascorbic acid (vitamin c).",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "2 OZA (60 ml)"
+  },
+  {
+   "market": "US",
+   "query": "hot sauce",
+   "code": "0077885882007",
+   "product_name": "Hot Sauce",
+   "brands": "Tapatío",
+   "lang": "en",
+   "ingredients_text": "Water, red peppers, salt, spices, garlic, acetic acid, xanthan gum, sodium benzoate as a preservative",
+   "ingredients_text_en": "Water, red peppers, salt, spices, garlic, acetic acid, xanthan gum, sodium benzoate as a preservative",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 tsp. (5 g)"
+  },
+  {
+   "market": "US",
+   "query": "hot sauce",
+   "code": "0816493010026",
+   "product_name": "Hot Sauce Chile Habanero",
+   "brands": "El Yucateco, El Yucateco Salsas Y Condimentos  S.A. De C.V.",
+   "lang": "en",
+   "ingredients_text": "WATER, HABANERO PEPPERS, SALT, pH CONTROL AGENT (ACETIC ACID), SPICES, STABILIZER (XANTHAN GUM), ACIDIFIER (CITRIC ACID), DRIED ONION POWDER, SODIUM BENZOATE AS PRESERVATIVE AND FD&C YELLOW 5 AND FD&C BLUE 1",
+   "ingredients_text_en": "WATER, HABANERO PEPPERS, SALT, pH CONTROL AGENT (ACETIC ACID), SPICES, STABILIZER (XANTHAN GUM), ACIDIFIER (CITRIC ACID), DRIED ONION POWDER, SODIUM BENZOATE AS PRESERVATIVE AND FD&C YELLOW 5 AND FD&C BLUE 1",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 tsp (5 ml)"
+  },
+  {
+   "market": "US",
+   "query": "hot sauce",
+   "code": "0754496111220",
+   "product_name": "Hot sauce, hot",
+   "brands": "Bone Suckin' Sauce",
+   "lang": "en",
+   "ingredients_text": "Tomato puree (tomato paste, water), honey, apple cider vinegar, molasses, organic yellow mustard (water, organic vinegar, organic mustard seed, salt, organic turmeric, organic paprika), salt, prepared horseradish (horseradish, water, organic white distilled vinegar, salt), dried onion, spices, lemon juice concentrate, red pepper, dried garlic, natural smoke flavor, paprika, xanthan gum.",
+   "ingredients_text_en": "Tomato puree (tomato paste, water), honey, apple cider vinegar, molasses, organic yellow mustard (water, organic vinegar, organic mustard seed, salt, organic turmeric, organic paprika), salt, prepared horseradish (horseradish, water, organic white distilled vinegar, salt), dried onion, spices, lemon juice concentrate, red pepper, dried garlic, natural smoke flavor, paprika, xanthan gum.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "2 Tbsp (35 g)"
+  },
+  {
+   "market": "US",
+   "query": "soda",
+   "code": "0078000023848",
+   "product_name": "Soda, soda",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Carbonated water, high fructose corn syrup, citric acid, sodium benzoate (preservative), natural and artificial flavors, blue 1.",
+   "ingredients_text_en": "Carbonated water, high fructose corn syrup, citric acid, sodium benzoate (preservative), natural and artificial flavors, blue 1.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "12 OZA (355 ml)"
+  },
+  {
+   "market": "US",
+   "query": "soda",
+   "code": "0012000215094",
+   "product_name": "Sierra mist, flavored soda, lemon-lime, lemon-lime",
+   "brands": "Sierra mist",
+   "lang": "en",
+   "ingredients_text": "Carbonated water, sugar, citric acid, natural flavor, potassium citrate, potassium sorbate (preserves freshness), purified stevia leaf extract.",
+   "ingredients_text_en": "Carbonated water, sugar, citric acid, natural flavor, potassium citrate, potassium sorbate (preserves freshness), purified stevia leaf extract.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "20 OZA (591 ml)"
+  },
+  {
+   "market": "US",
+   "query": "soda",
+   "code": "00120850",
+   "product_name": "Mtn Dew",
+   "brands": "mountain-dew, mtn-dew, pepsi",
+   "lang": "en",
+   "ingredients_text": "Carbonated, water, high fructose, corn syrup, concentrated orange juice, citric acid, natural flavor, sodium benzoate (preserves freshness), caffeine, sodium citrate, gum arabic, erythorbic acid (preserves freshness), calcium disodium edta (to protect flavor), yellow 5",
+   "ingredients_text_en": "Carbonated, water, high fructose, corn syrup, concentrated orange juice, citric acid, natural flavor, sodium benzoate (preserves freshness), caffeine, sodium citrate, gum arabic, erythorbic acid (preserves freshness), calcium disodium edta (to protect flavor), yellow 5",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "1 can"
+  },
+  {
+   "market": "US",
+   "query": "bacon",
+   "code": "0689076131070",
+   "product_name": "Bacon Bacon",
+   "brands": "dogtown",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 12.7
+   },
+   "serving_size": "0.33 pizza (158 g)"
+  },
+  {
+   "market": "US",
+   "query": "bacon",
+   "code": "0025317100083",
+   "product_name": "Hickory smoked uncured bacon",
+   "brands": "Applegate, Applegate Organics",
+   "lang": "en",
+   "ingredients_text": "Organic pork**, water, sea salt. contains less than 2% of the following: celery powder.",
+   "ingredients_text_en": "Organic pork**, water, sea salt. contains less than 2% of the following: celery powder.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 35.71
+   },
+   "serving_size": "2 PAN FRIED SLICES (14 g)"
+  },
+  {
+   "market": "US",
+   "query": "bacon",
+   "code": "0741360608481",
+   "product_name": "Bacon mayonnaise, bacon",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Non-gmo canola oil, cage free egg yolks, vinegar, heritage bacon salt, guar gum, xanthan gum",
+   "ingredients_text_en": "Non-gmo canola oil, cage free egg yolks, vinegar, heritage bacon salt, guar gum, xanthan gum",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 84.62
+   },
+   "serving_size": "1 Tbsp (13 g)"
+  },
+  {
+   "market": "US",
+   "query": "table sugar",
+   "code": "0052901020304",
+   "product_name": "Sugar Crunch Green Seedless Table Grapes",
+   "brands": "Pandol",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   }
+  },
+  {
+   "market": "BR",
+   "query": "arroz",
+   "code": "7896272700372",
+   "product_name": "Arroz Fino Gosto 5kg",
+   "brands": "",
+   "lang": "pt",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "50.0g"
+  },
+  {
+   "market": "BR",
+   "query": "arroz",
+   "code": "32050394",
+   "product_name": "Arroz",
+   "brands": "nestle, nestum",
+   "lang": "es",
+   "ingredients_text": "Harina de arroz (49%), Harina de arroz hidrolizada (48%), Sales minerales (Carbonato de calcio, Fosfato de potasio, Fumarato ferroso y Sulfato de zinc), Emulsionante (Lecitina de soya (0,5%)), Maltodextrina de maíz, Vitaminas (C, E, Niacina (PP), Pantotenato de calcio, B2 (Riboflavina), A, B1 (Tiamina), B6, Ácido fólico, Biotina, D3 y B12), Aromatizante idéntico al natural (Vainillina)) y Probióticos Bifidobacterium Lactis (CNCM I-3446) 1x105 UFC/g)",
+   "ingredients_text_en": "Harina de arroz (49%), Harina de arroz hidrolizada (48%), Sales minerales (Carbonato de calcio, Fosfato de potasio, Fumarato ferroso y Sulfato de zinc), Emulsionante (Lecitina de soya (0,5%)), Maltodextrina de maíz, Vitaminas (C, E, Niacina (PP), Pantotenato de calcio, B2 (Riboflavina), A, B1 (Tiamina), B6, Ácido fólico, Biotina, D3 y B12), Aromatizante idéntico al natural (Vainillina)) y Probióticos Bifidobacterium Lactis (CNCM I-3446) 1x105 UFC/g)",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 1.5
+   },
+   "serving_size": "25 g"
+  },
+  {
+   "market": "BR",
+   "query": "arroz",
+   "code": "7896012300213",
+   "product_name": "Arroz",
+   "brands": "Emoções",
+   "lang": "pt",
+   "ingredients_text": "Arroz",
+   "ingredients_text_pt": "Arroz",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "50.0g"
+  },
+  {
+   "market": "BR",
+   "query": "tapioca",
+   "code": "7896256050622",
+   "product_name": "Tapioca",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "68.0g"
+  },
+  {
+   "market": "BR",
+   "query": "tapioca",
+   "code": "7896280402329",
+   "product_name": "Tapioca",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "100.0g"
+  },
+  {
+   "market": "BR",
+   "query": "tapioca",
+   "code": "7896655400783",
+   "product_name": "Tapioca",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "60.0g"
+  },
+  {
+   "market": "BR",
+   "query": "pão de queijo",
+   "code": "7894904235698",
+   "product_name": "Pão de queijo",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 5
+   },
+   "serving_size": "50.0g"
+  },
+  {
+   "market": "BR",
+   "query": "pão de queijo",
+   "code": "7896074605516",
+   "product_name": "Pão de Queijo",
+   "brands": "mania-de-minas",
+   "lang": "pt",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 9.60000038146973
+   },
+   "serving_size": "50.0g"
+  },
+  {
+   "market": "BR",
+   "query": "pão de queijo",
+   "code": "7896610909993",
+   "product_name": "Pão de queijo",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 12
+   },
+   "serving_size": "100.0g"
+  },
+  {
+   "market": "BR",
+   "query": "biscoito",
+   "code": "7896003739473",
+   "product_name": "Biscoito",
+   "brands": "pit-stop",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 3
+   },
+   "serving_size": "23.6g"
+  },
+  {
+   "market": "BR",
+   "query": "biscoito",
+   "code": "7896011105826",
+   "product_name": "Biscoito",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "30.0g"
+  },
+  {
+   "market": "BR",
+   "query": "biscoito",
+   "code": "7898301280596",
+   "product_name": "Biscoito",
+   "brands": "fer",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 17
+   },
+   "serving_size": "200.0g"
+  },
+  {
+   "market": "BR",
+   "query": "leite zero lactose",
+   "code": "7891164028299",
+   "product_name": "Leite zero lactose",
+   "brands": "aurora",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0.320000004768372
+   },
+   "serving_size": "1000.0g"
+  },
+  {
+   "market": "BR",
+   "query": "leite zero lactose",
+   "code": "7896263503142",
+   "product_name": "Leite zero lactose",
+   "brands": "dona-elza",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 1
+   },
+   "serving_size": "100.0g"
+  },
+  {
+   "market": "BR",
+   "query": "leite zero lactose",
+   "code": "7896504305313",
+   "product_name": "Leite zero lactose",
+   "brands": "Santa Clara",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 1.05
+   },
+   "serving_size": "200 ml"
+  },
+  {
+   "market": "BR",
+   "query": "requeijão",
+   "code": "7898921831048",
+   "product_name": "Requeijão",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 27
+   },
+   "serving_size": "30.0g"
+  },
+  {
+   "market": "BR",
+   "query": "requeijão",
+   "code": "0595231513370",
+   "product_name": "Requeijão",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "requeijão",
+   "code": "7896077650155",
+   "product_name": "Requeijão",
+   "brands": "crioulo",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 27
+   },
+   "serving_size": "400.0g"
+  },
+  {
+   "market": "BR",
+   "query": "suco",
+   "code": "7898962781197",
+   "product_name": "Suco",
+   "brands": "Greenpeople",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0.2
+   },
+   "serving_size": "1 serving (200 ml)"
+  },
+  {
+   "market": "BR",
+   "query": "suco",
+   "code": "7896267780778",
+   "product_name": "Suco",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "100.0g"
+  },
+  {
+   "market": "BR",
+   "query": "suco",
+   "code": "5378660505810",
+   "product_name": "Suco",
+   "brands": "atelie",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0.464285666666667
+   },
+   "serving_size": "280.0g"
+  },
+  {
+   "market": "BR",
+   "query": "refrigerante",
+   "code": "7894900951516",
+   "product_name": "Refrigerante",
+   "brands": "guarapan",
+   "lang": "en",
+   "ingredients_text": "Carbonated Water, Sugar, Apple Juice, Caramel IV Color, Acidulants Ins 330 and Ins 334, Artificial Synthetic Flavoring and Preserver Ins 211.",
+   "ingredients_text_en": "Carbonated Water, Sugar, Apple Juice, Caramel IV Color, Acidulants Ins 330 and Ins 334, Artificial Synthetic Flavoring and Preserver Ins 211.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "200 ml"
+  },
+  {
+   "market": "BR",
+   "query": "refrigerante",
+   "code": "7896436102226",
+   "product_name": "Refrigerante",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 9
+   },
+   "serving_size": "200.0g"
+  },
+  {
+   "market": "BR",
+   "query": "refrigerante",
+   "code": "7896263503661",
+   "product_name": "Refrigerante",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "350.0g"
+  },
+  {
+   "market": "BR",
+   "query": "cerveja",
+   "code": "7891991015462",
+   "product_name": "Cerveja",
+   "brands": "Stella",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "330.0g"
+  },
+  {
+   "market": "BR",
+   "query": "cerveja",
+   "code": "7898955187579",
+   "product_name": "Cerveja",
+   "brands": "furst",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "473.0g"
+  },
+  {
+   "market": "BR",
+   "query": "cerveja",
+   "code": "7896436101892",
+   "product_name": "Cerveja bellavista",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "437.0g"
+  },
+  {
+   "market": "BR",
+   "query": "café",
+   "code": "7898996025717",
+   "product_name": "Café",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "200.0g"
+  },
+  {
+   "market": "BR",
+   "query": "café",
+   "code": "7718080880155",
+   "product_name": "CAFÉ",
+   "brands": "OUTLET DEL CAFE",
+   "lang": "es",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 14
+   },
+   "serving_size": "10 grs"
+  },
+  {
+   "market": "BR",
+   "query": "café",
+   "code": "7896759900059",
+   "product_name": "Café",
+   "brands": "Café do Sitio",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "500.0g"
+  },
+  {
+   "market": "BR",
+   "query": "granola",
+   "code": "7891091048612",
+   "product_name": "Granola",
+   "brands": "sao-braz",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 6.00000023841858
+   },
+   "serving_size": "40.0g"
+  },
+  {
+   "market": "BR",
+   "query": "granola",
+   "code": "7896437600011",
+   "product_name": "Granola",
+   "brands": "alquimia",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 2.79999995231628
+   },
+   "serving_size": "40.0g"
+  },
+  {
+   "market": "BR",
+   "query": "granola",
+   "code": "7896496972005",
+   "product_name": "Granola",
+   "brands": "mae-terra",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 13
+   },
+   "serving_size": "40 g"
+  },
+  {
+   "market": "BR",
+   "query": "molho de tomate",
+   "code": "7896036098981",
+   "product_name": "Molho de Tomate",
+   "brands": "Cica",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "60 g"
+  },
+  {
+   "market": "BR",
+   "query": "molho de tomate",
+   "code": "7896292311466",
+   "product_name": "",
+   "brands": "",
+   "lang": "pt",
+   "ingredients_text": "val, mar l364 m23 141 nutritional information portion 60 g (3 tablespoons) quantity per serving manufactured by: predilecta alimen via predilecta, 50-são lourenco d cep: 15999-800 - cnpi: 62,546,387 customer service: sac@predilecta,com,br-www,pre indústria brasileira % vd (&quot;) alor energetic25 kcal , 105 kj 1 carbohydrates 1, proteins 1, total fats saturated fats fiber dietary 7896292 314 34mg no0 contains significant amount of trans fats v5, 01 a o reference daily values based on a 2 ai de,",
+   "ingredients_text_en": "val, mar l364 m23 141 nutritional information portion 60 g (3 tablespoons) quantity per serving manufactured by: predilecta alimen via predilecta, 50-são lourenco d cep: 15999-800 - cnpi: 62,546,387 customer service: sac@predilecta,com,br-www,pre indústria brasileira % vd (&quot;) alor energetic25 kcal , 105 kj 1 carbohydrates 1, proteins 1, total fats saturated fats fiber dietary 7896292 314 34mg no0 contains significant amount of trans fats v5, 01 a o reference daily values based on a 2 ai de,",
+   "ingredients_text_pt": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "molho de tomate",
+   "code": "7896036099988",
+   "product_name": "Molho De Tomate Tradicional Pomarola Sachê 300g",
+   "brands": "Pomarola",
+   "lang": "pt",
+   "ingredients_text": "Tomate, amido modificado, sal, cebola, salsa, aipo e aromatizante",
+   "ingredients_text_pt": "Tomate, amido modificado, sal, cebola, salsa, aipo e aromatizante",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "60 g"
+  },
+  {
+   "market": "BR",
+   "query": "achocolatado",
+   "code": "7898051683005",
+   "product_name": "Achocolatado",
+   "brands": "la-terre",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {},
+   "serving_size": "20.0g"
+  },
+  {
+   "market": "BR",
+   "query": "achocolatado",
+   "code": "7896569405799",
+   "product_name": "Achocolatado em Pó Diet",
+   "brands": "Gold",
+   "lang": "pt",
+   "ingredients_text": "Maltodextrina, Cacau em pó Lecitinado Edulcorantes artificiais; Ciclamato de Sódio, Sacarina Sódica e Acessulfame de Potássio, Aroma idêntico ao natural de baunilha; Antiumectante; Dióxido de Sílicio.",
+   "ingredients_text_en": "Maltodextrina, Cacau em pó Lecitinado Edulcorantes artificiais; Ciclamato de Sódio, Sacarina Sódica e Acessulfame de Potássio, Aroma idêntico ao natural de baunilha; Antiumectante; Dióxido de Sílicio.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 5.56
+   },
+   "serving_size": "9 g"
+  },
+  {
+   "market": "BR",
+   "query": "achocolatado",
+   "code": "7896292001480",
+   "product_name": "Achocolatado fit",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0.4
+   },
+   "serving_size": "20.0g"
+  },
+  {
+   "market": "BR",
+   "query": "farofa",
+   "code": "7896101062787",
+   "product_name": "Farofa",
+   "brands": "combrasil",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {},
+   "serving_size": "50.0g"
+  },
+  {
+   "market": "BR",
+   "query": "farofa",
+   "code": "7891095911486",
+   "product_name": "Farofa De Mandioca Tradicional",
+   "brands": "yoki, golo",
+   "lang": "pt",
+   "ingredients_text": "Farinha de mandioca, óleo vegetal, pasta de alho, sal, colorifico (fubá enriquecido com ferro e ácido fólico e corante natural urucum), cebola, pimenta calabresa, pimenta preta, cebolinha, aromatizantes e realçador de sabor (glutamato monossódico).\nAlėrgicos: contem derivados de soja.",
+   "ingredients_text_en": "",
+   "ingredients_text_pt": "Farinha de mandioca, óleo vegetal, pasta de alho, sal, colorifico (fubá enriquecido com ferro e ácido fólico e corante natural urucum), cebola, pimenta calabresa, pimenta preta, cebolinha, aromatizantes e realçador de sabor (glutamato monossódico).\nAlėrgicos: contem derivados de soja.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 8.7
+   },
+   "serving_size": "35g"
+  },
+  {
+   "market": "BR",
+   "query": "farofa",
+   "code": "7896602902025",
+   "product_name": "Farofa",
+   "brands": "pacha",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 6
+   }
+  },
+  {
+   "market": "BR",
+   "query": "iogurte",
+   "code": "7896275970970",
+   "product_name": "Iogurte",
+   "brands": "Frimesa",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 1.79999995231628
+   },
+   "serving_size": "165.0g"
+  },
+  {
+   "market": "BR",
+   "query": "iogurte",
+   "code": "7896354817295",
+   "product_name": "Iogurte",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0.666666666666667
+   },
+   "serving_size": "150.0g"
+  },
+  {
+   "market": "BR",
+   "query": "iogurte",
+   "code": "7898037640343",
+   "product_name": "Iogurte",
+   "brands": "",
+   "lang": "en",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-to-be-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 2.2
+   },
+   "serving_size": "200.0g"
+  },
+  {
+   "market": "BR",
+   "query": "arroz branco",
+   "code": "7896363800301",
+   "product_name": "Arroz  branco",
+   "brands": "giassi",
+   "lang": "pt",
+   "ingredients_text": "Arroz",
+   "ingredients_text_pt": "Arroz",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0.833333333333333
+   },
+   "serving_size": "60g"
+  },
+  {
+   "market": "BR",
+   "query": "arroz branco",
+   "code": "7893500090403",
+   "product_name": "Arroz Branco Orgânico",
+   "brands": "tio-joao",
+   "lang": "pt",
+   "ingredients_text": "Arroz Orgânico",
+   "ingredients_text_pt": "Arroz Orgânico",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "50.0g"
+  },
+  {
+   "market": "BR",
+   "query": "arroz branco",
+   "code": "7896006711124",
+   "product_name": "Arroz Branco Tipo 1",
+   "brands": "camil",
+   "lang": "pt",
+   "ingredients_text": "Arroz Branco, Sem glúten, Sem lactose, Vegano, Não contém conservantes",
+   "ingredients_text_pt": "Arroz Branco, Sem glúten, Sem lactose, Vegano, Não contém conservantes",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 1
+   },
+   "serving_size": "1 serving (50 g)"
+  },
+  {
+   "market": "BR",
+   "query": "biscoito de polvilho",
+   "code": "7898416780103",
+   "product_name": "Biscoito de Polvilho - Sabor Queijo 100g",
+   "brands": "cassini",
+   "lang": "pt",
+   "ingredients_text": "polvilho, gordura vegelalhidrogenada, condimento preparado sabor queijo, sal, ovo em pó, soro de leite em pó e farinha integal de soja ALÉRGICOS: CONTÉM DERIVADOS DE OVO. LEITE E SOJA. NÃO CONTÉM GLÚTEN. CONTÉM LACTOSE. Ingredients: cassava starch, hydrogenated vegetable fat, cheese seasoning, salt, egg powder, milk whey powder and soy whole flour. Contains Egg, Milk and Soy.",
+   "ingredients_text_pt": "polvilho, gordura vegelalhidrogenada, condimento preparado sabor queijo, sal, ovo em pó, soro de leite em pó e farinha integal de soja ALÉRGICOS: CONTÉM DERIVADOS DE OVO. LEITE E SOJA. NÃO CONTÉM GLÚTEN. CONTÉM LACTOSE. Ingredients: cassava starch, hydrogenated vegetable fat, cheese seasoning, salt, egg powder, milk whey powder and soy whole flour. Contains Egg, Milk and Soy.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 18.3333333333333
+   },
+   "serving_size": "30g"
+  },
+  {
+   "market": "BR",
+   "query": "biscoito de polvilho",
+   "code": "7895000318285",
+   "product_name": "Biscoito de Polvilho",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Amido modificado de mandioca, óleo vegetal, sal, soro de leite em pó, ovo em pó e aromatizante.",
+   "ingredients_text_en": "Amido modificado de mandioca, óleo vegetal, sal, soro de leite em pó, ovo em pó e aromatizante.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 14
+   },
+   "serving_size": "30.0g"
+  },
+  {
+   "market": "BR",
+   "query": "biscoito de polvilho",
+   "code": "7898416780028",
+   "product_name": "Biscoito de polvilho Cassini",
+   "brands": "Cassini",
+   "lang": "fr",
+   "ingredients_text": "Amido modificado de mandioca, óleo vegetal, sal, soro de leite em pó e ovo em pó",
+   "ingredients_text_fr": "",
+   "ingredients_text_pt": "Amido modificado de mandioca, óleo vegetal, sal, soro de leite em pó e ovo em pó",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 14
+   },
+   "serving_size": "30 g"
+  },
+  {
+   "market": "BR",
+   "query": "leite sem lactose",
+   "code": "7896294901993",
+   "product_name": "Leite sem lactose integral",
+   "brands": "Tirol",
+   "lang": "en",
+   "ingredients_text": "gem SIG Reciclavel OLETTE INTEGRAL ON LACTOSE TIROLE FEITO PARA PESSOAS QUE NÃO POSSUEM A CAPACIDADE DE PROCESSAR O AÇUCAR DO LEITE A CHAMADA INTOLERANCIA A LACTOSE CONSERVAR EM LOCAL LIMPO SECO E AREJADO NÃO NECESSITA DE REFRIGERAÇÃO DEPOIS DE ABERTO CONGERVAR SOB REFRIGERAÇÃO DE OCA CE CONSUMER NO PRAZO DE 48 HORAS, RECOMENDA-SE NÃO FERVER ESTE LEITE PARA NO ALT SEUS VALORES NUTRITIVOS. INFORMAÇÃO NUTRICIONAL Porções por embalagem: 5 Porção: 200 ml (1 copo) 100 ml 200 ml %VD* Valor energético (kcal) 58 115 Carboidratos (g) 4,5 9 63 Açúcares totais (g) 4,5 9 Açúcares adicionados (g) 0 0 0 Lactose (g) 0 0 Galactose (g) 2,3 4,6 Glicose (g) 2.2 4,4 Proteinas (g) 3,2 6,3 13 Gorduras totais (g) 3 6 9 Gorduras saturadas (g) 2,3 4,5 23 Gorduras trans (g) 0 0 0 Fibras alimentares (g) 0 0 O Sódio (mg) 62 124 6 Cálcio (mg) 115 230 23 *Percentual de valores diários fornecidos pela porção. INGREDIENTES LEITE PASTEURIZADO INTEGRAL ENZIMA LACTASE E ESTABILIZANTES TRIPOLIFOSFATO DE SÓDIO, CITRATO DE SÓDIO, FOSFATO MONOSSÓDICO E DIFOSFATO DISSÓDICO. ALÉRGICOS: CONTÉM LEITE. DIABÉTICOS: CONTÉM GLICOSE E GALACTOSE. CONSUMIR PREFERENCIALMENTE SOB ORIENTAÇÃO NUTRICIONAL OU MEDICA NÃO CONTÉM GLÚTEN. NISTERIO DA AGRIC TURA GRICULTU BRASI",
+   "ingredients_text_en": "gem SIG Reciclavel OLETTE INTEGRAL ON LACTOSE TIROLE FEITO PARA PESSOAS QUE NÃO POSSUEM A CAPACIDADE DE PROCESSAR O AÇUCAR DO LEITE A CHAMADA INTOLERANCIA A LACTOSE CONSERVAR EM LOCAL LIMPO SECO E AREJADO NÃO NECESSITA DE REFRIGERAÇÃO DEPOIS DE ABERTO CONGERVAR SOB REFRIGERAÇÃO DE OCA CE CONSUMER NO PRAZO DE 48 HORAS, RECOMENDA-SE NÃO FERVER ESTE LEITE PARA NO ALT SEUS VALORES NUTRITIVOS. INFORMAÇÃO NUTRICIONAL Porções por embalagem: 5 Porção: 200 ml (1 copo) 100 ml 200 ml %VD* Valor energético (kcal) 58 115 Carboidratos (g) 4,5 9 63 Açúcares totais (g) 4,5 9 Açúcares adicionados (g) 0 0 0 Lactose (g) 0 0 Galactose (g) 2,3 4,6 Glicose (g) 2.2 4,4 Proteinas (g) 3,2 6,3 13 Gorduras totais (g) 3 6 9 Gorduras saturadas (g) 2,3 4,5 23 Gorduras trans (g) 0 0 0 Fibras alimentares (g) 0 0 O Sódio (mg) 62 124 6 Cálcio (mg) 115 230 23 *Percentual de valores diários fornecidos pela porção. INGREDIENTES LEITE PASTEURIZADO INTEGRAL ENZIMA LACTASE E ESTABILIZANTES TRIPOLIFOSFATO DE SÓDIO, CITRATO DE SÓDIO, FOSFATO MONOSSÓDICO E DIFOSFATO DISSÓDICO. ALÉRGICOS: CONTÉM LEITE. DIABÉTICOS: CONTÉM GLICOSE E GALACTOSE. CONSUMIR PREFERENCIALMENTE SOB ORIENTAÇÃO NUTRICIONAL OU MEDICA NÃO CONTÉM GLÚTEN. NISTERIO DA AGRIC TURA GRICULTU BRASI",
+   "ingredients_text_pt": "LEITE PASTEURIZADO INTEGRAL ENZIMA LACTASE E ESTABILIZANTES TRIPOLIFOSFATO DE SÓDIO, CITRATO DE SÓDIO, FOSFATO MONOSSÓDICO E DIFOSFATO DISSÓDICO. ALERGICOS: CONTÉM LEITE. PUNCTIONS. CONTÉM GLUCOSE E GALACTOSE",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 3
+   },
+   "serving_size": "100.0g"
+  },
+  {
+   "market": "BR",
+   "query": "leite sem lactose",
+   "code": "7896051128441",
+   "product_name": "Leite Pó Instantâneo Integral Zero Lactose Itambé Nolac Pacote 300g",
+   "brands": "itambe",
+   "lang": "pt",
+   "ingredients_text": "Leite, lactase, fosfato tricálcico, vitaminas A, vitamina C, vitamina D, vitamina E, ferro, zinco, emulsificante lecitina de soja INS 322",
+   "ingredients_text_en": "galac lactose proteinas aras tot duras satur subh 58 5447 8.1mg 0.53 mg ls 1% daily values based on a diet of 2,",
+   "ingredients_text_pt": "Leite, lactase, fosfato tricálcico, vitaminas A, vitamina C, vitamina D, vitamina E, ferro, zinco, emulsificante lecitina de soja INS 322",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 27
+   },
+   "serving_size": "100g"
+  },
+  {
+   "market": "BR",
+   "query": "suco de uva",
+   "code": "7896023014819",
+   "product_name": "Suco de uva integral",
+   "brands": "Salton",
+   "lang": "pt",
+   "ingredients_text": "Suco de uva",
+   "ingredients_text_pt": "Suco de uva",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "200 ml"
+  },
+  {
+   "market": "BR",
+   "query": "suco de uva",
+   "code": "7896100501829",
+   "product_name": "Suco de Uva Integral",
+   "brands": "Nova Aliança",
+   "lang": "en",
+   "ingredients_text": "Grapes, INS 220",
+   "ingredients_text_en": "Grapes, INS 220",
+   "ingredients_text_pt": "Uvas, INS 220",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "200ml"
+  },
+  {
+   "market": "BR",
+   "query": "suco de uva",
+   "code": "7898942775321",
+   "product_name": "Suco de Uva Integral",
+   "brands": "OQ",
+   "lang": "en",
+   "ingredients_text": "Suco de uva integral",
+   "ingredients_text_en": "Suco de uva integral",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "200ml"
+  },
+  {
+   "market": "BR",
+   "query": "refrigerante",
+   "code": "7896263500141",
+   "product_name": "Roller refrigerante",
+   "brands": "",
+   "lang": "pt",
+   "ingredients_text": "Água gaseificada, açúcar, extrato de noz de cola, cafeína, acidulante ácido fosfórico, aromatizante e corante: INS 150d. NÃO CONTÉM GLÚTEN",
+   "ingredients_text_pt": "Água gaseificada, açúcar, extrato de noz de cola, cafeína, acidulante ácido fosfórico, aromatizante e corante: INS 150d. NÃO CONTÉM GLÚTEN",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "200.0g"
+  },
+  {
+   "market": "BR",
+   "query": "refrigerante",
+   "code": "7894900010398",
+   "product_name": "Refrigerante de Cola",
+   "brands": "Coca-Cola",
+   "lang": "en",
+   "ingredients_text": "Água gaseificada, açúcar, extrato de noz de cola, cafeína, corante caramelo IV, acidulante ácido fosfórico e aroma natural.",
+   "ingredients_text_en": "Água gaseificada, açúcar, extrato de noz de cola, cafeína, corante caramelo IV, acidulante ácido fosfórico e aroma natural.",
+   "ingredients_text_pt": "AGUA GASEIFICADA, AÇÚCAR, EXTRATO DE NOZ DE COLA CAFEINA, CORANTE CARAMELO IV ACIDULANTE ÁCIDO FOSFORICO E AROMA NATURAL.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "220 mL"
+  },
+  {
+   "market": "BR",
+   "query": "pão de forma",
+   "code": "7896002310246",
+   "product_name": "Pão de forma",
+   "brands": "Nutrella",
+   "lang": "en",
+   "ingredients_text": "Ingredientes: farinha de trigo enriquecida com ferro e ácido fólico, açúcar, floco integral de aveia, glúten, farelo de trigo, cranberry, semente de linhaça marrom, semente de girassol, vinagre, óleo vegetal de soja, farinha de trigo fermentada desidratada, grão integral de quinoa, sal, INF Porções Porção: Valor e hibisco e acerola em pó. Carboi ALÉRGICOS: CONTÉM AVEIA E DERIVADOS DE TRIGO E DE SOJA. PODE Açúca CONTER CENTEIO, CEVADA, TRITICALE, Açúc OVO, LEITE, CASTANHA-DE-CAJU E Protein Gordur CASTANHA-DO-PARÁ. CONTÉM GLÚTEN.",
+   "ingredients_text_en": "Ingredientes: farinha de trigo enriquecida com ferro e ácido fólico, açúcar, floco integral de aveia, glúten, farelo de trigo, cranberry, semente de linhaça marrom, semente de girassol, vinagre, óleo vegetal de soja, farinha de trigo fermentada desidratada, grão integral de quinoa, sal, INF Porções Porção: Valor e hibisco e acerola em pó. Carboi ALÉRGICOS: CONTÉM AVEIA E DERIVADOS DE TRIGO E DE SOJA. PODE Açúca CONTER CENTEIO, CEVADA, TRITICALE, Açúc OVO, LEITE, CASTANHA-DE-CAJU E Protein Gordur CASTANHA-DO-PARÁ. CONTÉM GLÚTEN.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 4.4
+   },
+   "serving_size": "50 g"
+  },
+  {
+   "market": "BR",
+   "query": "pão de forma",
+   "code": "7897163500149",
+   "product_name": "Pão de Forma",
+   "brands": "Farias",
+   "lang": "en",
+   "ingredients_text": "INGREDIENTES:\nFarinha de trigo enriquecida com ferro\ne acido folico, acucar, gluten de trigo,\noleo de soja, sal, farinha de soja,\nemulsificantes mono e diglicerideos de\nacidos graxos, estearoil 2 lactil lactato\nde calcio, azodicarbonamida, acido\nascorbico, vinagre e conservador\npropionato de calcio.\nINFORMAC�O SOBRE ALERG�NICOS:\nElaborado em equipamentos onde\ns�o processados produtos contendo\nsoja, linho, gergelim, derivados do\nleite e do ovo.\nCONTEM\nBAIXO TEOR DE LACTOSE.\nCONTEM GLUTEN.",
+   "ingredients_text_en": "INGREDIENTES:\nFarinha de trigo enriquecida com ferro\ne acido folico, acucar, gluten de trigo,\noleo de soja, sal, farinha de soja,\nemulsificantes mono e diglicerideos de\nacidos graxos, estearoil 2 lactil lactato\nde calcio, azodicarbonamida, acido\nascorbico, vinagre e conservador\npropionato de calcio.\nINFORMAC�O SOBRE ALERG�NICOS:\nElaborado em equipamentos onde\ns�o processados produtos contendo\nsoja, linho, gergelim, derivados do\nleite e do ovo.\nCONTEM\nBAIXO TEOR DE LACTOSE.\nCONTEM GLUTEN.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 2
+   },
+   "serving_size": "50 g"
+  },
+  {
+   "market": "BR",
+   "query": "pão de forma",
+   "code": "7896066317595",
+   "product_name": "Wickbold Tradicional",
+   "brands": "Wickbold",
+   "lang": "pt",
+   "ingredients_text": "Farinha de trigo enriquecida com ferro e ácido fólico, açúcar, óleo de soja, sal, conservadores propionato de cálcio e ácido sórbico e melhorador de farinha ácido ascórbico",
+   "ingredients_text_pt": "Farinha de trigo enriquecida com ferro e ácido fólico, açúcar, óleo de soja, sal, conservadores propionato de cálcio e ácido sórbico e melhorador de farinha ácido ascórbico",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 1.8
+   },
+   "serving_size": "50g"
+  },
+  {
+   "market": "BR",
+   "query": "macarrão",
+   "code": "7898045270198",
+   "product_name": "",
+   "brands": "",
+   "lang": "pt",
+   "ingredients_text": "ESPINAFRE DESIDRATADO, TOMATE OU PIMENTÃO DESIDRATADOS, CORANTE NATURAL DE CÚRCUMA COM FERRO E ÁCIDO FÓLICO (VITAMINA B9), INGREDIENTES: FARINHA DE TRIGO ENRIQUECIDA INS 100i) e URUCUM (INS 160b).",
+   "ingredients_text_en": "dehydrated spinach, tomato or dehydrated chili, natural dyes of turmeric with iron and folic acid (vitamin b9), ingredients: enriched wheat flour ins 100i) and urucum (ins 160b),",
+   "ingredients_text_pt": "ESPINAFRE DESIDRATADO, TOMATE OU PIMENTÃO DESIDRATADOS, CORANTE NATURAL DE CÚRCUMA COM FERRO E ÁCIDO FÓLICO (VITAMINA B9), INGREDIENTES: FARINHA DE TRIGO ENRIQUECIDA INS 100i) e URUCUM (INS 160b).",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "macarrão",
+   "code": "7896024740144",
+   "product_name": "Macarrão Espaguete",
+   "brands": "aldente",
+   "lang": "pt",
+   "ingredients_text": "Semola de trigo enriquecida com ferro e ácido fólico",
+   "ingredients_text_en": "Semola de trigo enriquecida com ferro e ácido fólico",
+   "ingredients_text_pt": "Semola de trigo enriquecida com ferro e ácido fólico",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 2
+   },
+   "serving_size": "80.0g"
+  },
+  {
+   "market": "BR",
+   "query": "macarrão",
+   "code": "7896228100560",
+   "product_name": "Capeletti de Carne Massa Leve",
+   "brands": "massaleve, seara",
+   "lang": "pt",
+   "ingredients_text": "Massa (farinha de trigo enriquecida com ferro e ácido fólico, água, sêmola de trigo durum, ovos, sal, glúten de trigo, conservantes: propionato de cálcio e sorbato de potássio, acidulante ácido láctico, corante betacaroteno sintético), recheio de came (farinha de trigo enriquecida com ferro e ácido fólico, embutido de carne bovina, mortadela água, proteína de soja*, condimento preparado base para recheio, condimento preparado sabor came assada, margarina**, farinha de milho enriquecida com ferro e ácido fólico***, óleo de soja**, fibra de trigo, sal, açúcar, conservante sorbato de potássio). \r\nALÉRGICOS: _CONTÉM OVOS_ E _DERIVADOS DE TRIGO_, _SOJA  E  _LEITE_. PODE CONTER CENTEIO, CEVADA E AVEIA. _CONTÉM GLÚTEN_.",
+   "ingredients_text_en": "",
+   "ingredients_text_pt": "Massa (farinha de trigo enriquecida com ferro e ácido fólico, água, sêmola de trigo durum, ovos, sal, glúten de trigo, conservantes: propionato de cálcio e sorbato de potássio, acidulante ácido láctico, corante betacaroteno sintético), recheio de came (farinha de trigo enriquecida com ferro e ácido fólico, embutido de carne bovina, mortadela água, proteína de soja*, condimento preparado base para recheio, condimento preparado sabor came assada, margarina**, farinha de milho enriquecida com ferro e ácido fólico***, óleo de soja**, fibra de trigo, sal, açúcar, conservante sorbato de potássio). \r\nALÉRGICOS: _CONTÉM OVOS_ E _DERIVADOS DE TRIGO_, _SOJA  E  _LEITE_. PODE CONTER CENTEIO, CEVADA E AVEIA. _CONTÉM GLÚTEN_.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 2.6
+   },
+   "serving_size": "100.0g"
+  },
+  {
+   "market": "BR",
+   "query": "molho de tomate",
+   "code": "7898902299263",
+   "product_name": "Molho de Tomate Tradicional",
+   "brands": "stella-d-oro",
+   "lang": "en",
+   "ingredients_text": "Tomate, polpa de tomate, amido modificado, sal, açúcar, óleo de soja, cebola, salsa em flocos, alho em pó e conservador sorbato de potássio.",
+   "ingredients_text_en": "Tomate, polpa de tomate, amido modificado, sal, açúcar, óleo de soja, cebola, salsa em flocos, alho em pó e conservador sorbato de potássio.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "60g"
+  },
+  {
+   "market": "BR",
+   "query": "molho de tomate",
+   "code": "7897517206086",
+   "product_name": "Molho de tomate tradicional",
+   "brands": "Fugini",
+   "lang": "pt",
+   "ingredients_text": "Tomate, cebola, amido modificado, sal, salsa e alho.",
+   "ingredients_text_en": "no added sugar vegan option u,06,21 l156034 comprefugini,com,br gredientes: tomato, onion, modified starch, salt, parsley and garlic, no contains customer service: 0800 702 4337 - sac@fuginicom nutritional information serving 60g (3 tablespoons) at dade per serving manufactured by: fugini alimenis monte alto, sp, cnp): 00,588,58 cristalina alimentos ltda, rod vd(&quot;) distributed by: fugini al 2% av, fugita, 1,000, zip code: 159 16 alto, sp, cnpj: 00.588-458 00 indústria brasileira, alor energetic",
+   "ingredients_text_pt": "Tomate, cebola, amido modificado, sal, salsa e alho.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "60 g"
+  },
+  {
+   "market": "BR",
+   "query": "molho de tomate",
+   "code": "7896102503661",
+   "product_name": "Molho de Tomate Tradicional",
+   "brands": "Quero",
+   "lang": "en",
+   "ingredients_text": "Tomato, modified starch, inverted sugar, salt, onion, parsley, potassium sorbate (preservative), and citric acid (as an acidulant)",
+   "ingredients_text_en": "Tomato, modified starch, inverted sugar, salt, onion, parsley, potassium sorbate (preservative), and citric acid (as an acidulant)",
+   "ingredients_text_pt": "Tomate, amido modificado, açúcar invertido, sal, cebola, salsa, conservante sorbato de potássio e acidulante ácido citrico",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "60g"
+  },
+  {
+   "market": "BR",
+   "query": "requeijão",
+   "code": "7896079588531",
+   "product_name": "Requeijão",
+   "brands": "Elege",
+   "lang": "en",
+   "ingredients_text": "Massa coalhada (leite fluido pasteurizado, cloreto de sódio (sal), cloreto de cálcio, coalho e fermento lácteo), creme de leite, concentrado proteico de soro de leite e leite, cloreto de sódio (sal), estabilizantes (fosfato dissódico, hexametafosfato de sódio, tripolifosfato de sódio, pirofosfato de sódio e polifosfato de sódio) e conservador ácido sórbico.",
+   "ingredients_text_en": "Massa coalhada (leite fluido pasteurizado, cloreto de sódio (sal), cloreto de cálcio, coalho e fermento lácteo), creme de leite, concentrado proteico de soro de leite e leite, cloreto de sódio (sal), estabilizantes (fosfato dissódico, hexametafosfato de sódio, tripolifosfato de sódio, pirofosfato de sódio e polifosfato de sódio) e conservador ácido sórbico.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 14
+   },
+   "serving_size": "50g"
+  },
+  {
+   "market": "BR",
+   "query": "requeijão",
+   "code": "07133844",
+   "product_name": "requeijão",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "ingredientes: leite pasteurizado integral, gordura vegetal, queijos (queijo de coalho e/ou queijo minas frescal), espessante amido modificado, cloreto de sódio (sal), estabilizantes (polifosfato de sódio e pirofosfato tetrassódico), cloreto de cálcio, acidulante ácido lático, conservante sorbato de potássio, coagulants, conservante nisina e fermento lácteo.",
+   "ingredients_text_en": "ingredientes: leite pasteurizado integral, gordura vegetal, queijos (queijo de coalho e/ou queijo minas frescal), espessante amido modificado, cloreto de sódio (sal), estabilizantes (polifosfato de sódio e pirofosfato tetrassódico), cloreto de cálcio, acidulante ácido lático, conservante sorbato de potássio, coagulants, conservante nisina e fermento lácteo.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "requeijão",
+   "code": "78906679",
+   "product_name": "Requeijão cremoso",
+   "brands": "Ibiacão",
+   "lang": "en",
+   "ingredients_text": "Leite, creme de leite, estabilizantes (pirofosfato tetrassódio INS 450iiii e hexametafosfato de sódio INS 452i, polifosfato de potássio e sódio INS 450v, 452i e 451ii), cloreto de sódio (sal), cloreto de cálcio INS 509, conservante sorbato de potássio INS 202, coagulante e fermento láctico.",
+   "ingredients_text_en": "Leite, creme de leite, estabilizantes (pirofosfato tetrassódio INS 450iiii e hexametafosfato de sódio INS 452i, polifosfato de potássio e sódio INS 450v, 452i e 451ii), cloreto de sódio (sal), cloreto de cálcio INS 509, conservante sorbato de potássio INS 202, coagulante e fermento láctico.",
+   "ingredients_text_pt": "Leite pasteurizado, creme de leite, composto lácteo, cloreto de sódio (sal), cloreto de cálcio, fermento lático, coagulante, estabilizantes polifosfato de sódio, difosfato tetrassódico, difosfato tetrapotássico, trifosfato pentapotássico, regulador de acidez ácido lático e conservador sorbato de potássio.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 31
+   },
+   "serving_size": "30.0g"
+  },
+  {
+   "market": "BR",
+   "query": "chocolate",
+   "code": "0661787073887",
+   "product_name": "Chocolate",
+   "brands": "bri-snacks",
+   "lang": "es",
+   "ingredients_text": "Galleta: (Harina de trigo, maltitol, polidextrosa, agua, manteca vegetal, almidón, pirofosfato de sodio, bicarbonato de sodio, ácido sórbico, fosfato monocálcico, sal, propionato de calcio, saborizante vainillina, Vitamina D). Manjar: (leche, polidextrosa, sorbitol, carragenina, monoglicéridos de ácidos grasos, sorbato de potasio, bicarbonato de sodio, sucralosa).",
+   "ingredients_text_en": "Galleta: (Harina de trigo, maltitol, polidextrosa, agua, manteca vegetal, almidón, pirofosfato de sodio, bicarbonato de sodio, ácido sórbico, fosfato monocálcico, sal, propionato de calcio, saborizante vainillina, Vitamina D). Manjar: (leche, polidextrosa, sorbitol, carragenina, monoglicéridos de ácidos grasos, sorbato de potasio, bicarbonato de sodio, sucralosa).",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 4.7
+   },
+   "serving_size": "40g"
+  },
+  {
+   "market": "BR",
+   "query": "chocolate",
+   "code": "7804668281398",
+   "product_name": "Chocolate",
+   "brands": "Varsovienne",
+   "lang": "es",
+   "ingredients_text": "Azúcar, licor de cacao, manteca de cacao, leche entera en polvo, jugo de fruta de la pasión, polirricinoleato de poliglicerol, idéntico a natural, pasta de avellanas, crema de leche, pasta de pistacho, glucosa, manteca anhidra, sorbitol, leche descremada en polvo, cacao en polvo, ácido tartárico y esencia de almendras.",
+   "ingredients_text_en": "Azúcar, licor de cacao, manteca de cacao, leche entera en polvo, jugo de fruta de la pasión, polirricinoleato de poliglicerol, idéntico a natural, pasta de avellanas, crema de leche, pasta de pistacho, glucosa, manteca anhidra, sorbitol, leche descremada en polvo, cacao en polvo, ácido tartárico y esencia de almendras.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 22.7
+   },
+   "serving_size": "30g"
+  },
+  {
+   "market": "BR",
+   "query": "chocolate",
+   "code": "7802408001336",
+   "product_name": "chocolate",
+   "brands": "Serrano, Verona",
+   "lang": "es",
+   "ingredients_text": "AZUCAR, MANTECA VEGETAL DE SEMILLA DE PALMA FRACCIONADA E HIDROGENADA, CACAO EN POLVO, SUERO DE LECHE, LECHE DESCREMADA EN POLVO, LECITINA DE SOYA, SABORIZANTE ARTIFICIAL. CONTIENE LECHE (SUERO) Y SOYA (LECITINA). ELABORADO EN LINEAS QUE TAMBIEN PROCESAN CEREALES QUE CONTIENEN GLUTEN, NUECES, MANÍ, HUEVO Y SULFITOS.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 27.1
+   },
+   "serving_size": "20g"
+  },
+  {
+   "market": "BR",
+   "query": "café torrado",
+   "code": "7794520025638",
+   "product_name": "Café Torrado Molido",
+   "brands": "F3",
+   "lang": "en",
+   "ingredients_text": "Café y azúcar",
+   "ingredients_text_en": "Café y azúcar",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "iogurte zero lactose",
+   "code": "7891000393536",
+   "product_name": "Iogurte natural zero lactose",
+   "brands": "nestle",
+   "lang": "en",
+   "ingredients_text": "Leite reconstituído integral e/ou leite pasteurizado integral, enzima lactase, fermento lácteo",
+   "ingredients_text_en": "Leite reconstituído integral e/ou leite pasteurizado integral, enzima lactase, fermento lácteo",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 4.125
+   },
+   "serving_size": "80g"
+  },
+  {
+   "market": "BR",
+   "query": "mel",
+   "code": "7898027121050",
+   "product_name": "Mel",
+   "brands": "natucentro",
+   "lang": "en",
+   "ingredients_text": "Mel",
+   "ingredients_text_en": "Mel",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "20.0g"
+  },
+  {
+   "market": "BR",
+   "query": "mel",
+   "code": "7891066008948",
+   "product_name": "Mel",
+   "brands": "natz",
+   "lang": "pt",
+   "ingredients_text": "Mel",
+   "ingredients_text_en": "Mel",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "10g"
+  },
+  {
+   "market": "BR",
+   "query": "mel",
+   "code": "7898258950313",
+   "product_name": "BALDONI Mel Baldoni Chef",
+   "brands": "Baldoni",
+   "lang": "pt",
+   "ingredients_text": "Mel",
+   "ingredients_text_pt": "Mel",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "20 g"
+  },
+  {
+   "market": "BR",
+   "query": "geleia",
+   "code": "7895000283200",
+   "product_name": "Geleia de Goiaba",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Ingredientes: Polpa de goiaba, polidextrose,\nedulcorante natural sorbitol, estabilizante pectina,\nconservador sorbato de potassio, acidulante acido\nctrico, agente de firmeza fostato tricaloico, edulcorante\nodtros carboidratos artfcal sucralose e antiespumante mono e diglcerdeos\nde acidos gravos. N�O CONTEM GLUdEN.\nConsumir preferencialmente sob\norientac�o de nutricionista ou medico.\nDiabeticos: contem frutose\nnaturalmente existente nas frutas.\nEste produto pode ter efeito laxativo.\nConservac�o: Armazenar em local fresco\ne seco, sem incid�ncia de luz. Apos aberto,\nmanter sob refrigerac�o por ate 15 dias.\nValidade e lote: impressos na embalagem.\nPorc�o de 20g\nr energetico\nCarboidratos\nas. acucares\nz 52g (21% VD ).\nZdEs signficativas\na tulas, gorduras\nTA tans e sodio.\ncom base em uma\n8.400KJ. Seus valores\nmacres ou menores\neva necessidades\nOrao estabelecido.",
+   "ingredients_text_en": "Ingredientes: Polpa de goiaba, polidextrose,\nedulcorante natural sorbitol, estabilizante pectina,\nconservador sorbato de potassio, acidulante acido\nctrico, agente de firmeza fostato tricaloico, edulcorante\nodtros carboidratos artfcal sucralose e antiespumante mono e diglcerdeos\nde acidos gravos. N�O CONTEM GLUdEN.\nConsumir preferencialmente sob\norientac�o de nutricionista ou medico.\nDiabeticos: contem frutose\nnaturalmente existente nas frutas.\nEste produto pode ter efeito laxativo.\nConservac�o: Armazenar em local fresco\ne seco, sem incid�ncia de luz. Apos aberto,\nmanter sob refrigerac�o por ate 15 dias.\nValidade e lote: impressos na embalagem.\nPorc�o de 20g\nr energetico\nCarboidratos\nas. acucares\nz 52g (21% VD ).\nZdEs signficativas\na tulas, gorduras\nTA tans e sodio.\ncom base em uma\n8.400KJ. Seus valores\nmacres ou menores\neva necessidades\nOrao estabelecido.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "geleia",
+   "code": "7896214532504",
+   "product_name": "Geleia De Morango",
+   "brands": "Quernsberry",
+   "lang": "pt",
+   "ingredients_text": "Morango, açúcar, pectina, ácido cítrico, Sem conservantes, Sem sabores artificiais",
+   "ingredients_text_pt": "Morango, açúcar, pectina, ácido cítrico, Sem conservantes, Sem sabores artificiais",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "20 g"
+  },
+  {
+   "market": "BR",
+   "query": "geleia",
+   "code": "7896104807163",
+   "product_name": "",
+   "brands": "ritter",
+   "lang": "pt",
+   "ingredients_text": "Morango, polidextrose, edulcorante natural sorbitol, estabilizante pectina de fruta, acidulante ácido cítrico, espessantes goma jataí e xantana, corante natural antocianina, conservador sorbato de potássio, agente de firmeza fosfato de cálcio, aroma e edulcorante sucralose.",
+   "ingredients_text_en": "",
+   "ingredients_text_pt": "Morango, polidextrose, edulcorante natural sorbitol, estabilizante pectina de fruta, acidulante ácido cítrico, espessantes goma jataí e xantana, corante natural antocianina, conservador sorbato de potássio, agente de firmeza fosfato de cálcio, aroma e edulcorante sucralose.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "20.0g"
+  },
+  {
+   "market": "BR",
+   "query": "bolacha",
+   "code": "7898951500020",
+   "product_name": "Bolacha Rosca",
+   "brands": "HANSEN",
+   "lang": "en",
+   "ingredients_text": "farinha de trigo enriquecida com ferro e ácido fólico, açúcar, amido, gordura vegetal, ovos, fermento químico em pó (bicarbonato de amônio, bicarbonato de sódio e pirofosfato ácido de sódio), sal, aroma idêntico ao natural de baunilha",
+   "ingredients_text_en": "farinha de trigo enriquecida com ferro e ácido fólico, açúcar, amido, gordura vegetal, ovos, fermento químico em pó (bicarbonato de amônio, bicarbonato de sódio e pirofosfato ácido de sódio), sal, aroma idêntico ao natural de baunilha",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "bolacha",
+   "code": "7898209650675",
+   "product_name": "",
+   "brands": "",
+   "lang": "pt",
+   "ingredients_text": "Farinha de trigo enriquecida com ferro e ácido fólico açúcar cristal, gordura vegetal hidrogenada, açúcar invertido, amido de milho, estabilizante lecitina de soja, sal, agentes de fermentação químico (bicarbonato de sódio e bicarbonato de amônia), ma artificial de morango e acidulante ácido tartárico. Recheio: açocar cristal, gordura vegetal hidrogenada, estabilizante lecitina de soja, amido de milho, morango desidratado, corante vermelho ponceau e aroma artificial de morango. CONTÉM GLÚTEN. ALÉRGICOS: CONTÉM DERIVADOS DE TRIGO E SOJA. PODE CONTER TRACOS DE LEITE.",
+   "ingredients_text_en": "Wheat flour enriched with iron and folic acid, crystal sugar, hydrogenated vegetable fat, invert sugar, corn starch, soy lecithin stabilizer, salt, chemical fermentation agents (baking soda and ammonia bicarbonate), artificial strawberry aroma and tartaric acidulant acidulant, filling: crystal sugar, hydrogeal vegetable fat, soy lectin stabilizer, corn starch , dehydrated strawberry, ponceau red dye and artificial strawberry aroma, contains gluten, allergic: contains wheat and soy derivatives, may contain traces of milk,",
+   "ingredients_text_pt": "Farinha de trigo enriquecida com ferro e ácido fólico açúcar cristal, gordura vegetal hidrogenada, açúcar invertido, amido de milho, estabilizante lecitina de soja, sal, agentes de fermentação químico (bicarbonato de sódio e bicarbonato de amônia), ma artificial de morango e acidulante ácido tartárico. Recheio: açocar cristal, gordura vegetal hidrogenada, estabilizante lecitina de soja, amido de milho, morango desidratado, corante vermelho ponceau e aroma artificial de morango. CONTÉM GLÚTEN. ALÉRGICOS: CONTÉM DERIVADOS DE TRIGO E SOJA. PODE CONTER TRACOS DE LEITE.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "bolacha",
+   "code": "7896024721433",
+   "product_name": "",
+   "brands": "",
+   "lang": "pt",
+   "ingredients_text": ", ingredients: wheat flour enriched with iron and fölic acid, vegetable fat, malt extract, sugar, salt, chemical yeasts: baking soda and monocalcium metabisulfide fostatand sodium metabisulide melharador, contains gluten, alergcos: contains derived from cevada, soy and wheat derive,",
+   "ingredients_text_en": ", ingredients: wheat flour enriched with iron and fölic acid, vegetable fat, malt extract, sugar, salt, chemical yeasts: baking soda and monocalcium metabisulfide fostatand sodium metabisulide melharador, contains gluten, alergcos: contains derived from cevada, soy and wheat derive,",
+   "ingredients_text_pt": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "batata palha",
+   "code": "7892840818241",
+   "product_name": "ELMA CHIPS Batata Palha 215g",
+   "brands": "elma-chips",
+   "lang": "pt",
+   "ingredients_text": "Batata, Óleo Vegetal, Sal, Contém Glúten, Pode Conter Traços De Soja.",
+   "ingredients_text_pt": "Batata, Óleo Vegetal, Sal, Contém Glúten, Pode Conter Traços De Soja.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 38.4
+   },
+   "serving_size": "25 g"
+  },
+  {
+   "market": "BR",
+   "query": "batata palha",
+   "code": "7891095031115",
+   "product_name": "YOKI Batata Palha Tradicional 105 g",
+   "brands": "yoki",
+   "lang": "pt",
+   "ingredients_text": "Batata, óleo vegetal, sal, fécula de batata e antiumectante dióxido de silício. NÃO CONTÉM GLÚTEN.",
+   "ingredients_text_pt": "Batata, óleo vegetal, sal, fécula de batata e antiumectante dióxido de silício. NÃO CONTÉM GLÚTEN.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 40
+   },
+   "serving_size": "25 g"
+  },
+  {
+   "market": "BR",
+   "query": "batata palha",
+   "code": "7892840814861",
+   "product_name": "batata palha",
+   "brands": "pepsico",
+   "lang": "pt",
+   "ingredients_text": "BATATA, OLEO MISTO VEGETAL DE PALMA E SOJA E SAL ALERGICOS: CONTÉM DERIVADOS DE SOJA, PODE CONTER LEITE NÃO CONTEM GLÚTEN, FABRICADO POR: PEPSICO DO BRASIL IND, E COM, DE ALIMENTOS LTDA, (A) Rua Sorocaba, 1722-CEP 13300-340 SP-CNP) 02,957,51,/0002-2 (3) ua Frrandsa Se Itu - bin A 1995-CEP 81460-130-Curitiba-PR-0R000",
+   "ingredients_text_en": "Potato, mixed oil vegetable palm and soy and alergic salt: contains soy derivatives, may contain milk does not contain gluten, manufactured by: pepsico do brasil ind, e com, de alimentos ltda, (a) rua sorocaba, 1722-cep 13300-340 sp-cnp) 02,957,51,/0002-2 (3) ua frrandsa se itu - bin a 1995-cep 81460-130-curitiba-pr-0r000",
+   "ingredients_text_pt": "BATATA, OLEO MISTO VEGETAL DE PALMA E SOJA E SAL ALERGICOS: CONTÉM DERIVADOS DE SOJA, PODE CONTER LEITE NÃO CONTEM GLÚTEN, FABRICADO POR: PEPSICO DO BRASIL IND, E COM, DE ALIMENTOS LTDA, (A) Rua Sorocaba, 1722-CEP 13300-340 SP-CNP) 02,957,51,/0002-2 (3) ua Frrandsa Se Itu - bin A 1995-CEP 81460-130-Curitiba-PR-0R000",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "BR",
+   "query": "atum",
+   "code": "7898678662049",
+   "product_name": "Futuro Atum Vegetal",
+   "brands": "fazenda futuro",
+   "lang": "es",
+   "ingredients_text": "Água, preparado proteico (proteína texturizada de soja, proteína de ervilha e farinha de grão de bico), azeite de oliva, sal, rabanete em pó, óleo de microalgas Schizochytrium sp com DHA, cebola em pó, açúcar, aroma natural e antioxidante ácido ascórbico.",
+   "ingredients_text_en": "Água, preparado proteico (proteína texturizada de soja, proteína de ervilha e farinha de grão de bico), azeite de oliva, sal, rabanete em pó, óleo de microalgas Schizochytrium sp com DHA, cebola em pó, açúcar, aroma natural e antioxidante ácido ascórbico.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 9.9
+   },
+   "serving_size": "80g"
+  },
+  {
+   "market": "BR",
+   "query": "atum",
+   "code": "7896009301155",
+   "product_name": "Atum Sólido Em óleo Coqueiro Lata 120g",
+   "brands": "Coqueiro",
+   "lang": "pt",
+   "ingredients_text": "Atum, óleo vegetal de soja, água, sal e extrato vegetal em pó (extratos de soja, cenoura e batata), Sem conservantes, Fonte de proteína, Fonte de Ômega 3, Fonte de Vitamina D",
+   "ingredients_text_pt": "Atum, óleo vegetal de soja, água, sal e extrato vegetal em pó (extratos de soja, cenoura e batata), Sem conservantes, Fonte de proteína, Fonte de Ômega 3, Fonte de Vitamina D",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 13.3333333333333
+   },
+   "serving_size": "120 g"
+  },
+  {
+   "market": "BR",
+   "query": "atum",
+   "code": "7891167011847",
+   "product_name": "Patê de Atum",
+   "brands": "gomes-da-costa",
+   "lang": "pt",
+   "ingredients_text": "Maionese [água, óleo de soja (Agrobacterium tumefaciens, Streptomyces viridochromogenes, Bacillus thuringiensis), amido de milho modificado (Agrobacterium tumefaciens, Streptomyces viridochromogenes, Bacillus thuringiensis, Sphingobium herbicidorovans, Zea mays), açúcar, vinagre, sal, gema de ovo desidratada, óleo de mostarda, acidulante ácido láctico, estabilizante (goma xantana), corante sintético idêntico ao natural betacaroteno, conservador (sorbato de potássio), aromatizantes, antioxidante (TBHQ), sequestrante (EDTA cálcio dissódico)], atum, água (16%), fécula de batata, cebola, alho, salsa, cebolinha verde.",
+   "ingredients_text_en": "",
+   "ingredients_text_pt": "Maionese [água, óleo de soja (Agrobacterium tumefaciens, Streptomyces viridochromogenes, Bacillus thuringiensis), amido de milho modificado (Agrobacterium tumefaciens, Streptomyces viridochromogenes, Bacillus thuringiensis, Sphingobium herbicidorovans, Zea mays), açúcar, vinagre, sal, gema de ovo desidratada, óleo de mostarda, acidulante ácido láctico, estabilizante (goma xantana), corante sintético idêntico ao natural betacaroteno, conservador (sorbato de potássio), aromatizantes, antioxidante (TBHQ), sequestrante (EDTA cálcio dissódico)], atum, água (16%), fécula de batata, cebola, alho, salsa, cebolinha verde.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 10
+   },
+   "serving_size": "1 colher de chá (10 g)"
+  },
+  {
+   "market": "BR",
+   "query": "azeite",
+   "code": "7896025800106",
+   "product_name": "Azeite de Dendê",
+   "brands": "cepera",
+   "lang": "pt",
+   "ingredients_text": "Óleo de palma.",
+   "ingredients_text_en": "",
+   "ingredients_text_pt": "Óleo de palma.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 100
+   },
+   "serving_size": "1 colher de sopa (13 ml)"
+  },
+  {
+   "market": "BR",
+   "query": "azeite",
+   "code": "7891167000001",
+   "product_name": "Azeite de oliva",
+   "brands": "Gomes da costa",
+   "lang": "pt",
+   "ingredients_text": "Azeite de Oliva Extra virgem.",
+   "ingredients_text_pt": "Azeite de Oliva Extra virgem.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 100
+   },
+   "serving_size": "13.0ml"
+  },
+  {
+   "market": "BR",
+   "query": "azeite",
+   "code": "7891103204371",
+   "product_name": "Azeite de oliva extravirgem",
+   "brands": "carrefour-classic",
+   "lang": "pt",
+   "ingredients_text": "AZEITE DE OLIVA EXTRAVIRGEM.",
+   "ingredients_text_pt": "AZEITE DE OLIVA EXTRAVIRGEM.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 100
+   },
+   "serving_size": "13 ml"
+  },
+  {
+   "market": "CA",
+   "query": "honey",
+   "code": "0005220400060",
+   "product_name": "Raw Organic Honey",
+   "brands": "Honey Bunny",
+   "lang": "en",
+   "ingredients_text": "100% Pure Peace River Honey",
+   "ingredients_text_en": "100% Pure Peace River Honey",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "honey",
+   "code": "0826988202508",
+   "product_name": "Miel avec rayon de miel",
+   "brands": "Buram",
+   "lang": "fr",
+   "ingredients_text": "Honey, Beeswax.",
+   "ingredients_text_fr": "Honey, Beeswax.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   }
+  },
+  {
+   "market": "CA",
+   "query": "honey",
+   "code": "0055013000127",
+   "product_name": "Honey",
+   "brands": "elias",
+   "lang": "en",
+   "ingredients_text": "100% Canadian Honey",
+   "ingredients_text_en": "100% Canadian Honey",
+   "ingredients_text_fr": "100% miel canadien",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "20 g"
+  },
+  {
+   "market": "CA",
+   "query": "lactose free yogurt",
+   "code": "0056800091298",
+   "product_name": "Activia sans lactose",
+   "brands": "activia, danone",
+   "lang": "fr",
+   "ingredients_text": "LAIT ECREMÉ, SUCRE, CRÈME, FRAISES, EAU POUDRE DE LAIT ECREME, AMIDON DE MAIS MODIFIE CONCENTRE PROTEIQUE DE LACTOSÉRUM, GÉLATINE, LACTASE PECTINE, CULTURE PROBIOTIQUE ACTIVE (BIFIDOBACTERIUM LACTIS CNCM I-2494) ET CULTURES BACTÉRIENNES ACTIVES COLORANT NATUREL, AROME NATUREL, VITAMINE D3, LACTAIE DE CALCIUM, CITRATE DE SODIUM, ACIDE MALIQUE. FAIT DE LAIT ECREME ENRICHI DE VITAMINE D.",
+   "ingredients_text_fr": "LAIT ECREMÉ, SUCRE, CRÈME, FRAISES, EAU POUDRE DE LAIT ECREME, AMIDON DE MAIS MODIFIE CONCENTRE PROTEIQUE DE LACTOSÉRUM, GÉLATINE, LACTASE PECTINE, CULTURE PROBIOTIQUE ACTIVE (BIFIDOBACTERIUM LACTIS CNCM I-2494) ET CULTURES BACTÉRIENNES ACTIVES COLORANT NATUREL, AROME NATUREL, VITAMINE D3, LACTAIE DE CALCIUM, CITRATE DE SODIUM, ACIDE MALIQUE. FAIT DE LAIT ECREME ENRICHI DE VITAMINE D.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 2.17391304347826
+   },
+   "serving_size": "0.5 cup (115 g)"
+  },
+  {
+   "market": "CA",
+   "query": "lactose free yogurt",
+   "code": "0056800091281",
+   "product_name": "Danone Activia Sans Lactose Yogourt Probiotique Vanille 650 G",
+   "brands": "activia",
+   "lang": "fr",
+   "ingredients_text": "LAIT ÉCREMÉ, CREME, SUCRE, EAU, AMIDON DE MAIS MODIFIE, POUDRE DE LAIT ECREME, FRUCTOSE CONCENTRE PROTEIQUE DE LACTOSERUM, GÉLATINE, LACTASE AROME NATUREL, CULTURE PROBIOTIQUE ACIVE (BIFIDOBACTERIUM LACTIS CNCM 1-2494) ET CULTURES BACTERIENNES ACTIVES, COLORANT NATUREL, VITAMINE D3 AGIDE MALIQUE. FAIT DE LAIT ÉCRÉMÉ ENRICHI DE VITAMINE D.",
+   "ingredients_text_en": "SKIM MILK, CREAM, SUGAR, WATER, MODIFIED CORN STARCH,SKIM MILK POWDER, FRUCTOSE, WHEY PROTEIN CONCENTRATE, GELATIN, LACTASE, NATURAL FLAVOUR, ACTIVE PROBIOTIC CULTURE (BIFIDOBACTERIUM LACTIS CNCM 1-2494) AND ACTIVE BACTERIAL CULTURES, NATURAL COLOUR, VITAMIN D3, MALIC ACID. MADE WITH VITAMIN D FORTIFIED SKIM MILK.",
+   "ingredients_text_fr": "LAIT ÉCREMÉ, CREME, SUCRE, EAU, AMIDON DE MAIS MODIFIE, POUDRE DE LAIT ECREME, FRUCTOSE CONCENTRE PROTEIQUE DE LACTOSERUM, GÉLATINE, LACTASE AROME NATUREL, CULTURE PROBIOTIQUE ACIVE (BIFIDOBACTERIUM LACTIS CNCM 1-2494) ET CULTURES BACTERIENNES ACTIVES, COLORANT NATUREL, VITAMINE D3 AGIDE MALIQUE. FAIT DE LAIT ÉCRÉMÉ ENRICHI DE VITAMINE D.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 2.60869565217391
+   },
+   "serving_size": "0.5 cup (115 g)"
+  },
+  {
+   "market": "CA",
+   "query": "lactose free yogurt",
+   "code": "0056800355741",
+   "product_name": "Greek Yogurt Lactose Free Plain",
+   "brands": "Oikos",
+   "lang": "en",
+   "ingredients_text": "Skim milk, Lactase, Active bacterial cultures. Ingrédients: Lait écrémé, Lactase, Cultures bactériennes actives.",
+   "ingredients_text_en": "Skim milk, Lactase, Active bacterial cultures. Ingrédients: Lait écrémé, Lactase, Cultures bactériennes actives.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "0.5 cup (115 g)"
+  },
+  {
+   "market": "CA",
+   "query": "garlic sauce",
+   "code": "0628774423858",
+   "product_name": "Garlic Sauce",
+   "brands": "Paramount",
+   "lang": "fr",
+   "ingredients_text": "Huile de canola, Ail, Eau, Sel de mer, Acide citrique, Ingredients: Canola oil, Garlic, Water, Sea salt, Citric acid, Cultured dextrose (white vinegar, cultured dextrose). Nutrition Facts",
+   "ingredients_text_fr": "Huile de canola, Ail, Eau, Sel de mer, Acide citrique, Ingredients: Canola oil, Garlic, Water, Sea salt, Citric acid, Cultured dextrose (white vinegar, cultured dextrose). Nutrition Facts",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 70
+   },
+   "serving_size": "2 tbsp (30 g)"
+  },
+  {
+   "market": "CA",
+   "query": "garlic sauce",
+   "code": "0055742380118",
+   "product_name": "Honey garlic sauce",
+   "brands": "Compliments",
+   "lang": "fr",
+   "ingredients_text": "Water , Sugars (sugar, fancy molasses, plucose, honey) Soy sauce (water, soybeans, salt, alcohol, wheat) Caramel colour (sulphites) Dried parlic Xanthan gum Citric acid Sodium benzoate, Natural flavour, Dimethyl silicone.",
+   "ingredients_text_fr": "Water , Sugars (sugar, fancy molasses, plucose, honey) Soy sauce (water, soybeans, salt, alcohol, wheat) Caramel colour (sulphites) Dried parlic Xanthan gum Citric acid Sodium benzoate, Natural flavour, Dimethyl silicone.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1.0 portion (30.0 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "garlic sauce",
+   "code": "4904621014278",
+   "product_name": "Garlic BBQ Sauce",
+   "brands": "daisho",
+   "lang": "en",
+   "ingredients_text": "果糖ぶどう糖液糖, しょうゆ, にんにく加工品, 水あめ, ガーリク, 食塩, にんにく, 醸造酢, みそ, いりごま, 生姜, ごま油, りんご果汁, 赤唐辛子, こしょう, 酒精, 調味料(アミノ酸等), カラメル色素, 増粘剤(キサンタン) (一部に小麦・ごま・大豆・りんごを含む)",
+   "ingredients_text_en": "果糖ぶどう糖液糖, しょうゆ, にんにく加工品, 水あめ, ガーリク, 食塩, にんにく, 醸造酢, みそ, いりごま, 生姜, ごま油, りんご果汁, 赤唐辛子, こしょう, 酒精, 調味料(アミノ酸等), カラメル色素, 増粘剤(キサンタン) (一部に小麦・ごま・大豆・りんごを含む)",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0.666666666666667
+   },
+   "serving_size": "30 grams (30 ml)"
+  },
+  {
+   "market": "CA",
+   "query": "rice noodles",
+   "code": "0672774106167",
+   "product_name": "Rice Noodles",
+   "brands": "Blue Dragon",
+   "lang": "en",
+   "ingredients_text": "Rice flour, Water",
+   "ingredients_text_en": "Rice flour, Water",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 1.1764705882353
+   }
+  },
+  {
+   "market": "CA",
+   "query": "rice noodles",
+   "code": "0628790000576",
+   "product_name": "Nouilles de riz pho",
+   "brands": "Kim phat",
+   "lang": "fr",
+   "ingredients_text": "Farine de riz, eau",
+   "ingredients_text_fr": "Farine de riz, eau",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0.588235294117647
+   },
+   "serving_size": "0.2 package (85 g)"
+  },
+  {
+   "market": "CA",
+   "query": "rice noodles",
+   "code": "0061483000451",
+   "product_name": "Thick Large Rice Noodles",
+   "brands": "ROOSTER",
+   "lang": "en",
+   "ingredients_text": "Rice, water",
+   "ingredients_text_en": "Rice, water",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0.806451612903226
+   },
+   "serving_size": "62g"
+  },
+  {
+   "market": "CA",
+   "query": "sparkling water",
+   "code": "5690351230376",
+   "product_name": "Sparkling water",
+   "brands": "icelandic-glacial",
+   "lang": "en",
+   "ingredients_text": "NATURAL SPRING WATER WITH ADDED CARBONATION",
+   "ingredients_text_en": "NATURAL SPRING WATER WITH ADDED CARBONATION",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "250 ml"
+  },
+  {
+   "market": "CA",
+   "query": "sparkling water",
+   "code": "0060383188337",
+   "product_name": "Sparkling water",
+   "brands": "president-s-choice",
+   "lang": "en",
+   "ingredients_text": "Carbonated water. Ingrédients: Eau gazéifiée.",
+   "ingredients_text_en": "Carbonated water. Ingrédients: Eau gazéifiée.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "355 ml"
+  },
+  {
+   "market": "CA",
+   "query": "sparkling water",
+   "code": "0060383997076",
+   "product_name": "Sparkling Water",
+   "brands": "president-s-choice",
+   "lang": "en",
+   "ingredients_text": "Carbonated water",
+   "ingredients_text_en": "Carbonated water",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "375 mL"
+  },
+  {
+   "market": "CA",
+   "query": "apple juice",
+   "code": "0059749985512",
+   "product_name": "Apple Juice",
+   "brands": "life-smart-mieux-etre",
+   "lang": "en",
+   "ingredients_text": "Water, Organic concentrated apple juice, Apple essence,, Ascorbic acid (vitamin C).",
+   "ingredients_text_en": "Water, Organic concentrated apple juice, Apple essence,, Ascorbic acid (vitamin C).",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "CA",
+   "query": "apple juice",
+   "code": "0059600048141",
+   "product_name": "Apple Juice",
+   "brands": "minute-maid",
+   "lang": "en",
+   "ingredients_text": "Filtered water, Concentrated apple juice, Ascorbic acid (vitamin C)",
+   "ingredients_text_en": "Filtered water, Concentrated apple juice, Ascorbic acid (vitamin C)",
+   "ingredients_text_fr": "",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "250 mL"
+  },
+  {
+   "market": "CA",
+   "query": "apple juice",
+   "code": "0060383013202",
+   "product_name": "Apple juice",
+   "brands": "president-s-choice",
+   "lang": "en",
+   "ingredients_text": "apple juice, ascorbic acid",
+   "ingredients_text_en": "apple juice, ascorbic acid",
+   "ingredients_text_fr": "jus de pomme, acide ascorbique",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "250 mL"
+  },
+  {
+   "market": "US",
+   "query": "sugar alcohol",
+   "code": "4751037281219",
+   "product_name": "Rudy's Kombucha Rhubarb",
+   "brands": "Rudy’s Kombucha",
+   "lang": "en",
+   "ingredients_text": "Water, symbiotic culture, rhubarb juice (12%),\r\nsweeteners (erythritol, xylitol), fibre (plant-based fibre: soluble maize fibre, chicory fibre), green tea.",
+   "ingredients_text_en": "Water, symbiotic culture, rhubarb juice (12%),\r\nsweeteners (erythritol, xylitol), fibre (plant-based fibre: soluble maize fibre, chicory fibre), green tea.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "330 ml"
+  },
+  {
+   "market": "US",
+   "query": "sugar alcohol",
+   "code": "0818703012417",
+   "product_name": "Mini cupcakes",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Powdered sugar, heavy cream (cream [milk]), unsalted butter, cocoa powder (processed with alkali), vanilla extract (water, ethyl alcohol, vanilla bean extractives), salt.",
+   "ingredients_text_en": "Powdered sugar, heavy cream (cream [milk]), unsalted butter, cocoa powder (processed with alkali), vanilla extract (water, ethyl alcohol, vanilla bean extractives), salt.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 21.18
+   },
+   "serving_size": "3 CUPCAKES (85 g)"
+  },
+  {
+   "market": "US",
+   "query": "sugar alcohol",
+   "code": "0818703012486",
+   "product_name": "Coffee cake",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Brown sugar, white rice flour, unsalted butter (cream [milk]), cinnamon.",
+   "ingredients_text_en": "Brown sugar, white rice flour, unsalted butter (cream [milk]), cinnamon.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 21.05
+   },
+   "serving_size": "0.125 TH CAKE (57 g)"
+  },
+  {
+   "market": "US",
+   "query": "erythritol",
+   "code": "0858982001733",
+   "product_name": "Erythritol",
+   "brands": "whole-earth",
+   "lang": "en",
+   "ingredients_text": "Erythritol.",
+   "ingredients_text_en": "Erythritol.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "2 tsp (8 g)"
+  },
+  {
+   "market": "US",
+   "query": "erythritol",
+   "code": "0858982001740",
+   "product_name": "Erythritol",
+   "brands": "whole-earth",
+   "lang": "en",
+   "ingredients_text": "Erythritol.",
+   "ingredients_text_en": "Erythritol.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "2 tsp (8 g)"
+  },
+  {
+   "market": "US",
+   "query": "erythritol",
+   "code": "0099482494452",
+   "product_name": "Erythritol",
+   "brands": "Whole Foods Market",
+   "lang": "en",
+   "ingredients_text": "organic erythritol",
+   "ingredients_text_en": "organic erythritol",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {}
+  },
+  {
+   "market": "US",
+   "query": "lactose free milk",
+   "code": "0011110817525",
+   "product_name": "Lactose Free Milk",
+   "brands": "King Soopers",
+   "lang": "en",
+   "ingredients_text": "MILK, CONTAINS LESS THAN 1% OF: LACTASE ENZYME*, VITAMIN D3.",
+   "ingredients_text_en": "MILK, CONTAINS LESS THAN 1% OF: LACTASE ENZYME*, VITAMIN D3.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 1.56
+   },
+   "serving_size": "240g"
+  },
+  {
+   "market": "US",
+   "query": "lactose free milk",
+   "code": "0043119028534",
+   "product_name": "Lactose free milk",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Reduced fat milk, cane sugar, cocoa (processed with alkali), nonfat dry milk, and less than 0.5% of: salt, carrageenan, natural vanilla, lactase enzyme*, vitamin a palmitate, vitamin d3.",
+   "ingredients_text_en": "Reduced fat milk, cane sugar, cocoa (processed with alkali), nonfat dry milk, and less than 0.5% of: salt, carrageenan, natural vanilla, lactase enzyme*, vitamin a palmitate, vitamin d3.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 2.08
+   },
+   "serving_size": "1 cup (240 ml)"
+  },
+  {
+   "market": "US",
+   "query": "lactose free milk",
+   "code": "00601146",
+   "product_name": "Lactose Free Milk",
+   "brands": "trader-joe-s",
+   "lang": "en",
+   "ingredients_text": "MILK, LACTASE ENZYME*, VITAMIN D3.",
+   "ingredients_text_en": "MILK, LACTASE ENZYME*, VITAMIN D3.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 3.75
+   },
+   "serving_size": "1 portion (1 cup)"
+  },
+  {
+   "market": "US",
+   "query": "onion soup",
+   "code": "0041190751761",
+   "product_name": "Onion soup",
+   "brands": "price-rite",
+   "lang": "en",
+   "ingredients_text": "DEHYDRATED ONION, SALT, MALTODEXTRIN,\nSUGAR, HYDROLYZED SOY PROTEIN, HYDROLYZED CORN\nPROTEIN, CORN STARCH, CONTAINS 2% OR LESS OF EACH OF THE\nFOLLOWING: CARAMEL (COLOR), HYDROLYZED CORN, SOY AND\nWHEAT PROTEIN, DEHYDRATED GARLIC, AUTOLYZED YEAST\nEXTRACT, SOYBEAN OIL, CORN SYRUP SOLIDS, THIAMINE\nHYDROCHLORIDE, DISODIUM GUANYLATE, DISODIUM INOSINATE.\nCONTAINS: WHEAT AND SOY.",
+   "ingredients_text_en": "DEHYDRATED ONION, SALT, MALTODEXTRIN,\nSUGAR, HYDROLYZED SOY PROTEIN, HYDROLYZED CORN\nPROTEIN, CORN STARCH, CONTAINS 2% OR LESS OF EACH OF THE\nFOLLOWING: CARAMEL (COLOR), HYDROLYZED CORN, SOY AND\nWHEAT PROTEIN, DEHYDRATED GARLIC, AUTOLYZED YEAST\nEXTRACT, SOYBEAN OIL, CORN SYRUP SOLIDS, THIAMINE\nHYDROCHLORIDE, DISODIUM GUANYLATE, DISODIUM INOSINATE.\nCONTAINS: WHEAT AND SOY.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   }
+  },
+  {
+   "market": "US",
+   "query": "onion soup",
+   "code": "0041190007745",
+   "product_name": "Onion Soup",
+   "brands": "Shoprite",
+   "lang": "en",
+   "ingredients_text": "ONIONS*, SALT, MALTODEXTRIN, CORNSTARCH, HYDROLYZED SOYA PROTEIN, ONION POWDER, MONOSODIUM GLUTAMATE, CARAMEL COLOR, AUTOLYZED YEAST, PARTIALLY HYDROGENATED SOYBEAN OIL, DISODIUM INOSINATE AND DISODIUM GUANYLATE.",
+   "ingredients_text_en": "ONIONS*, SALT, MALTODEXTRIN, CORNSTARCH, HYDROLYZED SOYA PROTEIN, ONION POWDER, MONOSODIUM GLUTAMATE, CARAMEL COLOR, AUTOLYZED YEAST, PARTIALLY HYDROGENATED SOYBEAN OIL, DISODIUM INOSINATE AND DISODIUM GUANYLATE.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "9g"
+  },
+  {
+   "market": "US",
+   "query": "onion soup",
+   "code": "0018894141464",
+   "product_name": "Onion soup mix, onion",
+   "brands": "",
+   "lang": "en",
+   "ingredients_text": "Dehydrated onion, salt, maltodextrin, sugar, hydrolyzed soy protein, hydrolyzed corn protein, corn starch. contains 2% or less of each of the following: color (caramel), hydrolyzed corn, soy and wheat protein, dehydrated garlic, autolyzed yeast extract, soybean oil, corn syrup solids, thiamine hydrochloride, disodium guanylate, disodium inosinate.",
+   "ingredients_text_en": "Dehydrated onion, salt, maltodextrin, sugar, hydrolyzed soy protein, hydrolyzed corn protein, corn starch. contains 2% or less of each of the following: color (caramel), hydrolyzed corn, soy and wheat protein, dehydrated garlic, autolyzed yeast extract, soybean oil, corn syrup solids, thiamine hydrochloride, disodium guanylate, disodium inosinate.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1 Tbsp (7 g)"
+  },
+  {
+   "market": "US",
+   "query": "gluten free bread",
+   "code": "0024126017070",
+   "product_name": "Gluten Free Bread",
+   "brands": "Better Way",
+   "lang": "en",
+   "ingredients_text": "WATER, BROWN RICE FLOUR, TAPIOCA STARCH, TAPIOCA SYRUP, WHOLE GRAIN SORGHUM FLOUR, XANTHAN GUM, CONTAINS 2% OR LESS OF EACH OF THE FOLLOWING: WHOLE EGGS, WHOLE GRAIN AMARANTH SEED, EXTRA VIRGIN OLIVE OIL, SALT, CULTURED RICE FLOUR, YEAST, ENZYMES.",
+   "ingredients_text_en": "WATER, BROWN RICE FLOUR, TAPIOCA STARCH, TAPIOCA SYRUP, WHOLE GRAIN SORGHUM FLOUR, XANTHAN GUM, CONTAINS 2% OR LESS OF EACH OF THE FOLLOWING: WHOLE EGGS, WHOLE GRAIN AMARANTH SEED, EXTRA VIRGIN OLIVE OIL, SALT, CULTURED RICE FLOUR, YEAST, ENZYMES.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 7.72
+   },
+   "serving_size": "36g"
+  },
+  {
+   "market": "US",
+   "query": "gluten free bread",
+   "code": "0628250179040",
+   "product_name": "Gluten-free bread",
+   "brands": "Unbun",
+   "lang": "en",
+   "ingredients_text": "Blanched almond flour, Liquid egg whites, Water, Liquid whole egg, Ground flax, Coconut flour, Psyllium seed husk, Olive oil, Cream of tartar, Apple cider vinegar, Sea salt, Baking soda",
+   "ingredients_text_en": "Blanched almond flour, Liquid egg whites, Water, Liquid whole egg, Ground flax, Coconut flour, Psyllium seed husk, Olive oil, Cream of tartar, Apple cider vinegar, Sea salt, Baking soda",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 20
+   },
+   "serving_size": "65g"
+  },
+  {
+   "market": "US",
+   "query": "gluten free bread",
+   "code": "00621465",
+   "product_name": "Gluten Free Multigrain Bread",
+   "brands": "trader-joe-s",
+   "lang": "en",
+   "ingredients_text": "Water, Starch And Flour Blend (Modified Tapioca Starch, Brown Rice Flour, Rice Starch, Modified Cellulose, Guar Gum), Cane Sugar, Whole Grain Sorghum Flour, Flour Blend (Whole Grain Sorghum Flour, Amaranth Flour, Millet Flour, Teff Flour), Yeast, Canola Oil, Dried Egg Whites, Contains 2% Or Less Of Whole Grain Rolled Oats, Millet Flour, Psyllium Husk Powder, Sprouted Flour Blend (Millet Flour, Brown Rice Flour, Amaranth Flour, Oat Flour), Salt, Invert Sugar Syrup, Molasses, Cultured Brown Rice (To Preserve), Brown Rice",
+   "ingredients_text_en": "Water, Starch And Flour Blend (Modified Tapioca Starch, Brown Rice Flour, Rice Starch, Modified Cellulose, Guar Gum), Cane Sugar, Whole Grain Sorghum Flour, Flour Blend (Whole Grain Sorghum Flour, Amaranth Flour, Millet Flour, Teff Flour), Yeast, Canola Oil, Dried Egg Whites, Contains 2% Or Less Of Whole Grain Rolled Oats, Millet Flour, Psyllium Husk Powder, Sprouted Flour Blend (Millet Flour, Brown Rice Flour, Amaranth Flour, Oat Flour), Salt, Invert Sugar Syrup, Molasses, Cultured Brown Rice (To Preserve), Brown Rice",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 5.55555555555556
+   },
+   "serving_size": "36 g"
+  },
+  {
+   "market": "US",
+   "query": "maple syrup",
+   "code": "0018894834106",
+   "product_name": "Original Syrup",
+   "brands": "Big Y",
+   "lang": "en",
+   "ingredients_text": "Corn syrup, high fructose corn syrup, water, contains less than 2% of: natural and artificial flavors, cellulose gum, salt, caramel color, sodium benzoate and sorbic acid (preservatives), sodium hexametaphosphate.",
+   "ingredients_text_en": "Corn syrup, high fructose corn syrup, water, contains less than 2% of: natural and artificial flavors, cellulose gum, salt, caramel color, sodium benzoate and sorbic acid (preservatives), sodium hexametaphosphate.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-to-be-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "1/4 cup (60 ml)"
+  },
+  {
+   "market": "US",
+   "query": "maple syrup",
+   "code": "0003003402972",
+   "product_name": "Maple syrup",
+   "brands": "Market District",
+   "lang": "en",
+   "ingredients_text": "100% pure maple syrup.",
+   "ingredients_text_en": "100% pure maple syrup.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "0.25 cup (60 ml)"
+  },
+  {
+   "market": "US",
+   "query": "maple syrup",
+   "code": "0008577004520",
+   "product_name": "Maple Syrup",
+   "brands": "Butternut Mountain Farm",
+   "lang": "en",
+   "ingredients_text": "PURE MAPLE SYRUP.",
+   "ingredients_text_en": "PURE MAPLE SYRUP.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed"
+   ],
+   "nutriments": {
+    "fat_100g": 0
+   },
+   "serving_size": "60g"
+  },
+  {
+   "market": "US",
+   "query": "tortilla chips",
+   "code": "0028400091510",
+   "product_name": "Doritos Cool Ranch flavored",
+   "brands": "Doritos Tortilla Chips",
+   "lang": "en",
+   "ingredients_text": "CORN, VEGETABLE OIL (CORN OIL, CANOLA OIL, SUNFLOWER OIL), SALT, CORN STARCH, TOMATO POWDER, LACTOSE, WHEY, SKIM MILK, ONION POWDER, SUGAR, GARLIC POWDER, MONOSODIUM GLUTAMATE, MALTODEXTRIN (CORN), CHEDDAR CHEESE (MILK, CHEESE CULTURES, SALT, ENZYMES), DEXTROSE, MALIC ACID, CORN SYRUP SOLIDS, BUTTERMILK, NATURAL AND ARTIFICIAL FLAVORS, SODIUM ACETATE, ARTIFICIAL COLOR (RED 40, BLUE 1, YELLOW 5), SPICE, CITRIC ACID, DISODIUM INOSINATE, DISODIUM GUANYLATE.",
+   "ingredients_text_en": "CORN, VEGETABLE OIL (CORN OIL, CANOLA OIL, SUNFLOWER OIL), SALT, CORN STARCH, TOMATO POWDER, LACTOSE, WHEY, SKIM MILK, ONION POWDER, SUGAR, GARLIC POWDER, MONOSODIUM GLUTAMATE, MALTODEXTRIN (CORN), CHEDDAR CHEESE (MILK, CHEESE CULTURES, SALT, ENZYMES), DEXTROSE, MALIC ACID, CORN SYRUP SOLIDS, BUTTERMILK, NATURAL AND ARTIFICIAL FLAVORS, SODIUM ACETATE, ARTIFICIAL COLOR (RED 40, BLUE 1, YELLOW 5), SPICE, CITRIC ACID, DISODIUM INOSINATE, DISODIUM GUANYLATE.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 24.73
+   },
+   "serving_size": "1 package (28.3 g)"
+  },
+  {
+   "market": "US",
+   "query": "tortilla chips",
+   "code": "0038622906554",
+   "product_name": "Totopos",
+   "brands": "El Milagro",
+   "lang": "en",
+   "ingredients_text": "STONE GROUND CORN, CORN OIL, SEA SALT, CALCIUM HYDROXIDE",
+   "ingredients_text_en": "STONE GROUND CORN, CORN OIL, SEA SALT, CALCIUM HYDROXIDE",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 25
+   },
+   "serving_size": "1 portion (28 g)"
+  },
+  {
+   "market": "US",
+   "query": "tortilla chips",
+   "code": "0781138713115",
+   "product_name": "Tortilla rounds chips, tortilla rounds",
+   "brands": "On the Border Mexican Cantina & Grill, Truco Enterprises",
+   "lang": "en",
+   "ingredients_text": "Corn, vegetable oil (contains one or more of the following: canola, corn, cottonseed, safflower, and/or soybean oil), and sea salt.",
+   "ingredients_text_en": "Corn, vegetable oil (contains one or more of the following: canola, corn, cottonseed, safflower, and/or soybean oil), and sea salt.",
+   "categories_tags": [],
+   "states_tags": [
+    "en:ingredients-completed",
+    "en:ingredients-photo-selected"
+   ],
+   "nutriments": {
+    "fat_100g": 28.57
+   },
+   "serving_size": "1 ONZ (28 g)"
+  }
+ ]
+}

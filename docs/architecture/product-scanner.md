@@ -17,11 +17,13 @@ No bottom-navigation tab was added. ZXing (~450 kB) and Tesseract.js load only w
 ```
 src/lib/scanner/
   barcode.ts      GTIN parsing: EAN-13, UPC-A, EAN-8, UPC-E (expanded), GTIN-14; GS1 check digit; detection debounce
-  lexicon.ts      137 ingredient concepts (~1,700 EN/PT/FR terms), E/INS codes, status, FODMAP groups, evidence and sources
+  lexicon.ts      about 140 ingredient concepts (~1,750 EN/PT/FR terms), E/INS codes, status, FODMAP groups, evidence and sources
   analyze.ts      label parser + product classifier (ENGINE_VERSION)
   providers.ts    Open Food Facts client, Worker-backed fallbacks, lookup waterfall, retries, breaker, budgets, dedupe
   productDb.ts    IndexedDB "fodmap-kitchen-scanner" (products, log)
-  journal.ts      descriptive co-occurrence summary for the local journal
+  ocrText.ts      OCR text review: ingredient sections per language, removed text with reasons, label declarations, multi-photo overlap, cut-off word suggestions (v1.1.1)
+  journal.ts      journal history periods, descriptive summaries and trends, backup merge, CSV (v1.1.1)
+  journalReport.ts Letter-size clinician PDF of the journal (pdf-lib, on the device)
   groceryLink.ts  adds a product to the active meal plan's grocery list (local or shared)
   detect.ts       BarcodeDetector / ZXing helpers (camera and photo upload)
   useScanner.ts   React helpers; analysis is always re-run with the current engine
@@ -35,7 +37,7 @@ worker/products.ts       /api/products/upc/:gtin and /api/products/cosmos/:gtin
 
 1. **Validate and normalise** the barcode (`parseBarcode`). Invalid check digits are rejected before any request.
 2. **Device cache.** A saved product younger than 30 days, or any saved product while offline, is shown without a network request.
-3. **Open Food Facts API v3**, called from the browser: `GET world.openfoodfacts.org/api/v3/product/{code}?fields=…&app_name=MyFODMAPKitchen`. UPC-A codes are tried as 13 and 12 digits. No personal data is sent.
+3. **Open Food Facts API v3**, called from the browser: `GET world.openfoodfacts.org/api/v3/product/{code}?fields=…&app_name=MyFODMAPKitchen&app_version=1.1.1`. UPC-A codes are tried as 13 and 12 digits. No personal data is sent.
 4. If Open Food Facts has no product: **UPCitemdb** via the Worker (identification only), then **Cosmos** via the Worker (disabled unless `COSMOS_TOKEN` exists). Portuguese users try Cosmos first.
 5. If no ingredient list is available, the product page offers **label OCR** or **manual entry**. The verdict stays CHECK until a list exists.
 
@@ -51,8 +53,9 @@ Why the browser calls Open Food Facts directly: its rate limits (15 product read
 | Client budgets | `takeBudget` | ≤ 10 OFF product reads and ≤ 6 searches per minute per device |
 | Deduplication | `dedupe` | concurrent lookups of the same GTIN share one request |
 | Stale fallback | `lookupBarcode` | expired cache is returned (marked stale) when every provider fails |
-| Worker cache | Cache API | found: 30 days; not found: 7 days; 429 block shared via cache for `Retry-After` |
-| Worker cap | per isolate | 60 upstream calls per day (UPCitemdb's free plan allows 100/day) |
+| Worker cache | Cache API | found: 7 days (UPCitemdb publishes no caching terms); not found: 7 days; 429 block shared via cache for `Retry-After` |
+| Shared quota | reserved Durable Object instance `quota:upcitemdb` (existing `ShoppingList` class, no new binding) | 80 calls/day and 5/minute across all isolates (free plan: 100/day, 6/minute); fails closed |
+| Worker cap | per isolate | 60 upstream calls per day (secondary guard) |
 
 Search runs only when the user presses **Search** (search-a-licious, with `cgi/search.pl` as the fallback), never on each keystroke.
 
@@ -109,3 +112,20 @@ No serve size is suggested unless the Food Guide has a published serve for the m
 ## Offline
 
 Saved products, history, favourites, the journal and ingredient analysis (manual or OCR after first use) all work offline. New lookups and searches need a connection; the scanner says so.
+
+## Label OCR pipeline (v1.1.1)
+
+Photo(s) → orientation from EXIF (`createImageBitmap … imageOrientation: 'from-image'`) → manual rotate / drag-to-crop (in the rotated frame) / optional contrast stretch → Tesseract.js (eng + por + fra, on the device) → `processOcr` → user review → `analyzeProduct`.
+
+`processOcr` (`src/lib/scanner/ocrText.ts`):
+
+1. **Multiple photos** (`combinePhotos`): joined in order. Leading lines of a photo that exactly repeat the end of the previous photo are removed and listed as "Repeated from the previous photo"; near-matches are only flagged.
+2. **Headings** (`findHeading`): EN/FR/PT headings ("Ingredients", "Ingredient list", "List of ingredients", "Ingrédients", "Liste des ingrédients", "Ingredientes", "Lista de ingredientes", "Composição"), at the start of a line after OCR junk or followed by a colon; OCR-damaged headings within edit distance 2 ("lngredlents") are accepted as *fuzzy*.
+3. **Sections**: each heading opens a section. A change of language between lines (marker-word scoring, `lineLanguage`) opens a new section flagged *boundary uncertain* (the case where the French heading was cut off). Without any heading, every non-nutrition, non-instruction line forms one section flagged *no heading*.
+4. **Left out, with reasons**: nutrition-table lines, preparation/packaging text (including capitals-only instructions after a mixed-case list), and text before/after the list. Every removed line is shown and can be added back.
+5. **Declarations** ("Contains", "May contain", lactose-/sugar-/gluten-free claims, sweetener and laxative warnings, serving size) are moved to "Other label information", saved with the product as `labelInfo`, and never parsed as ingredients. "Contains 2% or less of" stays in the list.
+6. **Cleaning**: bullets (•, ●, and the OCR misreadings +, ¢, *, -, a lone "e" in English/French sections) become commas; "e" is kept in Portuguese and before additive numbers ("e 330"); decimals ("0,5 %") are preserved; unmatched brackets are removed (and flagged) so one bad bracket cannot merge the rest of the list.
+7. **Review** (`reviewList`, recomputed on every edit): unrecognised items are highlighted; fragments that look cut off get a suggested completion ("throsine" → "erythrosine") that is applied only if the user taps it.
+8. **Completeness** (`canBeComplete`): the "complete list" box is disabled unless a heading was found, the list does not end mid-item, and no cut-off fragment remains. Without it, the verdict cannot be EAT.
+
+The original recognised text is kept unchanged and can be viewed at any time; when several language sections exist the user chooses which to analyse (or all, with a warning about double counting).
