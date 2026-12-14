@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.2 — 2026-12-14
+
+### Ingredient analysis (engine 1.0.3)
+- Beer is recognised from the product name together with barley or malt in the list (for example a Canadian Budweiser listing only "barley": AVOID → LIMIT, using the Food Guide beer record). The name alone never decides. Alcohol-free, wheat, fruit and honey beers stay CHECK, root and ginger beer are excluded, and wheat or honey in the list still gives AVOID.
+- Beers identified from their list (hops, or name plus barley or malt) now get the alcohol and carbonation trigger tags.
+- Lactase applies only to the list it is declared in and that list's sub-ingredients, so lactase in one component no longer makes whey or milk elsewhere in the product look lactose-free. Added lactose is never re-read as lactose-free. Both changes make the rule more cautious, never less.
+- The 229-product validation set was re-run. Only Budweiser changed: 35 EAT, 16 LIMIT, 100 CHECK, 78 AVOID.
+
+### App updates
+- The installed app now also checks for a new version each time it comes back to the foreground. iPhone Home Screen apps are usually resumed rather than reopened, and iOS pauses the hourly check in the background.
+- Settings has a "Check for updates" button under the version number. It can also install an update that was postponed with "Later". Saved data is kept.
+
+### Product data sources
+- Open Food Facts requests now send the app version from the build instead of a fixed number.
+- Provider compliance review recorded in `docs/research/barcode-scanner-api-audit.md`.
+
+
 ## 1.1.1 — 2026-12-14
 
 ### Label OCR

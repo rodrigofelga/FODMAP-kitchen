@@ -10,6 +10,7 @@ import { norm } from '../lib/search';
 import { useStore } from '../lib/store';
 import { useI18n } from '../i18n/context';
 import { compareText, LANGS, type Lang } from '../i18n/core';
+import { UpdateCheck } from '../components/UpdateCheck';
 import { messages } from '../i18n/content';
 
 declare const __APP_VERSION__: string;
@@ -376,6 +377,7 @@ export function SettingsPage() {
       </section>
 
       <p className="small muted">{s.version(__APP_VERSION__, __APP_COMMIT__, FOODS.length, RECIPES.length)}</p>
+      <UpdateCheck />
     </>
   );
 }

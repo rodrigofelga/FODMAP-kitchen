@@ -12,7 +12,7 @@ import { CODE_INDEX, LEXICON, LEXICON_BY_ID, PRECAUTION_MARKERS, SOURCE_WORDS, t
  */
 
 /** Bump when classification rules change; shown with each result. */
-export const ENGINE_VERSION = '1.0.2';
+export const ENGINE_VERSION = '1.0.3';
 
 export type ProductVerdict = 'eat' | 'limit' | 'avoid' | 'check';
 export type ItemStatus = LexStatus | 'unknown';
@@ -78,6 +78,8 @@ export interface ProductAnalysis {
 
 export interface ProductInput {
   ingredientsText: string;
+  /** Product name; only used to recognise a beer whose list shows brewing grains. */
+  name?: string;
   /** Open Food Facts category tags, e.g. "en:beers". */
   categories?: string[];
   /** Fat per 100 g / 100 ml, when the provider gives it. */
@@ -362,7 +364,17 @@ function isClaimOnly(text: string): boolean {
   return hits.length > 0 && hits.every((h) => isNegated(words, h)) && words.length <= hits.reduce((n, h) => n + (h.end - h.start), 0) + 3;
 }
 
+/** Lactase applies to the list it is declared in (and that list's sub-ingredients), never to an outer list. */
 function parseToken(raw: string, depth: number): IngredientNode | null {
+  const outer = lactaseInList;
+  try {
+    return parseTokenIn(raw, depth);
+  } finally {
+    lactaseInList = outer;
+  }
+}
+
+function parseTokenIn(raw: string, depth: number): IngredientNode | null {
   let text = raw.replace(PCT, ' ').replace(/\s+/g, ' ').trim().replace(/^[\s,.:;*-]+|[\s,.:;*]+$/g, '');
   if (!text) return null;
   // A conjunction left between commas ("nonfat dry milk, and less than 0.5% of: …") is not an ingredient.
@@ -398,6 +410,8 @@ function parseToken(raw: string, depth: number): IngredientNode | null {
     inner = close > 0 ? text.slice(open + 1, close) : text.slice(open + 1);
     parentText = `${text.slice(0, open)} ${close > 0 ? text.slice(close + 1) : ''}`.replace(/\s+/g, ' ').trim();
   }
+  // "Reduced fat milk (milk, lactase)": the lactase covers this ingredient and its sub-ingredients.
+  if (inner.trim() && hasLactase(inner)) lactaseInList = true;
   const node: IngredientNode = { text: text.replace(/\s+/g, ' '), status: 'unknown', matches: [], fuzzy: false, claims: [], children: [] };
   const parentWords = normKey(parentText).split(' ').filter(Boolean);
   const parentHits = findHits(parentWords);
@@ -467,12 +481,22 @@ function parseToken(raw: string, depth: number): IngredientNode | null {
  * so dairy whose only FODMAP is lactose reads as lactose-free dairy. Other FODMAPs in the product still count.
  */
 let lactaseInList = false;
-const isLactoseOnly = (r: MatchRef) => (r.status === 'avoid' || r.status === 'limit') && r.groups.length > 0 && r.groups.every((g) => g === 'lactose');
+// Added lactose itself is never re-read: only milk-based ingredients that the lactase acts on.
+const isLactoseOnly = (r: MatchRef) => r.id !== 'lactose' && (r.status === 'avoid' || r.status === 'limit') && r.groups.length > 0 && r.groups.every((g) => g === 'lactose');
+/** True when lactase is declared at this list's own level (text inside brackets belongs to a sub-ingredient). */
+function hasLactase(list: string): boolean {
+  let top = list;
+  for (let prev = ''; prev !== top; ) {
+    prev = top;
+    top = top.replace(/\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/g, ' ');
+  }
+  return findHits(normKey(top).split(' ').filter(Boolean)).some((h) => h.term.ref.id === 'lactase');
+}
 const lactoseFreeRef = () => lexRef(LEXICON_BY_ID.get('lactose-free-milk')!);
 
 export function parseIngredients(raw: string): { nodes: IngredientNode[]; precautions: string[] } {
   const { list, precautions } = splitStatements(raw);
-  lactaseInList = findHits(normKey(list).split(' ').filter(Boolean)).some((h) => h.term.ref.id === 'lactase');
+  lactaseInList = hasLactase(list);
   const nodes: IngredientNode[] = [];
   try {
     for (const tok of splitTop(list)) {
@@ -513,6 +537,28 @@ function categoryRule(cats: string[]): { food?: string; verdict: ProductVerdict;
   return null;
 }
 
+/** Beer named on the label: "Beer", "Bière", "Cerveja", lager, pilsner, IPA, stout… (not root or ginger beer). */
+const BEER_NAME = /\b(beer|biere|bier|cerveja|cerveza|lager|pilsner|pilsen|pils|ipa|stout|porter|ale)\b/;
+const NOT_BEER_NAME = /\b(root|ginger|birch|butter)\s+(beer|ale)\b|\bbeer\s+(bread|batter|battered|cheese|mustard|sausage|jerky|nut)/;
+const ALCOHOL_FREE_NAME = /\b(non ?alcoholic|alcohol ?free|sem alcool|sans alcool|zero alcool|0 0)\b/;
+const BEER_VARIETY_NAME = /\b(wheat|weiss|weizen|witbier|blanche|trigo|fruit|fruta|honey|mel)\b/;
+
+/**
+ * Without an Open Food Facts category, a beer is recognised from its list: hops, or a beer name together with
+ * barley or malt in the list (e.g. Budweiser CA: "barley"). The name alone never decides, and an empty list never does.
+ */
+function listBeerRule(name: string, flat: IngredientNode[]): { food?: string; verdict: ProductVerdict; reason: Reason } | null {
+  const ids = (n: IngredientNode) => n.matches.map((m) => m.id);
+  const hops = flat.some((n) => ids(n).includes('hops'));
+  const grain = flat.some((n) => ids(n).some((id) => id === 'barley' || id === 'malt'));
+  const key = normKey(name.replace(/0[.,]0/g, ' 0 0 '));
+  const named = BEER_NAME.test(key) && !NOT_BEER_NAME.test(key);
+  if (!hops && !(named && grain)) return null;
+  if (ALCOHOL_FREE_NAME.test(key)) return { verdict: 'check', reason: 'alcoholFree' };
+  if (named && BEER_VARIETY_NAME.test(key)) return { verdict: 'check', reason: 'beerVariety' };
+  return { food: 'beer', verdict: 'limit', reason: 'beer' };
+}
+
 function categoryTriggers(cats: string[]): Trigger[] {
   const t: Trigger[] = [];
   if (has(cats, 'en:alcoholic-beverages', 'en:beers', 'en:wines', 'en:spirits', 'en:ciders') && !has(cats, 'en:non-alcoholic-beers', 'en:alcohol-free-beers')) t.push('alcohol');
@@ -542,9 +588,15 @@ export function analyzeProduct(input: ProductInput): ProductAnalysis {
   if (input.fat100 !== undefined && input.fat100 > 17.5) triggers.add('fat');
 
   const base = { ingredients: nodes, flat, precautions, triggers: [...triggers], groups: [...groups], engineVersion: ENGINE_VERSION };
-  const matchesId = (n: IngredientNode, ids: string[]) => n.matches.some((m) => ids.includes(m.id));
-  // Hops are only used in beer: without an OFF category, the list itself identifies a beer (wheat still counts).
-  const rule = categoryRule(cats) ?? (flat.some((n) => matchesId(n, ['hops'])) ? { food: 'beer', verdict: 'limit' as const, reason: 'beer' as const } : null);
+  // Without an OFF category, the list (hops, or a beer name with barley/malt) identifies a beer (wheat still counts).
+  const catRule = categoryRule(cats);
+  const listRule = catRule ? null : listBeerRule(input.name ?? '', flat);
+  const rule = catRule ?? listRule;
+  if (listRule) {
+    if (listRule.reason !== 'alcoholFree') triggers.add('alcohol');
+    triggers.add('carbonation');
+    base.triggers = [...triggers];
+  }
   if (rule) {
     // A category rule never makes a product look better than its ingredients. Beer is brewed from barley
     // and malt (the Food Guide beer record already accounts for them); any other high-FODMAP ingredient counts.

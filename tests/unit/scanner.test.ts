@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkDigit, createDetectionFilter, expandUpcE, lookupCodes, parseBarcode, validCheckDigit } from '../../src/lib/scanner/barcode';
 import { analyzeProduct, normKey, parseIngredients, type ProductVerdict } from '../../src/lib/scanner/analyze';
@@ -339,7 +340,8 @@ describe('product providers', () => {
   it('identifies itself without personal data', async () => {
     const calls = mockFetch(() => ({ status: 200, body: { status: 'success', product: OFF_PRODUCT } }));
     await offLookup(gtin('3017620422003'), 'en');
-    expect(calls[0]).toMatch(/^https:\/\/world\.openfoodfacts\.org\/api\/v3\/product\/3017620422003\?fields=.*&app_name=MyFODMAPKitchen&app_version=1\.1\.1$/);
+    expect(calls[0]).toMatch(/^https:\/\/world\.openfoodfacts\.org\/api\/v3\/product\/3017620422003\?fields=.*&app_name=MyFODMAPKitchen&app_version=(\d+\.\d+\.\d+)$/);
+    expect(calls[0].endsWith(`app_version=${(JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string }).version}`)).toBe(true);
     expect(calls[0]).not.toMatch(/@|email/i);
   });
 
@@ -666,5 +668,40 @@ describe('allergen statements without a full stop (v1.1.1)', () => {
 describe('conjunctions between commas (v1.1.1)', () => {
   it('are not unknown ingredients', () => {
     expect(analyzeProduct({ ingredientsText: 'Rice, sugar, and less than 2% of: salt', complete: true }).verdict).toBe('eat');
+  });
+});
+
+describe('lactase and beer corrections (v1.1.2, engine 1.0.3)', () => {
+  const a = (ingredientsText: string, name?: string, categories: string[] = []) => analyzeProduct({ ingredientsText, name, categories, complete: true });
+  it('lactase covers only the list it is declared in', () => {
+    expect(a('Reduced fat milk (milk, lactase), cocoa').verdict).toBe('limit'); // parent milk and its sub-list
+    expect(a('Whey, cookie pieces (rice flour, milk, lactase)').verdict).toBe('avoid'); // outer whey is untouched
+    expect(a('Milk powder, filling (sugar, lactase)').verdict).toBe('avoid'); // lactase inside a component does not reach outer milk
+    expect(a('Milk, lactase, whey').verdict).toBe('eat'); // same level
+  });
+  it('added lactose is never re-read as lactose-free', () => {
+    expect(a('Milk, lactose, lactase').verdict).toBe('avoid');
+  });
+  it('a beer name together with barley or malt identifies a beer (Budweiser CA: "barley")', () => {
+    const r = a('barley', 'Beer');
+    expect(r.verdict).toBe('limit');
+    expect(r.categoryFood).toBe('beer');
+    expect(r.triggers).toEqual(expect.arrayContaining(['alcohol', 'carbonation']));
+    expect(a('Água, malte de cevada, lúpulo', 'Cerveja Pilsen').verdict).toBe('limit');
+    expect(a("malt d'orge, malt, amidon, eau", 'Bière').verdict).toBe('limit');
+  });
+  it('the name alone never decides', () => {
+    expect(a('', 'Cerveja').verdict).toBe('check'); // no list
+    expect(a('Water, sugar', 'Beer').verdict).toBe('eat'); // no brewing grain: ingredients decide
+    expect(a('barley', 'Pearl barley').verdict).toBe('avoid'); // grain without a beer name
+    expect(a('Carbonated water, sugar, caramel color, malt extract', 'Root beer').categoryFood).toBeUndefined(); // malt extract decides, not the beer rule
+  });
+  it('alcohol-free, wheat and other variety beers from the name stay CHECK, and wheat or honey still give AVOID', () => {
+    expect(a('Água, malte, lúpulo', 'Cerveja sem álcool').verdict).toBe('check');
+    expect(a('Water, barley malt, hops', 'Beer 0.0%').verdict).toBe('check');
+    expect(a('Water, barley malt, hops', 'Wheat beer').verdict).toBe('check');
+    expect(a('Water, barley malt, wheat, hops', 'Lager').verdict).toBe('avoid');
+    const nonAlc = a('Água, malte, lúpulo', 'Cerveja sem álcool');
+    expect(nonAlc.triggers).not.toContain('alcohol');
   });
 });

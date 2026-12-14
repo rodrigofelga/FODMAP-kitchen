@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import images from '../../src/data/images.json' with { type: 'json' };
 
@@ -362,4 +363,19 @@ test('optional ingredients add a conditional warning without changing the verdic
   await page.goto('/recipes/omelete-tomate-folhas');
   await expect(page.locator('main .badge.suitable').first()).toHaveText('EAT');
   await expect(page.getByTestId('conditional')).toContainText(/Optional Mozzarella/);
+});
+
+test('Settings shows the version and checks for updates without changing saved data', async ({ page }) => {
+  const version = (JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string }).version;
+  await page.goto('/');
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.goto('/settings');
+  await expect(page.getByText(`Version ${version}`)).toBeVisible();
+  await page.locator('#profile-name').fill('Update test');
+  await page.getByRole('button', { name: 'Check for updates' }).click();
+  await expect(page.getByText('You have the latest version.')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#profile-name')).toHaveValue('Update test');
 });

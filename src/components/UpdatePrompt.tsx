@@ -14,10 +14,18 @@ export function UpdatePrompt() {
   } = useRegisterSW({
     onRegisteredSW(_url, reg) {
       if (!reg) return;
-      // Check for updates hourly while the app stays open.
-      setInterval(() => {
-        if (navigator.onLine) reg.update().catch(() => undefined);
-      }, 60 * 60 * 1000);
+      // Check hourly while the app stays open, and whenever it comes back to the foreground:
+      // an installed iPhone app is usually resumed rather than reopened, and iOS pauses timers in the background.
+      let last = Date.now();
+      const check = () => {
+        if (!navigator.onLine || Date.now() - last < 60 * 1000) return;
+        last = Date.now();
+        reg.update().catch(() => undefined);
+      };
+      setInterval(check, 60 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') check();
+      });
     },
   });
 

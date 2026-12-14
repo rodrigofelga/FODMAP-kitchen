@@ -5,7 +5,7 @@ import type { LogEntry, ProductRecord } from './types';
 
 /** Analysis always runs with the current engine, so stored products are re-evaluated after every rules update. */
 export function analyse(p: ProductRecord): ProductAnalysis {
-  return analyzeProduct({ ingredientsText: p.ingredientsText, categories: p.categories, fat100: p.fat100, complete: p.ingredientsComplete });
+  return analyzeProduct({ ingredientsText: p.ingredientsText, name: p.name, categories: p.categories, fat100: p.fat100, complete: p.ingredientsComplete });
 }
 
 export const VERDICT_RANK: Record<ProductVerdict, number> = { eat: 0, limit: 1, check: 2, avoid: 3 };

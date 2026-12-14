@@ -110,6 +110,13 @@ export const en = {
     ready: 'A new version of My FODMAP Kitchen is ready.',
     later: 'Later',
     update: 'Update',
+    check: 'Check for updates',
+    checking: 'Checking…',
+    latest: 'You have the latest version.',
+    downloading: 'A new version is downloading. A notice will appear when it is ready.',
+    waiting: 'A new version is ready.',
+    offline: 'You are offline. Updates are checked when you are back online.',
+    unavailable: 'Updates are checked automatically when the app opens.',
   },
   notFound: {
     title: 'Page not found',

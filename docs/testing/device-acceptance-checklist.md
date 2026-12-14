@@ -1,4 +1,4 @@
-# Device acceptance checklist (v1.1.1)
+# Device acceptance checklist (v1.1.2)
 
 Manual checks on real phones. **Nothing here counts as passed until it has been done on a physical device.** Automated browser tests (Playwright on desktop Edge, including a 375 × 812 "mobile" viewport) and text-only OCR fixtures do not replace these checks. In particular, a text fixture does not show how well OCR reads a real photograph.
 
@@ -6,7 +6,9 @@ Mark each cell ✅ pass, ❌ fail (with a note) or — not applicable. Record th
 
 | # | Check | iPhone Safari | iPhone PWA (Home Screen) | Android Chrome | Android PWA |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Settings shows version 1.1.1; an older installed app offers "Update" and keeps all data after updating | | | | |
+| 1 | Settings shows version 1.1.2; an older installed app offers "Update" and keeps all data after updating | | | | |
+| 1a | Home Screen app: after switching away and back (no reinstall), the "new version is ready" notice appears when a new version is live | | | | |
+| 1b | Settings → "Check for updates" says "You have the latest version" when up to date, or offers "Update" when a new version is waiting | | | | |
 | 2 | Barcode: camera opens with the rear lens, reads a real EAN-13/UPC-A, and the camera light goes off on close | | | | |
 | 3 | Barcode: a known product loads from Open Food Facts with attribution; a second lookup works offline from the device | | | | |
 | 4 | OCR: the photo picker opens the camera; photo orientation is correct (portrait and landscape) | | | | |
@@ -27,6 +29,8 @@ Mark each cell ✅ pass, ❌ fail (with a note) or — not applicable. Record th
 | 19 | Settings: diet phase (elimination, reintroduction, personalization) and start date are saved; the phase never changes by itself | | | | |
 | 20 | Offline: with the network off, the Food Guide, saved products and journal open | | | | |
 | 21 | Portuguese: switching the language translates the scanner, OCR and journal screens | | | | |
+| 22 | Scanner: a beer whose name says beer and whose list shows barley or malt is LIMIT (beer), with alcohol and carbonation tags | | | | |
+| 23 | Scanner: lactose-free milk or yogurt listing lactase is EAT when nothing else is high-FODMAP; regular milk is AVOID | | | | |
 
 ## Results
 

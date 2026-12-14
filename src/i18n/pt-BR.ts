@@ -103,6 +103,13 @@ export const ptBR: Messages = {
     ready: 'Uma nova versão do My FODMAP Kitchen está pronta.',
     later: 'Depois',
     update: 'Atualizar',
+    check: 'Verificar atualizações',
+    checking: 'Verificando…',
+    latest: 'Você está na versão mais recente.',
+    downloading: 'Uma nova versão está sendo baixada. Um aviso aparecerá quando estiver pronta.',
+    waiting: 'Uma nova versão está pronta.',
+    offline: 'Você está offline. As atualizações são verificadas quando você voltar a ficar online.',
+    unavailable: 'As atualizações são verificadas automaticamente ao abrir o app.',
   },
   notFound: {
     title: 'Página não encontrada',

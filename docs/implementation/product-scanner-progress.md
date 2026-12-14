@@ -33,6 +33,12 @@ Previous version: `ad460b37-ed12-42ec-9230-795974e3b7da`. Roll back with `npx wr
 - Cosmos remains disabled until its free tier is verified and a token is stored as a Worker secret.
 - The lexicon will need additions as real labels reveal unrecognised ingredients (they give CHECK, never EAT).
 
+## v1.1.2 (analyzer corrections, app updates)
+- [x] Engine 1.0.3: beer from name + barley/malt, lactase scoped to its own list, added lactose never re-read; 229-product set re-run (only Budweiser changed)
+- [x] Update check when the app returns to the foreground; "Check for updates" in Settings
+- [x] Provider compliance review (`docs/research/barcode-scanner-api-audit.md`)
+- Release record: `docs/implementation/v1.1.1-checklist.md` (v1.1.2 section)
+
 ## v1.1.1 (OCR, clinical validation, journal)
 - [x] OCR review: original text kept, language sections, text left out with reasons, label declarations, cut-off word suggestions, multiple photos, drag-crop, zoom (`src/lib/scanner/ocrText.ts`, `LabelOcr.tsx`)
 - [x] Engine 1.0.2: fixes from 229 real Open Food Facts products (`docs/testing/product-scanner-validation.md` §3)

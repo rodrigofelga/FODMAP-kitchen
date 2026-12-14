@@ -16,7 +16,8 @@ export const OFF_BASE = 'https://world.openfoodfacts.org';
 export const OFF_SEARCH = 'https://search.openfoodfacts.org/search';
 const APP = 'MyFODMAPKitchen';
 /** Browsers cannot set a custom User-Agent, so the app identifies itself with these parameters (no personal data). */
-const APP_VERSION = '1.1.1';
+declare const __APP_VERSION__: string;
+const APP_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev';
 /** Cached products are refreshed after this long when online. */
 export const STALE_AFTER_MS = 30 * 24 * 3600 * 1000;
 

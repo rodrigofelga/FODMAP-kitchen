@@ -90,7 +90,7 @@ Each fix has a regression test in `tests/unit/scanner.test.ts` ("regressions fro
 - Crowd-sourced lists contain typos and merged items ("Amylaset", "Sugars (…) Pumpkin seeds"). Approximate matches are flagged and block EAT.
 - The beer category rule worked for Budweiser (LIMIT, from the Food Guide record) and correctly did not apply when Open Food Facts had no category.
 
-## 3. Expanded real-product validation (v1.1.1, engine 1.0.2)
+## 3. Expanded real-product validation (v1.1.1, engine 1.0.2; re-run for v1.1.2, engine 1.0.3)
 
 **Source and method.** Real products from the live Open Food Facts search API (`search.openfoodfacts.org`), retrieved 13–14 Dec 2026 in two read-only runs (≤ 1 search every 7 s, custom User-Agent `MyFODMAPKitchen-validation/1.1.1`, no personal data). Run 1 used 49 everyday queries across the three markets (rice, rice cakes, maple syrup, tuna, chips, granola bars, crackers, yogurt, soup, bread, ketchup, cereal, beer, rice noodles, polenta, coffee, tea, honey, protein bars, sugar-free gum, dressings, garlic-infused oil, inulin, apple juice, hot sauce, soda, arroz, tapioca, pão de queijo, biscoito, leite zero lactose, requeijão, iogurte…). Run 2 added 36 queries filtered to products whose ingredient list Open Food Facts marks as completed (low-FODMAP candidates such as lactose-free milk, rice noodles, sparkling water and maple syrup, plus high-FODMAP categories: honey, chicory root, sugar alcohols, onion soup, garlic sauce, apple juice). Up to 3 products per query, no duplicates.
 
@@ -102,15 +102,15 @@ These are Open Food Facts records, not manufacturer labels or photographs. Some 
 
 | Market | Products | With ingredient list | EAT | LIMIT | CHECK | AVOID |
 | --- | --- | --- | --- | --- | --- | --- |
-| Canada | 69 | 41 | 14 | 2 | 31 | 22 |
+| Canada | 69 | 41 | 14 | 3 | 31 | 21 |
 | United States | 67 | 56 | 9 | 10 | 21 | 27 |
 | Brazil | 93 | 55 | 12 | 3 | 48 | 30 |
-| **Total** | **229** | **152** | **35** | **15** | **100** | **79** |
+| **Total** | **229** | **152** | **35** | **16** | **100** | **78** |
 
 - **77 products have no ingredient list** on Open Food Facts; all 77 are CHECK (no verdict without a list).
-- **Of the 152 with a list:** 35 EAT, 15 LIMIT, 23 CHECK, 79 AVOID.
+- **Of the 152 with a list:** 35 EAT, 16 LIMIT, 23 CHECK, 78 AVOID.
 - **Every EAT was reviewed by hand.** All are single foods or simple lists whose every item is low-FODMAP in the Food Guide or lexicon: plain rice, rice noodles, maple syrup, tuna in water, olive and palm oil, plain sparkling water, coffee, cornmeal, potato chips without seasoning, corn tortilla chips, potato sticks, and lactose-free milk or yogurt made with lactase. None was EAT because a barcode was found, because nothing high-FODMAP was found among unrecognised items, or because of a "gluten-free", "sugar-free" or "organic" claim.
-- **Trigger tags** (kept apart from the FODMAP verdict): fat 32, caffeine 16, carbonation 10, alcohol 4, spicy 2, acidity 1.
+- **Trigger tags** (kept apart from the FODMAP verdict): fat 32, caffeine 16, carbonation 12, alcohol 6, spicy 2, acidity 1.
 
 **Compared with the original 32-product baseline** (16 CHECK, 14 AVOID, 2 LIMIT, 0 EAT): the baseline had no EAT because 14 of its 32 products lacked ingredient lists and its queries were mostly high-FODMAP categories. This set adds low-FODMAP candidates on purpose, so EAT now appears where a complete list supports it. CHECK stays the most common verdict, mostly because lists are missing.
 
@@ -129,9 +129,19 @@ These are Open Food Facts records, not manufacturer labels or photographs. Some 
 | Beer lists with hops (e.g. "hop, malt, starch, water") | depends on category | LIMIT | Hops identify a beer even without an Open Food Facts category. Barley and malt are not counted twice (the Food Guide beer record already accounts for them), but wheat or honey still make it AVOID. This applies to category-identified beers as well. |
 | Several | CHECK | — | Newly recognised: enzymes and flour-treatment agents, ascorbyl palmitate, Portuguese phosphate names, "processed with alkali", "fermento lático", and triticale (as a wheat–rye grain: AVOID). Open Food Facts' `_milk_` allergen markup is removed. |
 
+### Corrections in engine 1.0.3 (v1.1.2)
+
+The whole set was re-run with engine 1.0.3. One verdict changed (Budweiser, Canada); every other verdict is unchanged.
+
+| Product (barcode) | Before | After | Cause and fix |
+| --- | --- | --- | --- |
+| Beer, Budweiser (0062067567353): "barley" | AVOID | LIMIT | No category and no hops, so the list alone could not show it was beer. A beer name on the product ("Beer", "Bière", "Cerveja", lager, pilsner, IPA, stout…) together with barley or malt in the list now identifies a beer, and the Food Guide beer record decides (LIMIT, with alcohol and carbonation tags). The name alone never decides: an empty list stays CHECK, a list without barley or malt is judged on its ingredients, root and ginger beer are excluded, and alcohol-free, wheat, fruit or honey beers stay CHECK. Wheat or honey in the list still gives AVOID. |
+| Bière (88005362): "malt d'orge, malt, amidon, eau" | LIMIT | LIMIT | Same verdict; it now goes through the beer record and gains alcohol and carbonation tags. |
+| Lactase scope (no product in the set changed) | — | — | Lactase now applies only to the list it is declared in and that list's sub-ingredients ("Reduced fat milk (milk, lactase)"). Lactase inside one component no longer turns whey or milk elsewhere in the product into lactose-free dairy. Added lactose ("Milk, lactose, lactase") is never re-read as lactose-free. Both make the rule more cautious, never less. |
+
 ### Remaining discrepancies (known, not changed)
 
-- **Beer that lists only "barley"** (no hops, no category) stays AVOID. Without hops or a category the list cannot show that it is beer.
+- **Beer with no beer word in its name** (e.g. Stella Artois, whose list reads only "Alcool") stays CHECK. The brand name alone is not used.
 - **Grape juice listed as "Uvas"** (grapes) gives EAT, while "Suco de uva" gives LIMIT. The engine reads ingredients, not product type.
 - **Whey or milk powder in small amounts** (e.g. polvilho biscuits) gives AVOID. Labels give no quantities, so the amount cannot be judged.
 - **Undeclared "natural flavour" and chicken broth** give CHECK by design, because they may contain onion or garlic.
@@ -140,7 +150,7 @@ These are Open Food Facts records, not manufacturer labels or photographs. Some 
 - **Glycerin and allulose** are unrecognised and stay CHECK, because no published FODMAP result was found for them.
 - **Green tea** is LIMIT because the Food Guide record is LIMIT.
 
-### Per-product results (engine 1.0.2)
+### Per-product results (engine 1.0.3)
 
 "Deciding ingredients" lists the items that set the verdict, as printed by Open Food Facts.
 
@@ -194,9 +204,9 @@ These are Open Food Facts records, not manufacturer labels or photographs. Some 
 | 46 | CA | 0065633132849 | Cereal | Honey Nut Cheerios | yes | AVOID | sugars (sugar, honey, golden syrup); honey |  |
 | 47 | CA | 0065000138207 | oat cereal | nestle | yes | AVOID | Dry skim milk |  |
 | 48 | CA | 0800794110011 | Cereal Crackers | Watson | no | CHECK | no ingredient list on OFF | fat |
-| 49 | CA | 0062067567353 | Beer | Budweiser | yes | AVOID | barley |  |
+| 49 | CA | 0062067567353 | Beer | Budweiser | yes | LIMIT | beer (name + barley): Food Guide beer record | alcohol, carbonation |
 | 50 | CA | 0062067382178 | Stella Artois | Stella Artois | yes | CHECK | uncertain: Alcool | alcohol |
-| 51 | CA | 88005362 | Bière | Cass | yes | LIMIT | malt |  |
+| 51 | CA | 88005362 | Bière | Cass | yes | LIMIT | beer (name + malt): Food Guide beer record | alcohol, carbonation |
 | 52 | US | 0081652086048 | Rice noodle |  | yes | EAT | every ingredient recognised as low-FODMAP |  |
 | 53 | US | 0085968009104 | Rice noodles |  | yes | EAT | every ingredient recognised as low-FODMAP |  |
 | 54 | US | 0634913000187 | Rice noodle | Woo kee | no | CHECK | no ingredient list on OFF |  |

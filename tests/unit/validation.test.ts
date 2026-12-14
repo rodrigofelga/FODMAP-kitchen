@@ -9,7 +9,7 @@ const expected = JSON.parse(readFileSync(new URL('../fixtures/off-validation-202
 
 const results = fixture.products.map((p) => {
   const r = offRecord(p, null, p.market === 'BR' ? 'pt-BR' : 'en', 0)!;
-  return { p, r, a: analyzeProduct({ ingredientsText: r.ingredientsText, categories: r.categories, fat100: r.fat100, complete: r.ingredientsComplete }) };
+  return { p, r, a: analyzeProduct({ ingredientsText: r.ingredientsText, name: r.name, categories: r.categories, fat100: r.fat100, complete: r.ingredientsComplete }) };
 });
 
 describe('real-product validation set (229 Open Food Facts products, CA/US/BR)', () => {

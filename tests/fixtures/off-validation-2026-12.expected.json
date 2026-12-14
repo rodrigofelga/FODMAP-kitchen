@@ -1,5 +1,5 @@
 {
- "engine": "1.0.2",
+ "engine": "1.0.3",
  "note": "Verdicts reviewed by hand; see docs/testing/product-scanner-validation.md section 3.",
  "verdicts": {
   "32050394": "check",
@@ -53,7 +53,7 @@
   "0065633132849": "avoid",
   "0065000138207": "avoid",
   "0800794110011": "check",
-  "0062067567353": "avoid",
+  "0062067567353": "limit",
   "0062067382178": "check",
   "0081652086048": "eat",
   "0085968009104": "eat",

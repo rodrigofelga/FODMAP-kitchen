@@ -11,7 +11,7 @@ All providers are free, and none can create charges. See `docs/research/barcode-
 
 ## Open Food Facts
 
-No key. Requests send `app_name=MyFODMAPKitchen&app_version=1.1.1` and never an email address or user data. (OFF asks clients for a custom User-Agent with a contact address; browsers cannot set that header, see the API audit.) Limits are per IP: 15 product reads and 10 searches per minute. The app keeps itself at 10 and 6 per minute per device.
+No key. Requests send `app_name=MyFODMAPKitchen&app_version=<app version>` and never an email address or user data. (OFF asks clients for a custom User-Agent with a contact address; browsers cannot set that header, see the API audit.) Limits are per IP: 15 product reads and 10 searches per minute. The app keeps itself at 10 and 6 per minute per device.
 
 Licence: database under ODbL, contents under DbCL, images under CC BY-SA. The result page attributes "Open Food Facts" and links to the product page. Open Food Facts' terms say the data must not be used for medical purposes. This app presents it as crowd-sourced product information and always tells the user to read the actual label; the FODMAP assessment is the app's own, and is educational.
 

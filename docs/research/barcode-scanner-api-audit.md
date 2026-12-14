@@ -24,7 +24,7 @@ Verified against official documentation and live test calls on 13 Dec 2026. "Ver
 ### Open Food Facts — ENABLED (primary)
 - **Docs:** https://openfoodfacts.github.io/openfoodfacts-server/api/ (read 13 Dec 2026, server v2.132.0).
 - **Version:** API v3 (latest v3.6) is "current — recommended"; v2 is deprecated. The scanner uses `GET https://world.openfoodfacts.org/api/v3/product/{code}?fields=…`.
-- **Auth:** none for reads; OFF asks for a custom User-Agent in the form `AppName/Version (ContactEmail)`. Browsers cannot set `User-Agent`, and OFF documents no read-side alternative (its `app_name`/`app_version`/`app_uuid` parameters are documented for write queries). Requests send `app_name=MyFODMAPKitchen&app_version=1.1.1` anyway, and no personal contact details. **Re-checked 13 Dec 2026:** routing reads through the Worker so a custom User-Agent could be set was evaluated and rejected: OFF limits are per IP (15 product reads, 10 searches per minute) and apply per user when requests come from users' devices, whereas a Worker proxy would pool every user behind shared Cloudflare egress addresses and risk a ban. OFF also asks API users to fill in a short usage form; that is for the project owner to do (pending).
+- **Auth:** none for reads; OFF asks for a custom User-Agent in the form `AppName/Version (ContactEmail)`. Browsers cannot set `User-Agent`, and OFF documents no read-side alternative (its `app_name`/`app_version`/`app_uuid` parameters are documented for write queries). Requests send `app_name=MyFODMAPKitchen&app_version=<build version>` anyway, and no personal contact details. **Re-checked 13 Dec 2026:** routing reads through the Worker so a custom User-Agent could be set was evaluated and rejected: OFF limits are per IP (15 product reads, 10 searches per minute) and apply per user when requests come from users' devices, whereas a Worker proxy would pool every user behind shared Cloudflare egress addresses and risk a ban. OFF also asks API users to fill in a short usage form; that is for the project owner to do (pending).
 - **Rate limits:** 15 req/min/IP for product reads; 10 req/min/IP for searches ("don't use it for search-as-you-type"). Limits apply **per user** when requests come from users' devices. Global limits can also return HTTP 503.
 - **Decision:** called **directly from the browser** (CORS works, verified), never through the Worker. Proxying would put every user behind Cloudflare's shared egress IPs and hit 15/min almost immediately. The client enforces ≤10 product reads/min and ≤6 searches/min per device, and search runs only on submit.
 - **Search:** Search-a-licious `https://search.openfoodfacts.org/search?q=…` (verified 200 with CORS), with `cgi/search.pl` as a fallback (verified 200; `api/v2/search` returned 503 during testing).
@@ -60,6 +60,27 @@ Verified against official documentation and live test calls on 13 Dec 2026. "Ver
 | Brocade.io | Not integrated | Small open dataset; ingredient coverage is not material compared with Open Food Facts. |
 
 None of these is required for the minimum release. Each would need a verified free tier **and** ingredient data to be worth adding.
+
+## Compliance review (v1.1.2, 14 Dec 2026)
+
+Checked against the code being released, not only the documentation.
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| OFF: identify the app | Done, within browser limits | `app_name=MyFODMAPKitchen&app_version=<build version>` on every product read and search (`src/lib/scanner/providers.ts`). A custom User-Agent cannot be set from a browser. |
+| OFF: stay under 15 product reads and 10 searches per minute per IP | Done | Client budgets of 10 product reads and 6 searches per minute per device (`BUDGETS`); search only on submit, not as you type. |
+| OFF: attribution and licences | Done | Product screens credit Open Food Facts (ODbL), images credit contributors (CC BY-SA), and link to the product page. The validation fixture keeps the ODbL/DbCL note. |
+| OFF: not for medical use, no accuracy guarantee | Done | OFF text is treated as unverified label text. The verdict comes from the app's own engine, and the screen asks users to check the package. |
+| OFF: usage form | Pending, owner action | To be submitted by the project owner. No personal data is sent to OFF in the meantime. |
+| UPCitemdb: free trial limits (100/day, 6/min) | Done | Shared Durable Object quota of 80/day and 5/minute, failing closed; per-isolate cap of 60/day; `Retry-After` circuit breaker. |
+| UPCitemdb: no redistribution of offers or images | Done | The Worker returns only title, brand and category (`worker/products.ts`); offers and images are dropped. Cache: 7 days. |
+| No open proxy | Done | Only valid GTINs reach fixed upstream URLs; other paths return 400. |
+| No credentials in the repository | Done | UPCitemdb's trial plan has no key; the Cosmos token would be a Worker secret, and none is set. |
+| No health data or photos sent to providers | Done | Requests carry only a barcode or a search phrase. OCR runs on the device; journal data never leaves IndexedDB unless the user exports it. |
+| Cosmos | Disabled | Terms could not be verified (bot protection); not bypassed. |
+| Cost | $0 | No keys, paid plans or new bindings. |
+
+No compliance defect was found.
 
 ## Libraries (all free, open source, loaded on demand)
 | Library | Version | Licence | Use |
