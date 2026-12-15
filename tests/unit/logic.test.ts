@@ -88,7 +88,8 @@ describe('evaluateRecipe', () => {
 describe('ingredient matcher', () => {
   it('ranks complete matches first and lists missing ingredients', () => {
     const have = new Set(['eggs', 'butter', 'spinach', 'tomatoes']);
-    const { recommended } = matchRecipes(RECIPES, have, prefs());
+    const g = matchRecipes(RECIPES, have, prefs());
+    const recommended = [...g.ready, ...g.almost, ...g.other];
     expect(recommended[0].recipe.id).toBe('ovos-mexidos-espinafre-tomate');
     expect(recommended[0].missing).toEqual([]);
     const partial = recommended.find((m) => m.missing.length > 0)!;
@@ -98,14 +99,18 @@ describe('ingredient matcher', () => {
   it('never recommends excluded recipes and explains why they are excluded', () => {
     const have = new Set(['eggs', 'butter', 'spinach', 'tomatoes', 'bacon', 'mozzarella']);
     const p = prefs({ excluded: ['eggs'] });
-    const { recommended, excluded } = matchRecipes(RECIPES, have, p);
+    const g = matchRecipes(RECIPES, have, p);
+    const recommended = [...g.ready, ...g.almost, ...g.other];
+    const excluded = g.excluded;
     expect(recommended.every((m) => !m.recipe.ingredients.some((i) => i.id === 'eggs' && !i.optional))).toBe(true);
     expect(excluded.length).toBeGreaterThan(0);
     expect(excluded[0].evaluation.reasons[0]).toMatch(/excluded/);
   });
 
   it('never recommends a recipe containing an AVOID food during elimination', () => {
-    const { recommended, excluded } = matchRecipes([...RECIPES, fakeAvoidRecipe], new Set(['rice-white', 'garlic']), prefs());
+    const g = matchRecipes([...RECIPES, fakeAvoidRecipe], new Set(['rice-white', 'garlic']), prefs());
+    const recommended = [...g.ready, ...g.almost, ...g.other];
+    const excluded = g.excluded;
     expect(recommended.map((m) => m.recipe.id)).not.toContain('test-garlic');
     expect(excluded.map((m) => m.recipe.id)).toContain('test-garlic');
   });

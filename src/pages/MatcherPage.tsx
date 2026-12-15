@@ -1,19 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RECIPES } from '../data/recipes';
 import { mustResolve, type ResolvedIngredient } from '../lib/ingredients';
-import { matchRecipes, PANTRY_BASICS, type MatchResult } from '../lib/matcher';
-import { norm } from '../lib/search';
+import { isMinorIngredient, matchRecipes, PANTRY_BASICS, type MatchResult } from '../lib/matcher';
+import { kitchenId, recipesHelped, recogniseAll, searchIngredients, splitIngredients, type Recognised } from '../lib/kitchen';
+import { addMissingToList, addRecipeToPlan } from '../lib/kitchenActions';
 import { useStore } from '../lib/store';
 import { IconSearch } from '../components/Icons';
-import { RecipeImage, VerdictBadge } from '../components/RecipeBits';
-import { FOODS } from '../data/foods';
+import { FavButton, RecipeImage, VerdictBadge } from '../components/RecipeBits';
 import { useI18n } from '../i18n/context';
 import { compareText, getLang, type Lang } from '../i18n/core';
-import { ingredientName, recipeTitle } from '../i18n/content';
+import { recipeTitle } from '../i18n/content';
 
-/** Every ingredient used by at least one recipe, grouped and sorted for the picker in each language. */
-const PICKABLE_IDS = [...new Set(RECIPES.flatMap((r) => r.ingredients.map((i) => i.id)))];
+/** Every ingredient used by at least one recipe (one entry per food), grouped for browsing in each language. */
+const PICKABLE_IDS = [...new Set(RECIPES.flatMap((r) => r.ingredients.map((i) => kitchenId(i.id))))];
 const pickableCache = new Map<Lang, ResolvedIngredient[]>();
 function pickable(): ResolvedIngredient[] {
   const lang = getLang();
@@ -24,70 +24,236 @@ function pickable(): ResolvedIngredient[] {
   }
   return list;
 }
-const ALIASES = new Map(FOODS.map((f) => [f.id, (f.aliases ?? []).join(' ')]));
+
+function Dot({ id }: { id: string }) {
+  const { m } = useI18n();
+  const s = mustResolve(id).status;
+  return (
+    <>
+      <span className={`dot ${s}`} aria-hidden="true" />
+      {s === 'limit' && <span className="sr-only">{m.matcher.srLimit}</span>}
+      {s === 'avoid' && <span className="sr-only">{m.matcher.srAvoid}</span>}
+      {s === 'unlisted' && <span className="sr-only">{m.matcher.srUnlisted}</span>}
+    </>
+  );
+}
+
+const name = (id: string) => mustResolve(id).name;
+
+// ---------- Result card ----------
 
 function ResultCard({ m }: { m: MatchResult }) {
   const { recipe, evaluation: ev } = m;
   const { m: msg } = useI18n();
+  const { updateProfile } = useStore();
   const t = msg.matcher;
+  const [note, setNote] = useState<string | null>(null);
+  const title = recipeTitle(recipe);
+  const meal = msg.meals[recipe.meal].toLowerCase();
+  const planName = msg.planner.defaultPlanName;
+  const subs = m.covered.filter((c) => c.kind !== 'exact');
+
+  const plan = () =>
+    updateProfile((p) => {
+      const r = addRecipeToPlan(p, recipe, planName);
+      setNote(r.result === 'full' ? t.weekFull(meal) : 'day' in r.result ? t.plannedOn(msg.days[r.result.day], meal) : t.alreadyPlanned(msg.days[r.result.already], meal));
+      return r.profile;
+    });
+  const shop = () =>
+    updateProfile((p) => {
+      const r = addMissingToList(p, recipe, m.missingIds, planName);
+      setNote(t.addedToList(r.added, r.existing));
+      return r.profile;
+    });
+
   return (
-    <article className="card" style={{ display: 'grid', gap: 10 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '112px 1fr', gap: 12, alignItems: 'start' }}>
-        <Link to={`/recipes/${recipe.id}`} style={{ borderRadius: 10, overflow: 'hidden' }}>
-          <RecipeImage recipe={recipe} sizes="112px" />
+    <article className="card kcard" style={{ display: 'grid', gap: 10, position: 'relative' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '104px 1fr', gap: 12, alignItems: 'start' }}>
+        <Link to={`/recipes/${recipe.id}`} style={{ borderRadius: 10, overflow: 'hidden' }} tabIndex={-1} aria-hidden="true">
+          <RecipeImage recipe={recipe} sizes="104px" />
         </Link>
-        <div style={{ minWidth: 0 }}>
+        <div style={{ minWidth: 0, paddingRight: 36 }}>
           <span className="small muted">{msg.meals[recipe.meal]}</span>
-          <h3 style={{ margin: '2px 0 6px' }}>
+          <h3 style={{ margin: '2px 0 4px' }}>
             <Link to={`/recipes/${recipe.id}`} style={{ color: 'inherit' }}>
-              {recipeTitle(recipe)}
+              {title}
             </Link>
           </h3>
+          <p className="small muted" style={{ margin: '0 0 6px' }}>
+            {[t.prep(recipe.prepMinutes), recipe.cookMinutes ? t.cook(recipe.cookMinutes) : '', t.serves(recipe.servings)].filter(Boolean).join(' · ')}
+          </p>
           <div className="row">
             <VerdictBadge verdict={ev.verdict} />
-            <span className="small muted">
-              {m.missing.length === 0 ? t.haveAll : t.missingCount(m.missing.length)} · {t.match(Math.round(m.coverage * 100))}
+            <span className="small" title={t.matchNote}>
+              <strong>{m.missing.length === 0 ? t.haveAll : t.missingCount(m.missing.length)}</strong> · {t.match(Math.round(m.coverage * 100))}
             </span>
           </div>
         </div>
       </div>
-      {m.missing.length > 0 && (
-        <p className="small" style={{ margin: 0 }}>
-          <strong>{t.missing}</strong> {m.missing.join(', ')}
-        </p>
-      )}
+      <FavButton id={recipe.id} title={title} />
+      <div className="meter" role="img" aria-label={`${t.match(Math.round(m.coverage * 100))}. ${t.matchNote}`}>
+        <span style={{ width: `${Math.round(m.coverage * 100)}%` }} />
+      </div>
+      <div className="small" style={{ display: 'grid', gap: 4 }}>
+        {m.covered.length > 0 && (
+          <p style={{ margin: 0 }}>
+            <strong>{t.youHave}</strong> {[...new Set(m.covered.map((c) => (c.kind === 'exact' ? c.name : c.viaName)))].join(', ')}
+          </p>
+        )}
+        {m.missing.length > 0 && (
+          <p style={{ margin: 0 }}>
+            <strong>{t.missing}</strong> {m.missing.join(', ')}
+          </p>
+        )}
+        {subs.map((c) => (
+          <p key={c.id} style={{ margin: 0 }} className="muted">
+            ↺ {c.kind === 'variant' ? t.variant(c.viaName, c.name) : t.using(c.viaName, c.name)}
+          </p>
+        ))}
+        {m.assumed.length > 0 && (
+          <p style={{ margin: 0 }} className="muted">
+            {t.assumed} {m.assumed.join(', ')}
+          </p>
+        )}
+        {m.optionalMissing.length > 0 && (
+          <p style={{ margin: 0 }} className="muted">
+            {t.optionalMissing} {m.optionalMissing.join(', ')}
+          </p>
+        )}
+      </div>
       <details>
         <summary className="small" style={{ cursor: 'pointer', fontWeight: 600 }}>
           {ev.verdict === 'excluded' ? t.whyExcluded : t.whyQualifies}
         </summary>
         <ul className="small" style={{ margin: '6px 0 0', paddingLeft: '1.2em' }}>
-          {[...ev.reasons, ...ev.qualifies, ...ev.checks, ...ev.conditional].map((t) => (
-            <li key={t}>{t}</li>
+          {[...ev.reasons, ...ev.qualifies, ...ev.checks, ...ev.conditional].map((x) => (
+            <li key={x}>{x}</li>
           ))}
           {ev.omit.length > 0 && <li>{t.leaveOut(ev.omit.join(', '))}</li>}
         </ul>
       </details>
+      {ev.verdict !== 'excluded' && (
+        <div className="row">
+          <Link to={`/recipes/${recipe.id}`} className="btn small">
+            {t.view}
+          </Link>
+          <button type="button" className="btn small" onClick={plan}>
+            {t.addPlan}
+          </button>
+          {m.missingIds.length > 0 && (
+            <button type="button" className="btn small" onClick={shop}>
+              {t.addMissing(m.missingIds.length)}
+            </button>
+          )}
+        </div>
+      )}
+      {note && (
+        <p className="small" role="status" style={{ margin: 0 }}>
+          {note}{' '}
+          <Link to="/planner">{t.openPlanner}</Link>
+        </p>
+      )}
     </article>
   );
 }
 
+function Group({ id, title, body, items, initial }: { id: string; title: string; body: string; items: MatchResult[]; initial: number }) {
+  const { m } = useI18n();
+  const [shown, setShown] = useState(initial);
+  if (!items.length) return null;
+  return (
+    <section className="section" aria-labelledby={id}>
+      <h3 id={id} style={{ marginBottom: 2 }}>
+        {title}
+      </h3>
+      <p className="small muted" style={{ marginTop: 0 }}>
+        {body}
+      </p>
+      <div className="grid">
+        {items.slice(0, shown).map((r) => (
+          <ResultCard key={r.recipe.id} m={r} />
+        ))}
+      </div>
+      {items.length > shown && (
+        <button type="button" className="btn small" style={{ marginTop: 12 }} onClick={() => setShown(items.length)}>
+          {m.matcher.showMore(items.length - shown)}
+        </button>
+      )}
+    </section>
+  );
+}
+
+// ---------- Page ----------
+
+type Pending = Recognised & { key: number; chosen?: string };
+let pendingKey = 0;
+
 export function MatcherPage() {
   const { profile, updateProfile } = useStore();
-  const { lang, m: msg } = useI18n();
+  const { m: msg } = useI18n();
   const t = msg.matcher;
-  const [q, setQ] = useState('');
-  const [assumeBasics, setAssumeBasics] = useState(true);
-  const selected = useMemo(() => new Set(profile.pantrySelection), [profile.pantrySelection]);
+  const [text, setText] = useState('');
+  const [pending, setPending] = useState<Pending[]>([]);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [showBrowse, setShowBrowse] = useState(false);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const assumeBasics = profile.kitchenBasics !== false;
 
-  const toggle = (id: string) =>
-    updateProfile((p) => ({ ...p, pantrySelection: p.pantrySelection.includes(id) ? p.pantrySelection.filter((x) => x !== id) : [...p.pantrySelection, id] }));
+  // One chip per food, whatever id an older version stored.
+  const kitchen = useMemo(() => [...new Set(profile.pantrySelection.map(kitchenId))], [profile.pantrySelection]);
+  const selected = useMemo(() => new Set(kitchen), [kitchen]);
+  const groups = useMemo(() => matchRecipes(RECIPES, selected, profile.prefs, assumeBasics, profile.favourites), [selected, profile.prefs, assumeBasics, profile.favourites]);
+  const total = groups.ready.length + groups.almost.length + groups.other.length;
 
-  // In Portuguese the English name is searchable too.
-  const shown = pickable().filter((f) => !q || norm(`${f.name} ${ALIASES.get(f.id) ?? ''} ${lang === 'en' ? '' : ingredientName(f.id, 'en')}`).includes(norm(q)));
-  const groups = [...new Set(shown.map((f) => f.group))];
-  const { recommended, excluded } = useMemo(() => matchRecipes(RECIPES, selected, profile.prefs, assumeBasics), [selected, profile.prefs, assumeBasics]);
-  const ready = recommended.filter((m) => m.missing.length === 0);
-  const almost = recommended.filter((m) => m.missing.length > 0 && m.missing.length <= 3);
+  const addIds = (ids: string[]) =>
+    updateProfile((p) => {
+      const cur = p.pantrySelection.map(kitchenId);
+      const next = [...cur, ...ids.map(kitchenId).filter((id) => !cur.includes(id))];
+      return { ...p, pantrySelection: [...new Set(next)] };
+    });
+  const removeId = (id: string) => updateProfile((p) => ({ ...p, pantrySelection: p.pantrySelection.filter((x) => kitchenId(x) !== id) }));
+
+  const single = text.trim() && splitIngredients(text).length === 1 && !/[,;\n]/.test(text) ? text.trim() : '';
+  const hits = useMemo(() => (single.length >= 2 ? searchIngredients(single, 10) : []), [single]);
+
+  const process = (raw: string) => {
+    const found = recogniseAll(raw);
+    if (!found.length) return;
+    // A single recognised ingredient goes straight in; anything else is shown for review first.
+    if (found.length === 1 && found[0].kind === 'recognised') {
+      addIds([found[0].id]);
+    } else {
+      setPending((prev) => [...prev.filter((x) => !found.some((f) => f.input.toLowerCase() === x.input.toLowerCase())), ...found.map((f) => ({ ...f, key: ++pendingKey }))]);
+    }
+    setText('');
+  };
+
+  const confirmable = pending.filter((p) => p.kind === 'recognised' || p.chosen);
+  const unresolved = pending.length - confirmable.length;
+  const confirm = () => {
+    addIds(confirmable.map((p) => (p.kind === 'recognised' ? p.id : p.chosen!)));
+    setPending((prev) => prev.filter((p) => !(p.kind === 'recognised' || p.chosen)));
+  };
+  const drop = (key: number) => setPending((prev) => prev.filter((p) => p.key !== key));
+  const choose = (key: number, id: string) => setPending((prev) => prev.map((p) => (p.key === key ? { ...p, chosen: p.chosen === id ? undefined : id } : p)));
+  const editPending = (p: Pending) => {
+    drop(p.key);
+    setText(p.input);
+    inputRef.current?.focus();
+  };
+
+  const find = () => {
+    if (text.trim()) process(text);
+    if (confirmable.length && !unresolved) confirm();
+    requestAnimationFrame(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      resultsRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  const basicsNames = [...new Set(PANTRY_BASICS.map(name))].join(', ');
+  const onlyMinor = kitchen.every(isMinorIngredient);
 
   return (
     <>
@@ -96,85 +262,304 @@ export function MatcherPage() {
         <p>{t.intro}</p>
       </div>
 
-      <section className="card" aria-labelledby="have-h">
-        <div className="section-head">
-          <h2 id="have-h" style={{ fontSize: '1.1rem' }}>
-            {t.inKitchen(selected.size)}
-          </h2>
-          {selected.size > 0 && (
-            <button className="btn small ghost" onClick={() => updateProfile((p) => ({ ...p, pantrySelection: [] }))}>
-              {msg.common.clear}
+      <section className="card" aria-labelledby="have-h" style={{ display: 'grid', gap: 10 }}>
+        <h2 id="have-h" style={{ fontSize: '1.1rem', margin: 0 }}>
+          {t.step1}
+        </h2>
+        <form
+          className="row"
+          style={{ alignItems: 'stretch', flexWrap: 'nowrap' }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            process(text);
+          }}
+        >
+          <label className="search" style={{ boxShadow: 'none', flex: 1, alignItems: 'flex-start', paddingTop: 2 }}>
+            <IconSearch />
+            <span className="sr-only">{t.inputLabel}</span>
+            <textarea
+              ref={inputRef}
+              className="kitchen-input"
+              rows={1}
+              value={text}
+              placeholder={t.inputPlaceholder}
+              enterKeyHint="done"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  process(text);
+                }
+              }}
+            />
+          </label>
+          <button type="submit" className="btn primary" disabled={!text.trim()}>
+            {t.add}
+          </button>
+        </form>
+        <p className="small muted" style={{ margin: 0 }}>
+          {t.inputHint}
+        </p>
+
+        {single.length >= 2 && (
+          <div aria-label={t.suggestionsLabel(single)} role="group">
+            {hits.length === 0 ? (
+              <p className="small">{t.noSuggestions(single)}</p>
+            ) : (
+              <div className="pickgrid">
+                {hits.map((h, i) => (
+                  <span key={h.id} style={{ display: 'contents' }}>
+                    {h.related && (i === 0 || !hits[i - 1].related) && (
+                      <span className="small muted" style={{ flexBasis: '100%', fontWeight: 700, marginTop: 4 }}>
+                        {t.related}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      className="pick suggest"
+                      aria-pressed={selected.has(h.id)}
+                      onClick={() => {
+                        addIds([h.id]);
+                        setText('');
+                      }}
+                    >
+                      <Dot id={h.id} />
+                      {name(h.id)}
+                      <span className="small muted">· {selected.has(h.id) ? t.already : t.inRecipes(recipesHelped(h.id))}</span>
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {pending.length > 0 && (
+          <div className="notice info" role="region" aria-labelledby="review-h" style={{ display: 'grid', gap: 8 }}>
+            <strong id="review-h">{t.reviewTitle}</strong>
+            <ul className="review" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
+              {pending.map((p) => (
+                <li key={p.key} className="review-row">
+                  {p.kind === 'recognised' && (
+                    <div className="row">
+                      <span aria-hidden="true">✓</span>
+                      <span>
+                        <Dot id={p.id} /> <strong>{name(p.id)}</strong> <span className="small muted">({p.input}{selected.has(p.id) ? ` · ${t.already}` : ''})</span>
+                      </span>
+                      <button type="button" className="btn small ghost" aria-label={t.remove(name(p.id))} onClick={() => drop(p.key)}>
+                        ✕
+                      </button>
+                    </div>
+                  )}
+                  {p.kind === 'ambiguous' && (
+                    <div style={{ display: 'grid', gap: 6 }}>
+                      <div className="row">
+                        <span aria-hidden="true">?</span>
+                        <strong>{t.choose(p.input)}</strong>
+                        <button type="button" className="btn small ghost" aria-label={t.remove(p.input)} onClick={() => drop(p.key)}>
+                          ✕
+                        </button>
+                      </div>
+                      <div className="pickgrid">
+                        {p.options.map((id) => (
+                          <button key={id} type="button" className="pick" aria-pressed={p.chosen === id} onClick={() => choose(p.key, id)}>
+                            <Dot id={id} />
+                            {name(id)}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {p.kind === 'unknown' && (
+                    <div style={{ display: 'grid', gap: 6 }}>
+                      <div className="row">
+                        <span aria-hidden="true">!</span>
+                        <strong>{t.unknown(p.input)}</strong>
+                        <button type="button" className="btn small ghost" onClick={() => editPending(p)}>
+                          {t.edit}
+                        </button>
+                        <button type="button" className="btn small ghost" aria-label={t.remove(p.input)} onClick={() => drop(p.key)}>
+                          ✕
+                        </button>
+                      </div>
+                      {p.suggestions.length ? (
+                        <div className="pickgrid">
+                          <span className="small muted">{t.didYouMean}</span>
+                          {p.suggestions.map((id) => (
+                            <button key={id} type="button" className="pick" aria-pressed={p.chosen === id} onClick={() => choose(p.key, id)}>
+                              <Dot id={id} />
+                              {name(id)}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="small muted">{t.noIdea}</span>
+                      )}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <div className="row">
+              <button type="button" className="btn primary small" disabled={!confirmable.length} onClick={confirm}>
+                {t.addConfirmed(confirmable.length)}
+              </button>
+              <button type="button" className="btn small ghost" onClick={() => setPending([])}>
+                {t.cancel}
+              </button>
+              {unresolved > 0 && <span className="small">{t.stillPending(unresolved)}</span>}
+            </div>
+          </div>
+        )}
+
+        <div className="section-head" style={{ marginTop: 6, marginBottom: 0 }}>
+          <h2 style={{ fontSize: '1.1rem' }}>{t.step2(kitchen.length)}</h2>
+          {kitchen.length > 0 && !confirmClear && (
+            <button type="button" className="btn small ghost" onClick={() => setConfirmClear(true)}>
+              {t.clearAll}
             </button>
           )}
         </div>
-        <label className="search" style={{ boxShadow: 'none' }}>
-          <IconSearch />
-          <span className="sr-only">{t.filterLabel}</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.filterPlaceholder} />
-        </label>
+        {confirmClear && (
+          <div className="notice warn row" role="alertdialog" aria-label={t.clearConfirm(kitchen.length)}>
+            <span>{t.clearConfirm(kitchen.length)}</span>
+            <button
+              type="button"
+              className="btn small danger"
+              onClick={() => {
+                updateProfile((p) => ({ ...p, pantrySelection: [] }));
+                setConfirmClear(false);
+              }}
+            >
+              {t.clearYes}
+            </button>
+            <button type="button" className="btn small ghost" onClick={() => setConfirmClear(false)}>
+              {t.cancel}
+            </button>
+          </div>
+        )}
+        {kitchen.length ? (
+          <ul className="kitchen-chips" aria-label={t.step2(kitchen.length)}>
+            {kitchen.map((id) => (
+              <li key={id}>
+                <span className="kchip">
+                  <Dot id={id} />
+                  {name(id)}
+                  <button type="button" aria-label={t.remove(name(id))} onClick={() => removeId(id)}>
+                    ✕
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="small muted" style={{ margin: 0 }}>
+            {t.emptyKitchen}
+          </p>
+        )}
         <label className="toggle" style={{ borderTop: 0 }}>
-          <input type="checkbox" checked={assumeBasics} onChange={(e) => setAssumeBasics(e.target.checked)} />
+          <input type="checkbox" checked={assumeBasics} onChange={(e) => updateProfile((p) => ({ ...p, kitchenBasics: e.target.checked }))} />
           <span>
             {t.basics}
-            <small>{t.basicsHint(PANTRY_BASICS.length)}</small>
+            <small>{assumeBasics ? t.basicsList(basicsNames) : t.basicsOff}</small>
           </span>
         </label>
-        <div style={{ maxHeight: 360, overflowY: 'auto', paddingRight: 4 }}>
-          {groups.map((g) => (
-            <div key={g} style={{ marginBottom: 10 }}>
-              <div className="small muted" style={{ fontWeight: 700, margin: '6px 0' }}>
-                {g}
-              </div>
-              <div className="pickgrid">
-                {shown
-                  .filter((f) => f.group === g)
-                  .map((f) => (
-                    <button key={f.id} type="button" className="pick" aria-pressed={selected.has(f.id)} onClick={() => toggle(f.id)} title={f.status === 'limit' ? t.limitTitle : undefined}>
-                      <span className={`dot ${f.status}`} aria-hidden="true" />
-                      {f.name}
-                      {f.status === 'limit' && <span className="sr-only">{t.srLimit}</span>}
-                      {f.status === 'unlisted' && <span className="sr-only">{t.srUnlisted}</span>}
-                    </button>
-                  ))}
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="small muted" style={{ margin: '8px 0 0' }}>
+        <button type="button" className="btn primary" style={{ width: '100%' }} onClick={find}>
+          {t.find}
+        </button>
+        <p className="small muted" style={{ margin: 0 }}>
           <span className="dot eat" style={{ display: 'inline-block' }} />
           {t.legendEat}
           <span className="dot limit" style={{ display: 'inline-block' }} />
           {t.legendLimit}
+          <span className="dot avoid" style={{ display: 'inline-block' }} />
+          {t.legendAvoid}
           <span className="dot unlisted" style={{ display: 'inline-block' }} />
           {t.legendUnlisted}
         </p>
       </section>
 
-      {selected.size === 0 ? (
-        <p className="empty">{t.pickPrompt}</p>
-      ) : (
-        <>
-          <section className="section" aria-labelledby="ready-h">
-            <h2 id="ready-h">{t.ready(ready.length)}</h2>
-            {ready.length ? (
-              <div className="grid">{ready.map((m) => <ResultCard key={m.recipe.id} m={m} />)}</div>
-            ) : (
-              <p className="muted">{t.noneReady}</p>
+      <section className="section" aria-labelledby="results-h">
+        <h2 id="results-h" ref={resultsRef} tabIndex={-1} style={{ scrollMarginTop: 72 }}>
+          {t.step3}
+        </h2>
+        {kitchen.length === 0 ? (
+          <div className="card" style={{ display: 'grid', gap: 8 }}>
+            <strong>{t.startTitle}</strong>
+            <p className="small" style={{ margin: 0 }}>
+              {t.startBody}
+            </p>
+            <div>
+              <button
+                type="button"
+                className="btn small"
+                onClick={() => {
+                  setText(t.exampleText);
+                  inputRef.current?.focus();
+                }}
+              >
+                {t.tryExample}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <p className="small" role="status">
+              {t.summary(groups.ready.length, groups.almost.length, groups.other.length)}
+            </p>
+            {total === 0 && (
+              <p className="notice">{groups.excluded.length ? t.allExcluded(groups.excluded.length) : onlyMinor ? t.onlyBasics : t.noRelated}</p>
             )}
-          </section>
-          <section className="section" aria-labelledby="almost-h">
-            <h2 id="almost-h">{t.almost(almost.length)}</h2>
-            {almost.length ? <div className="grid">{almost.slice(0, 24).map((m) => <ResultCard key={m.recipe.id} m={m} />)}</div> : <p className="muted">{t.noAlmost}</p>}
-          </section>
-          {excluded.length > 0 && (
-            <details className="card section">
-              <summary>{t.notRecommended(excluded.length)}</summary>
-              <p className="small muted">{t.notRecommendedBody}</p>
-              <div className="grid">{excluded.map((m) => <ResultCard key={m.recipe.id} m={m} />)}</div>
-            </details>
-          )}
-        </>
-      )}
+            {total > 0 && groups.ready.length === 0 && <p className="muted small">{t.noneReady}</p>}
+            <Group id="ready-h" title={t.readyTitle(groups.ready.length)} body={t.readyBody} items={groups.ready} initial={12} />
+            <Group id="almost-h" title={t.almostTitle(groups.almost.length)} body={t.almostBody} items={groups.almost} initial={8} />
+            <Group id="other-h" title={t.otherTitle(groups.other.length)} body={t.otherBody} items={groups.other} initial={groups.ready.length + groups.almost.length ? 4 : 8} />
+            {groups.excluded.length > 0 && (
+              <details className="card section">
+                <summary>{t.notRecommended(groups.excluded.length)}</summary>
+                <p className="small muted">{t.notRecommendedBody}</p>
+                <div className="grid">
+                  {groups.excluded.map((r) => (
+                    <ResultCard key={r.recipe.id} m={r} />
+                  ))}
+                </div>
+              </details>
+            )}
+          </>
+        )}
+      </section>
+
+      <details className="card section" open={showBrowse} onToggle={(e) => setShowBrowse((e.target as HTMLDetailsElement).open)}>
+        <summary>{t.browse}</summary>
+        {showBrowse &&
+          [...new Set(pickable().map((f) => f.group))].map((g) => (
+            <div key={g} style={{ margin: '10px 0' }}>
+              <div className="small muted" style={{ fontWeight: 700, margin: '6px 0' }}>
+                {g}
+              </div>
+              <div className="pickgrid">
+                {pickable()
+                  .filter((f) => f.group === g)
+                  .map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      className="pick"
+                      aria-pressed={selected.has(f.id)}
+                      onClick={() => (selected.has(f.id) ? removeId(f.id) : addIds([f.id]))}
+                      title={f.status === 'limit' ? t.limitTitle : undefined}
+                    >
+                      <Dot id={f.id} />
+                      {f.name}
+                    </button>
+                  ))}
+              </div>
+            </div>
+          ))}
+      </details>
     </>
   );
 }

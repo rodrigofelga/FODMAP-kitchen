@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.3 — 2026-12-14
+
+### What Can I Cook? (was Ingredient Matcher)
+Fixes from physical iPhone testing of 1.1.2. Root causes and design: `docs/implementation/v1.1.3-what-can-i-cook.md`.
+- Renamed "What Can I Cook?" / "O Que Posso Cozinhar?" with a step-by-step screen: type what you have, check what was recognised, review your kitchen, Find recipes.
+- Type one ingredient or a whole list ("Chicken, salt, lime, paprika, rice" or "Frango, sal, limão, páprica, arroz"), separated by commas, semicolons or new lines. English and Portuguese, plurals, accents and capitals all work. Words that could mean different foods ask you to choose (chicken cut; regular or lactose-free milk). Unrecognised words are kept with spelling suggestions, never dropped.
+- Search shows one entry per food: rice and its varieties first, rice flour, rice noodles, rice cakes and rice vinegar under "Related products (not interchangeable)". The duplicate vinegar entry is gone.
+- Basmati, jasmine and parboiled rice count for recipes that use white rice. Other plain chicken cuts, neutral oils and lemon/lime are shown as substitutions. A substitute is never classified worse than the ingredient it replaces. Rice flour never counts as rice, garlic-infused oil never counts as garlic, and regular milk never counts as lactose-free milk.
+- Results appear right below your kitchen, in three groups: Ready to cook, Almost ready (1–2 missing) and Other suggestions. One ingredient is enough to see suggestions. Seasonings alone never pull in unrelated recipes.
+- Each card shows the photo, times, servings, Food Guide verdict, the share of ingredients you have (not a FODMAP rating), what is missing, substitutions and portion checks, with buttons to view the recipe, add it to the meal planner, add the missing ingredients to the grocery list, or save it as a favourite.
+- Your kitchen and the "Assume I have the basics" choice are saved on the device and survive restarts, updates, offline use and language changes. The basics are listed.
+- Recipes ruled out by your settings or the elimination phase are still never recommended; they are listed separately with the reason.
+
+
 ## 1.1.2 — 2026-12-14
 
 ### Ingredient analysis (engine 1.0.3)

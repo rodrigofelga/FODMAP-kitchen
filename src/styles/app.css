@@ -1923,3 +1923,79 @@ table.meta td:first-child {
   border: 0;
   padding: 0;
 }
+
+/* ───────── What Can I Cook? ───────── */
+.kitchen-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem; /* 16px or more: iOS does not zoom into the field */
+  padding: 12px 0;
+  resize: none;
+  field-sizing: content;
+  min-height: 44px;
+  max-height: 160px;
+}
+
+.kitchen-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 2px 4px 2px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--brand);
+  background: var(--brand-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.kchip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  flex: none;
+}
+
+.kchip button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.review-row .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+}
+
+.meter {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}

@@ -223,7 +223,7 @@ describe('logic is identical in both languages', () => {
     const sel = new Set(['eggs', 'butter', 'spinach', 'tomatoes']);
     const ids = () => {
       const m = matchRecipes(RECIPES, sel, prefs());
-      return [m.recommended.map((x) => x.recipe.id).sort(), m.excluded.map((x) => x.recipe.id).sort()];
+      return [[...m.ready, ...m.almost, ...m.other].map((x) => x.recipe.id).sort(), m.excluded.map((x) => x.recipe.id).sort()];
     };
     const english = ids();
     setLang('pt-BR');

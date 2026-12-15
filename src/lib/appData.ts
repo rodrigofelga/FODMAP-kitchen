@@ -15,6 +15,8 @@ export interface Profile {
   plans: MealPlan[];
   activePlanId: string | null;
   pantrySelection: string[];
+  /** "Assume I have the basics" in What Can I Cook? (absent = on). */
+  kitchenBasics?: boolean;
   /** Shared shopping lists this profile owns or joined (credentials and an offline copy). */
   sharedLists: SharedListRef[];
 }
@@ -131,6 +133,7 @@ export function normalizeData(raw: unknown): AppData {
         plans,
         activePlanId: plans.some((p) => p.id === pr.activePlanId) ? pr.activePlanId! : (plans[0]?.id ?? null),
         pantrySelection: arr(pr.pantrySelection),
+        ...(pr.kitchenBasics === false ? { kitchenBasics: false } : {}),
         sharedLists: (Array.isArray(pr.sharedLists) ? pr.sharedLists : []).map(normalizeShared).filter((x): x is SharedListRef => !!x),
       };
     })

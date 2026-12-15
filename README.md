@@ -4,7 +4,7 @@ A mobile-first, offline-capable Progressive Web App for following a low-FODMAP d
 
 - **Food Guide** — all 251 foods from the supplied guide (`IBS_FODMAP_Five_Page_Refined.pdf`), in its three classifications (EAT · LIMIT / CHECK · AVOID FOR NOW), with Brazilian names kept, alphabetical order within each category, and search that understands Portuguese names.
 - **Recipes** — 81 complete recipes (20 breakfast, 21 lunch, 20 dinner, 20 snacks), mostly Brazilian-style. Each has quantities, servings, timings, method, substitutions and an automatically computed dietary-suitability panel.
-- **Ingredient Matcher** — pick what you have; get ready-to-cook and near-match recipes, with missing items listed and reasons for every inclusion or exclusion.
+- **What Can I Cook?** — type what you have (one ingredient or a whole list, in English or Portuguese); get recipes that are ready to cook, almost ready or worth a shopping trip, with missing items, safe substitutions, Food Guide checks, and one-tap adding to the meal planner or grocery list.
 - **Meal Planner** — 7 days × breakfast, lunch, dinner and snack. Auto-generate a week, edit slots, keep several saved plans, and get a grocery list scaled to your household.
 - **Product scanner** (from the Food Guide) — scan a packaged product's barcode with the camera, type it, search by name, photograph the ingredient list (read on the device), or paste ingredients. Each ingredient is checked against the guide in English, Portuguese and French, and the product gets EAT, LIMIT, AVOID or a neutral CHECK when the evidence is insufficient. Other digestive triggers (caffeine, alcohol, carbonation, acidity, chilli, high fat) are listed separately. Label photos are read on the device, with separate language sections, the original text kept, and cut-off words flagged for review. Includes history, favourites and grocery-list integration. The local-only journal covers foods, meals and detailed symptoms, with day, week and month history, backup and restore, CSV export and a clinician PDF. Product data come from Open Food Facts. See `docs/architecture/product-scanner.md`.
 - **Settings** — household profiles, elimination/reintroduction phase, strict LIMIT handling, tolerated foods, excluded ingredients, diet filters, offline status, install, backup/restore and the dietary disclaimer.
@@ -72,6 +72,7 @@ tests/unit, tests/e2e     Vitest and Playwright suites
 
 - Product scanner: `docs/architecture/product-scanner.md`, `docs/research/ingredient-classification-evidence.md`, `docs/research/barcode-scanner-api-audit.md`, `docs/setup/product-provider-configuration.md`, `docs/testing/product-scanner-validation.md` (229 real products), `docs/testing/device-acceptance-checklist.md`
 - Food Guide evidence: `docs/research/fodmap-evidence-notes.md`
+- What Can I Cook? (ingredient matching, root causes of the v1.1.2 iPhone findings, equivalence rules, real recommendations): `docs/implementation/v1.1.3-what-can-i-cook.md`
 - Changes: `CHANGELOG.md`
 
 ## Disclaimer
