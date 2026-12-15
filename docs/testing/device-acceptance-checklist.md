@@ -1,4 +1,4 @@
-# Device acceptance checklist (v1.1.4)
+# Device acceptance checklist (v1.1.5)
 
 Manual checks on real phones. **Nothing here counts as passed until it has been done on a physical device.** Automated browser tests (Playwright on desktop Edge, including a 375 × 812 "mobile" viewport) and text-only OCR fixtures do not replace these checks. In particular, a text fixture does not show how well OCR reads a real photograph.
 
@@ -6,7 +6,7 @@ Mark each cell ✅ pass, ❌ fail (with a note) or — not applicable. Record th
 
 | # | Check | iPhone Safari | iPhone PWA (Home Screen) | Android Chrome | Android PWA |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Settings shows version 1.1.4; an older installed app offers "Update" and keeps all data after updating | | | | |
+| 1 | Settings shows version 1.1.5; an older installed app offers "Update" and keeps all data after updating | | | | |
 | 1a | Home Screen app: after switching away and back (no reinstall), the "new version is ready" notice appears when a new version is live | | | | |
 | 1b | Settings → "Check for updates" says "You have the latest version" when up to date, or offers "Update" when a new version is waiting | | | | |
 | 2 | Barcode: camera opens with the rear lens, reads a real EAN-13/UPC-A, and the camera light goes off on close | | | | |
@@ -33,9 +33,17 @@ Mark each cell ✅ pass, ❌ fail (with a note) or — not applicable. Record th
 | 23 | Scanner: lactose-free milk or yogurt listing lactase is EAT when nothing else is high-FODMAP; regular milk is AVOID | | | | |
 | 24 | What Can I Cook?: typing "Chicken, salt, lime, paprika, rice" and tapping Add (or return) puts all five in the kitchen at once (chicken as Chicken breast, with "Change"), clears the field and scrolls to the recipes — no extra confirmation | | | | |
 | 25 | What Can I Cook?: the same in Portuguese ("Frango, sal, limão, páprica, arroz"), and pasting a list with line breaks | | | | |
-| 26 | What Can I Cook?: "See N recipes" scrolls to the results; "milk" asks regular or lactose-free and adds on tap; "Almost ready" shows the chicken-and-rice plate missing carrots and spinach; Add to meal planner and Add missing to grocery list work | | | | |
+| 26 | What Can I Cook?: "See N recipes" scrolls to the results; "milk" asks regular or lactose-free and adds on tap; Add to meal planner and Add missing to grocery list work | | | | |
 | 27 | What Can I Cook?: typing "Rice" lists rice varieties first, vinegar once, and rice flour/noodles under "Related products" | | | | |
 | 28 | What Can I Cook?: the kitchen chips are still there after closing and reopening the Home Screen app, after an update, offline, and after switching language | | | | |
+| 29 | **v1.1.4 iPhone failure**: type "Rice, chicken" and tap Add. The line says "Added to your kitchen: Rice (white), Chicken breast." and "My kitchen (2)" shows both. Repeat with "Chicken, rice", then type "Rice" and "Chicken" one after the other | | | | |
+| 30 | Remove an ingredient (✕ on the chip, or tap it in "Browse all recipe ingredients"): the count, the "Added" line and the recipes update at once, and "Undo" puts it back | | | | |
+| 31 | "Chicken, salt, lime, paprika, rice": "Ready with adaptations (3)" lists the chicken-and-rice plate first with an "Adapted" badge, "8 of 8 essential ingredients", "Using lime instead of lemon." and "Left out: carrots, spinach." | | | | |
+| 32 | "View adapted recipe" shows the "Adapted recipe" notice, the list of changes, the method without the carrot and spinach steps and "(use lime instead of lemon)", and a link to the original recipe | | | | |
+| 33 | Add the adapted plate to the meal planner: the Monday lunch slot says "… — adapted recipe", and its grocery list has lime, not lemon or carrots | | | | |
+| 34 | "Basics I always have": untick Salt; recipes now show Salt as missing. Tick it again; the choice is still there after closing and reopening the app | | | | |
+| 35 | The chicken-and-rice plate shows the new photo (sliced grilled chicken with rice and parsley on a dark plate), not the laptop/desk photo | | | | |
+| 36 | No photo label ("Similar dish" / "Ilustrativa", "Representative photo" / "Foto ilustrativa") breaks across lines on the iPhone, on Recipes and on What Can I Cook? | | | | |
 
 ## Results
 

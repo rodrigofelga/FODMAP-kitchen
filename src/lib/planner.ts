@@ -1,5 +1,5 @@
 import { MEALS, type Meal, type Recipe, type Unit } from '../data/types';
-import { RECIPE_BY_ID } from '../data/recipes';
+import { getRecipe, hasRecipe } from './adapt';
 import { evaluateRecipe, type Preferences } from './analysis';
 import { formatAmount, mustResolve } from './ingredients';
 import { compareText } from '../i18n/core';
@@ -62,7 +62,7 @@ export function generateWeek(recipes: Recipe[], prefs: Preferences, favourites: 
     const used = new Set(days.map((d) => d[meal]).filter(Boolean) as string[]);
     let idx = 0;
     for (const d of days) {
-      if (d[meal] && RECIPE_BY_ID.has(d[meal]!)) continue;
+      if (d[meal] && hasRecipe(d[meal]!)) continue;
       let pick = shuffled.find((id, j) => j >= idx && !used.has(id));
       if (!pick) pick = shuffled[idx % shuffled.length];
       idx = shuffled.indexOf(pick) + 1;
@@ -89,7 +89,7 @@ export function buildGroceryList(plan: MealPlan, householdSize: number): Grocery
   for (const day of plan.days) {
     for (const meal of MEALS) {
       const id = day[meal];
-      const r = id ? RECIPE_BY_ID.get(id) : undefined;
+      const r = id ? getRecipe(id) : undefined;
       if (!r) continue;
       const factor = Math.max(1, householdSize) / r.servings;
       for (const ing of r.ingredients) {

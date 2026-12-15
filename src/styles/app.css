@@ -490,6 +490,13 @@ main {
   color: var(--unlisted);
 }
 
+/* An adapted version of a catalogue recipe (What Can I Cook?): availability, not a clinical rating. */
+.badge.adapted {
+  background: transparent;
+  color: var(--brand);
+  border: 1px solid currentColor;
+}
+
 .notice {
   border-radius: var(--radius-sm);
   padding: 12px 14px;
@@ -587,6 +594,19 @@ main {
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
+  /* One line, never broken between words; long translations are cut rather than wrapped. */
+  white-space: nowrap;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rimg .photo-tag.compact {
+  left: 4px;
+  bottom: 4px;
+  max-width: calc(100% - 8px);
+  font-size: 0.6rem;
+  padding: 1px 6px;
 }
 
 .placeholder-art {

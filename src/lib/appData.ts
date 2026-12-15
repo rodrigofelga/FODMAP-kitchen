@@ -1,6 +1,8 @@
 import { DEFAULT_PREFERENCES, type Preferences } from './analysis';
 import { DAY_NAMES, emptyDay, type MealPlan } from './planner';
 import { RECIPE_BY_ID } from '../data/recipes';
+import { hasRecipe } from './adapt';
+import { BASIC_CANDIDATES } from './matcher';
 import { MEALS } from '../data/types';
 import { messages } from '../i18n/content';
 import { sanitizeDoc, sanitizeOp, type ListDoc, type ListOp } from './listModel';
@@ -17,6 +19,8 @@ export interface Profile {
   pantrySelection: string[];
   /** "Assume I have the basics" in What Can I Cook? (absent = on). */
   kitchenBasics?: boolean;
+  /** Which basics are assumed (absent = the default list: salt, black pepper, water, olive oil, canola oil). */
+  kitchenBasicsList?: string[];
   /** Shared shopping lists this profile owns or joined (credentials and an offline copy). */
   sharedLists: SharedListRef[];
 }
@@ -72,7 +76,7 @@ function normalizePlan(raw: unknown): MealPlan | null {
     const src = Array.isArray(p.days) ? (p.days[i] as Record<string, unknown> | undefined) : undefined;
     for (const m of MEALS) {
       const v = src?.[m];
-      d[m] = typeof v === 'string' && RECIPE_BY_ID.has(v) ? v : null;
+      d[m] = typeof v === 'string' && hasRecipe(v) ? v : null;
     }
     return d;
   });
@@ -134,6 +138,7 @@ export function normalizeData(raw: unknown): AppData {
         activePlanId: plans.some((p) => p.id === pr.activePlanId) ? pr.activePlanId! : (plans[0]?.id ?? null),
         pantrySelection: arr(pr.pantrySelection),
         ...(pr.kitchenBasics === false ? { kitchenBasics: false } : {}),
+        ...(Array.isArray(pr.kitchenBasicsList) ? { kitchenBasicsList: [...new Set(arr(pr.kitchenBasicsList).filter((id) => BASIC_CANDIDATES.includes(id)))] } : {}),
         sharedLists: (Array.isArray(pr.sharedLists) ? pr.sharedLists : []).map(normalizeShared).filter((x): x is SharedListRef => !!x),
       };
     })

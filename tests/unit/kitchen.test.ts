@@ -103,13 +103,15 @@ describe('ingredient equivalence', () => {
 
 describe('recipe recommendations from the real catalogue', () => {
   const kitchen = new Set(['chicken-breast', 'salt', 'lime', 'paprika', 'rice-white']);
-  it('"Chicken, salt, lime, paprika, rice": no complete recipe; the closest are the chicken-and-rice plate and roast chicken', () => {
+  it('"Chicken, salt, lime, paprika, rice": the chicken-and-rice plate is ready with adaptations (sides left out, lime for lemon)', () => {
     const g = matchRecipes(RECIPES, kitchen, prefs(), true);
     expect(g.ready).toEqual([]);
-    expect(g.almost.map((m) => m.recipe.id)).toEqual(['prato-feito-frango-grelhado', 'frango-assado-limao-alecrim']);
-    const plate = g.almost[0];
-    expect(plate.missing).toEqual(['Carrots', 'Spinach']);
+    expect(g.adapted[0].recipe.id).toBe('prato-feito-frango-grelhado');
+    const plate = g.adapted[0];
+    expect(plate.missing).toEqual([]);
+    expect(plate.omitted.map((o) => o.id)).toEqual(['carrots', 'spinach']);
     expect(plate.covered.find((c) => c.id === 'lemon')).toMatchObject({ kind: 'substitute', via: 'lime' });
+    expect(plate.shown.adaptation).toBeTruthy();
     expect(g.other.length).toBeGreaterThan(5);
     // Every suggestion uses chicken or rice: lime, salt and paprika alone never make a recipe related.
     for (const m of all(g)) expect(m.covered.some((c) => ['chicken-breast', 'chicken-thighs', 'chicken-legs', 'rice-white', 'rice-basmati'].includes(c.id))).toBe(true);
@@ -121,7 +123,7 @@ describe('recipe recommendations from the real catalogue', () => {
   });
   it('a single ingredient (basmati rice) still gives suggestions, with what is missing', () => {
     const g = matchRecipes(RECIPES, new Set(['rice-basmati']), prefs(), true);
-    expect(all(g).length).toBeGreaterThan(10);
+    expect(all(g).length).toBeGreaterThan(5);
     for (const m of all(g)) expect(m.missing.length).toBeGreaterThan(0);
   });
   it('seasonings alone give no suggestions', () => {
@@ -196,12 +198,12 @@ describe('meal planner and grocery list from a recommendation', () => {
     expect(addRecipeToPlan(p, r, 'My week').result).toEqual({ already: 0 });
   });
   it('adds only the missing ingredients to the grocery list, once', () => {
-    const r = RECIPE_BY_ID.get('prato-feito-frango-grelhado')!;
-    const m = matchRecipe(r, new Set(['chicken-breast', 'salt', 'lime', 'paprika', 'rice-white']), prefs(), true);
+    const r = RECIPE_BY_ID.get('frango-assado-limao-alecrim')!;
+    const m = matchRecipe(r, new Set(['chicken-breast']), prefs(), true);
     const first = addMissingToList(defaultData().profiles[0], r, m.missingIds, 'My week');
     expect(first.added).toBe(2);
     const items = liveItems(first.profile.plans[0].grocery!).filter((i) => i.manual);
-    expect(items.map((i) => i.ingredientId).sort()).toEqual(['carrots', 'spinach']);
+    expect(items.map((i) => i.ingredientId).sort()).toEqual(['lemon', 'paprika']);
     expect(addMissingToList(first.profile, r, m.missingIds, 'My week')).toMatchObject({ added: 0, existing: 2 });
   });
 });

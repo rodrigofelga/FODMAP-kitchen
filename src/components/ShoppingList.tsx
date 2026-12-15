@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { FOODS } from '../data/foods';
 import { PANTRY } from '../data/pantry';
-import { RECIPE_BY_ID } from '../data/recipes';
+import { getRecipe } from '../lib/adapt';
 import { useI18n } from '../i18n/context';
 import { ingredientName, recipeTitle } from '../i18n/content';
 import { groupItems, inPantry, itemName, itemQuantity, listAsText, manualItem, SHOP_CATEGORY_ORDER } from '../lib/grocery';
@@ -205,7 +205,7 @@ function ItemRow({ item, editing, setEditing, onOp, pantry }: { item: ListItem; 
   const t = m.shopping;
   const name = itemName(item);
   const qty = itemQuantity(item);
-  const recipes = (item.recipes ?? []).map((id) => RECIPE_BY_ID.get(id)).filter((r) => !!r);
+  const recipes = (item.recipes ?? []).map((id) => getRecipe(id)).filter((r) => !!r);
   if (editing) {
     return (
       <li className="editing">

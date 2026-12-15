@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.5 — 2026-12-15
+
+### What Can I Cook? — reliable kitchen, adapted recipes, four groups
+From physical iPhone testing of 1.1.4. Details, rules and real results: `docs/implementation/v1.1.5-adaptive-recipes.md`.
+- **Kitchen accuracy.** The "Added to your kitchen" line is now built from what is actually stored in your kitchen. Before, it repeated what was typed and never changed afterwards, so it could name an ingredient (rice) after it had been removed (for example by tapping it again in "Browse all recipe ingredients"). Removing an ingredient now updates the line, the count and the recipes at once, and shows "Undo". Adding is one atomic update that always keeps what was already there; duplicates count once and are reported as already in your kitchen.
+- **How it was prepared doesn't change the food.** "Grilled chicken", "cooked rice", "arroz cozido", "cenoura ralada", "sliced carrots" and "ground black pepper" are recognised as the plain food, with a note. Words that make a different food are kept: lactose-free, garlic-infused, breaded/empanado, marinated, seasoned salt (a garlic and onion blend, never plain salt), ground beef.
+- **Ingredient families.** Plain chicken cuts stand in for one another, with a note to cook to 74 °C inside. Basmati and jasmine count as white rice. Rice flour, rice noodles, rice cakes and rice vinegar never do. Sea salt and coarse salt are salt. Recipe-specific rules: sushi rice for sushi and arborio for risotto.
+- **Never interchangeable** (a warning is shown when you have one and the recipe needs the other): regular and lactose-free milk or yogurt; garlic and garlic-infused oil; wheat and rice flour; onion and green onion tops; fruit and fruit juice; plain, marinated and breaded chicken; seasoning blends and salt.
+- **Ingredient roles.** Each recipe ingredient is a main, starch, component, side, garnish, herb, seasoning, cooking fat or liquid. Only sides, garnish and herbs can be left out. Mains, starches, components and seasonings are never silently skipped.
+- **Adapted recipes.** When you have every essential ingredient but not a side or garnish, or you have an approved substitute, the app builds an adapted version from the catalogue recipe. It lists every change, removes steps that only prepared a left-out side, marks substitutions in the method ("use lime instead of lemon") and re-checks the adapted ingredient list against the Food Guide and your settings. It is labelled "Adapted recipe", links to the original and never changes it. Times are the original recipe's: no new times are invented.
+- **Four groups:** Ready to cook, Ready with adaptations, Almost ready (1–2 essential ingredients missing) and Other suggestions (only with a real connection to your kitchen). Ranking weighs a missing main ingredient far above a missing spice. Each card shows "X of Y essential ingredients" (this is availability, not a FODMAP rating).
+- **Kitchen basics** can be customised (salt, black pepper, water, olive oil, canola oil, sunflower oil, sugar). They are listed on every card where they are used and are never assumed when switched off. Flavoured oils and seasoning blends are never basics.
+- Adapted recipes can be added to the meal planner and keep their adapted method and ingredients (and grocery list) after a restart.
+- **Photos.** The chicken-and-rice plate ("White rice, grilled chicken, carrots and spinach") had a photo of a meal-prep box on a desk next to a laptop. It now shows sliced grilled chicken with rice (Foodiesfeed). All 81 recipe photos were reviewed; no other photo was changed. The photo label no longer wraps across words on small screens ("Similar dish" on cards).
+
+
 ## 1.1.4 — 2026-12-15
 
 ### What Can I Cook? — one step instead of three

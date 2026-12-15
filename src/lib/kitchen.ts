@@ -5,6 +5,7 @@ import { FOOD_NAMES_PT, PANTRY_PT } from '../i18n/data/foods.pt-BR';
 import { ingredientName } from '../i18n/content';
 import { compareText } from '../i18n/core';
 import { normName } from './listModel';
+import { RECIPE_ACCEPTS, roleOf, type IngredientRole } from '../data/recipeRoles';
 
 /**
  * "What Can I Cook?" — the user's kitchen: recognising typed ingredients (English and Portuguese,
@@ -38,17 +39,32 @@ const VARIANT_GROUPS: string[][] = [
  * Deliberately absent: rice flour, rice noodles, rice cakes or rice vinegar for rice; garlic-infused oil
  * for garlic; regular milk for lactose-free milk; any processed or seasoned chicken for plain chicken.
  */
+/** Plain chicken pieces cook the same way (to 74 °C inside); a whole bird or a spring chicken does not stand in for pieces. */
+const CHICKEN_PIECES = ['chicken-breast', 'chicken-thighs', 'chicken-legs', 'chicken-drumsticks'];
+const pieceSubs = (id: string) => CHICKEN_PIECES.filter((c) => c !== id);
+
 const SUBSTITUTES: Record<string, string[]> = {
   'rice-white': ['brown-rice', 'sushi-rice', 'arborio-rice'],
   'rice-basmati': ['brown-rice'],
-  'chicken-breast': ['chicken-thighs', 'chicken-legs', 'chicken-whole', 'chicken-drumsticks', 'galeto'],
-  'chicken-thighs': ['chicken-legs', 'chicken-breast', 'chicken-whole', 'chicken-drumsticks', 'galeto'],
-  'chicken-legs': ['chicken-thighs', 'chicken-drumsticks', 'chicken-whole', 'chicken-breast', 'galeto'],
+  'chicken-breast': pieceSubs('chicken-breast'),
+  'chicken-thighs': pieceSubs('chicken-thighs'),
+  'chicken-legs': pieceSubs('chicken-legs'),
+  'chicken-drumsticks': pieceSubs('chicken-drumsticks'),
   'canola-oil': ['sunflower-oil', 'olive-oil', 'avocado-oil', 'peanut-oil'],
   'olive-oil': ['canola-oil', 'sunflower-oil', 'avocado-oil'],
   lime: ['lemon'],
   lemon: ['lime'],
   'air-fried-fries': ['potatoes-white'],
+};
+
+/**
+ * Substitutions that only make sense in one culinary role: butter used as frying fat can be replaced by a
+ * neutral oil (not butter in a cake or a custard); one finishing herb can replace another.
+ */
+const ROLE_SUBSTITUTES: Record<string, { role: IngredientRole; subs: string[] }> = {
+  butter: { role: 'fat', subs: ['canola-oil', 'olive-oil', 'sunflower-oil'] },
+  parsley: { role: 'garnish', subs: ['cilantro'] },
+  cilantro: { role: 'garnish', subs: ['parsley'] },
 };
 
 const STATUS_RANK: Record<string, number> = { eat: 0, limit: 1, unlisted: 2, avoid: 3 };
@@ -58,14 +74,60 @@ const allowed = (need: string, have: string) => rank(have) <= rank(need);
 
 export type MatchKind = 'exact' | 'variant' | 'substitute';
 
-/** How (and with which kitchen ingredient) a recipe ingredient is covered, or null when it is not. */
-export function coverFor(recipeIngredient: string, kitchen: ReadonlySet<string>): { kind: MatchKind; via: string } | null {
+/** The recipe and the ingredient's role in it, for context-sensitive matching. */
+export interface MatchContext {
+  recipeId: string;
+}
+
+/**
+ * How (and with which kitchen ingredient) a recipe ingredient is covered, or null when it is not.
+ * With a recipe context, the recipe's own constraints apply (sushi needs sushi rice, not basmati) and
+ * role-specific substitutions are considered (oil for butter only where butter is the cooking fat).
+ */
+export function coverFor(recipeIngredient: string, kitchen: ReadonlySet<string>, ctx?: MatchContext): { kind: MatchKind; via: string } | null {
   const need = kitchenId(recipeIngredient);
+  const accepts = ctx ? RECIPE_ACCEPTS[ctx.recipeId]?.[need] : undefined;
+  if (accepts) {
+    for (const a of accepts) if (kitchen.has(a) && allowed(need, a)) return { kind: a === need ? 'exact' : 'variant', via: a };
+    return null;
+  }
   if (kitchen.has(need)) return { kind: 'exact', via: need };
   const group = VARIANT_GROUPS.find((g) => g.includes(need));
   for (const v of group ?? []) if (v !== need && kitchen.has(v) && allowed(need, v)) return { kind: 'variant', via: v };
   for (const s of SUBSTITUTES[need] ?? []) if (kitchen.has(s) && allowed(need, s)) return { kind: 'substitute', via: s };
+  const rs = ROLE_SUBSTITUTES[need];
+  if (rs && ctx && roleOf(ctx.recipeId, need) === rs.role) for (const s of rs.subs) if (kitchen.has(s) && allowed(need, s)) return { kind: 'substitute', via: s };
   return null;
+}
+
+/**
+ * Pairs that look alike but are never interchangeable, shown to the user when the kitchen has the first and
+ * a recipe needs the second ("Regular milk is not a substitute for lactose-free milk").
+ */
+const NOT_SUBSTITUTES: [have: string, need: string][] = [
+  ['milk-regular', 'lactose-free-milk'],
+  ['yogurt-regular', 'lactose-free-yogurt'],
+  ['garlic-infused-oil', 'garlic'],
+  ['garlic', 'garlic-infused-oil'],
+  ['rice-flour', 'rice-white'],
+  ['rice-noodles', 'rice-white'],
+  ['plain-rice-cakes', 'rice-white'],
+  ['wheat-flour', 'rice-flour'],
+  ['onions-yellow', 'green-onion-tops'],
+  ['onions-red', 'green-onion-tops'],
+  ['breaded-chicken', 'chicken-breast'],
+  ['chicken-marinated', 'chicken-breast'],
+  ['chicken-nuggets', 'chicken-breast'],
+  ['chicken-marinated', 'chicken-thighs'],
+  ['apple-pear-juice', 'apples-gala'],
+  ['orange-juice-small', 'oranges'],
+  ['seasoning-mixes-garlic-onion', 'salt'],
+];
+
+/** Kitchen ingredients that look like a stand-in for `need` but are not one. */
+export function notSubstitutesFor(need: string, kitchen: ReadonlySet<string>): string[] {
+  const n = kitchenId(need);
+  return NOT_SUBSTITUTES.filter(([h, x]) => x === n && kitchen.has(h)).map(([h]) => h);
 }
 
 /** Every kitchen id that could cover a recipe ingredient (itself, variants, substitutes). */
@@ -163,6 +225,49 @@ const GENERIC: Record<string, string | string[]> = {
   iogurte: ['lactose-free-yogurt', 'yogurt-regular'],
   water: 'still-water',
   agua: 'still-water',
+  'tap water': 'still-water',
+  'agua da torneira': 'still-water',
+  // Salt in any plain form is salt; seasoned salts (garlic salt, onion salt) are not listed here and stay separate.
+  'sea salt': 'salt',
+  'table salt': 'salt',
+  'coarse salt': 'salt',
+  'kosher salt': 'salt',
+  'sal grosso': 'salt',
+  'sal marinho': 'salt',
+  'sal refinado': 'salt',
+  'sal de cozinha': 'salt',
+  // Tenderloins are part of the breast.
+  'chicken tenderloin': 'chicken-breast',
+  'chicken tender': 'chicken-breast',
+  'chicken fillet': 'chicken-breast',
+  'file de frango': 'chicken-breast',
+  sassami: 'chicken-breast',
+  'chicken drumstick': 'chicken-drumsticks',
+  // Rice by its variety name alone.
+  basmati: 'rice-basmati',
+  'arroz basmati': 'rice-basmati',
+  jasmine: 'jasmine-rice',
+  'arroz jasmim': 'jasmine-rice',
+  // Different foods that are often typed in short: each keeps its own identity.
+  'marinated chicken': 'chicken-marinated',
+  'frango marinado': 'chicken-marinated',
+  'green onion': 'green-onion-tops',
+  'green onions': 'green-onion-tops',
+  'green onion tops': 'green-onion-tops',
+  'spring onion greens': 'green-onion-tops',
+  cebolinha: 'green-onion-tops',
+  'rice vinegar': 'vinegar-plain',
+  'vinagre de arroz': 'vinegar-plain',
+  // Dried herbs are how these recipes use them; the herb is the same food.
+  'dried oregano': 'oregano',
+  'oregano seco': 'oregano',
+  'unsweetened almond milk': 'almond-milk',
+  'leite de amendoas sem acucar': 'almond-milk',
+  // A seasoned salt is a blend (usually garlic and onion), never plain salt.
+  'sal temperado': 'seasoning-mixes-garlic-onion',
+  'seasoned salt': 'seasoning-mixes-garlic-onion',
+  'garlic salt': 'seasoning-mixes-garlic-onion',
+  'onion salt': 'seasoning-mixes-garlic-onion',
   egg: 'eggs',
   ovo: 'eggs',
   tomato: 'tomatoes',
@@ -202,14 +307,65 @@ function known(id: string): boolean {
   return FOOD_BY_ID.has(id) || PANTRY.some((p) => p.id === id);
 }
 
+/** `prep`: preparation words that were set aside to recognise the food ("grilled", "cozido"). */
 export type Recognised =
-  | { input: string; kind: 'recognised'; id: string; alternatives?: string[] }
-  | { input: string; kind: 'ambiguous'; options: string[] }
+  | { input: string; kind: 'recognised'; id: string; alternatives?: string[]; prep?: string }
+  | { input: string; kind: 'ambiguous'; options: string[]; prep?: string }
   | { input: string; kind: 'unknown'; suggestions: string[] };
+
+/**
+ * Preparation and cutting words (English and Portuguese, accents removed) that describe how a food is
+ * prepared, not what it is: "grilled chicken" is chicken, "arroz cozido" is rice, "diced carrots" are carrots.
+ * Words that change what a food is, how it was processed or how it is classified — lactose-free, gluten-free,
+ * garlic-infused, fermented, pickled, dried, smoked, canned, sweetened, breaded, marinated, fried, concentrated —
+ * are deliberately absent, so they are never set aside.
+ */
+const PREP_PHRASES = [
+  'pan fried', 'stir fried', 'no vapor', 'a vapor', 'ao vapor', 'em cubos', 'em rodelas', 'em tiras', 'em fatias', 'sem pele', 'sem osso',
+  'grilled', 'roasted', 'roast', 'boiled', 'steamed', 'sauteed', 'baked', 'cooked', 'uncooked', 'raw', 'chopped', 'sliced', 'diced', 'cubed',
+  'grated', 'shredded', 'minced', 'crushed', 'peeled', 'fresh', 'ground', 'julienned', 'mashed', 'halved', 'trimmed', 'rinsed', 'skinless',
+  'boneless', 'leftover', 'plain',
+  'grelhado', 'grelhada', 'grelhados', 'grelhadas', 'assado', 'assada', 'assados', 'assadas', 'cozido', 'cozida', 'cozidos', 'cozidas',
+  'refogado', 'refogada', 'cru', 'crua', 'crus', 'cruas', 'picado', 'picada', 'picados', 'picadas', 'fatiado', 'fatiada', 'fatiados',
+  'fatiadas', 'ralado', 'ralada', 'ralados', 'raladas', 'moido', 'moida', 'amassado', 'amassada', 'descascado', 'descascada', 'descascados',
+  'descascadas', 'fresco', 'fresca', 'frescos', 'frescas', 'desfiado', 'desfiada', 'triturado', 'triturada', 'cozinhado', 'cozinhada',
+];
+/** Mincing or grinding meat makes a different product (ground chicken is not chicken breast). */
+const MEAT_PROCESS = new Set(['ground', 'minced', 'moido', 'moida', 'triturado', 'triturada']);
+const MEATS = new Set(['chicken-breast', 'chicken-thighs', 'chicken-legs', 'chicken-drumsticks', 'chicken-whole', 'beef-lean', 'pork-plain', 'fish-plain', 'salmon', 'shrimp']);
+
+function stripPrep(n: string): { rest: string; removed: string[] } {
+  let rest = ` ${n} `;
+  const removed: string[] = [];
+  for (const p of PREP_PHRASES) {
+    if (rest.includes(` ${p} `)) {
+      rest = rest.split(` ${p} `).join(' ');
+      removed.push(p);
+    }
+  }
+  // "peito de frango grelhado" → "peito de frango"; drop a dangling "de"/"e".
+  rest = rest.replace(/\s+/g, ' ').trim().replace(/^(de|e|and)\s+|\s+(de|e|and)$/g, '');
+  return { rest, removed };
+}
 
 /** Recognises one typed ingredient. Never returns nothing: unknown words come back with suggestions. */
 export function recognise(input: string): Recognised {
   const text = input.trim();
+  const exact = recogniseExact(text);
+  if (exact) return exact;
+  // Set aside preparation words, then try again ("grilled chicken", "cenoura ralada", "ground black pepper").
+  const { rest, removed } = stripPrep(keyOf(text));
+  if (removed.length && rest) {
+    const r = recogniseExact(rest);
+    const ids = r ? (r.kind === 'recognised' ? [r.id] : r.options) : [];
+    const meatProcessed = removed.some((w) => MEAT_PROCESS.has(w)) && ids.some((id) => MEATS.has(id));
+    if (r && !meatProcessed) return { ...r, input: text, prep: removed.join(', ') };
+  }
+  const n = keyOf(text);
+  return { input: text, kind: 'unknown', suggestions: n ? searchIngredients(text, 4).map((r) => r.id) : [] };
+}
+
+function recogniseExact(text: string): Exclude<Recognised, { kind: 'unknown' }> | null {
   const n = keyOf(text);
   const fs = forms(n);
   for (const f of fs) {
@@ -230,7 +386,7 @@ export function recognise(input: string): Recognised {
       if (ids.length > 1) return { input: text, kind: 'ambiguous', options: sortByUse(ids).slice(0, 6) };
     }
   }
-  return { input: text, kind: 'unknown', suggestions: n ? searchIngredients(text, 4).map((r) => r.id) : [] };
+  return null;
 }
 
 /** Splits pasted or typed text into separate ingredients: commas, semicolons, line breaks, bullets. */

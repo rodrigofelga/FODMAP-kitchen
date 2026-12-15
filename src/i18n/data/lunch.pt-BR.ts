@@ -14,7 +14,7 @@ export const LUNCH_PT: Record<string, RecipeText> = {
       'Monte o prato com arroz, frango, cenoura e espinafre e finalize com um fio de azeite.',
     ],
     substitutions: ['Use sobrecoxa (COMER) para uma carne mais suculenta.', 'Troque a cenoura por abobrinha em porção moderada (LIMITAR).'],
-    alt: 'Marmita de frango com arroz sobre uma mesa de trabalho',
+    alt: 'Peito de frango grelhado fatiado com arroz temperado e salsinha em um prato escuro',
   },
   'galinhada-acafrao': {
     title: 'Galinhada',

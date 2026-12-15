@@ -145,7 +145,9 @@ test('What Can I Cook?: the iPhone example, bulk entry, review, results, planner
   // Everything recognised is in the kitchen at once and the recipes are already showing.
   const chips = page.getByRole('list', { name: /My kitchen \(5\)/ });
   for (const n of ['Chicken breast', 'Salt', 'Lime', 'Paprika', 'Rice (white)']) await expect(chips.getByRole('button', { name: `Remove ${n}`, exact: true })).toBeVisible();
-  await expect(page.getByText('0 ready to cook · 2 almost ready')).toBeVisible();
+  await expect(page.getByText('0 ready to cook · 3 ready with adaptations · 4 almost ready', { exact: false })).toBeVisible();
+  // The confirmation names exactly what is in the kitchen.
+  await expect(page.getByText('Added to your kitchen: Chicken breast, Salt, Lime, Paprika, Rice (white).')).toBeVisible();
   await expect(page.getByText('“Chicken” added as Chicken breast.', { exact: false })).toBeVisible();
   // Changing the defaulted cut swaps it, then back.
   await page.getByRole('button', { name: 'Change' }).click();
@@ -160,17 +162,39 @@ test('What Can I Cook?: the iPhone example, bulk entry, review, results, planner
   await review.getByRole('button', { name: 'Remove xyzzy' }).click();
   await expect(review).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^See \d+ recipes$/ })).toBeVisible();
-  await expect(page.getByText('0 ready to cook · 2 almost ready')).toBeVisible();
-  await expect(page.getByText('No recipe has everything yet. The closest ones are below.')).toBeVisible();
-  const plate = page.locator('.kcard', { has: page.getByRole('link', { name: 'White rice, grilled chicken, carrots and spinach' }) });
-  await expect(plate.getByText('Missing: Carrots, Spinach')).toBeVisible();
-  await expect(plate.getByText('Using Lime for Lemon')).toBeVisible();
-  await plate.getByRole('button', { name: 'Add 2 missing to grocery list' }).click();
-  await expect(plate.getByText('2 added to the grocery list.')).toBeVisible();
-  await plate.getByRole('button', { name: 'Add 2 missing to grocery list' }).click();
-  await expect(plate.getByText('0 added to the grocery list, 2 already there.')).toBeVisible();
+  await expect(page.getByText('No recipe has every ingredient as written, but the adapted versions below can be cooked now.')).toBeVisible();
+  const adaptedGroup = page.getByRole('region', { name: /Ready with adaptations \(3\)/ });
+  const plate = adaptedGroup.locator('.kcard', { has: page.getByRole('link', { name: 'White rice, grilled chicken, carrots and spinach' }) });
+  await expect(plate.getByText('Adapted', { exact: true })).toBeVisible();
+  await expect(plate.getByText('8 of 8 essential ingredients', { exact: false })).toBeVisible();
+  await expect(plate.getByText('Using lime instead of lemon.')).toBeVisible();
+  await expect(plate.getByText('Left out: carrots, spinach.')).toBeVisible();
+  await expect(plate.getByRole('button', { name: /missing to grocery list/ })).toHaveCount(0);
   await plate.getByRole('button', { name: 'Add to meal planner' }).click();
   await expect(plate.getByText('Added to Monday lunch.')).toBeVisible();
+  // Almost ready: the missing essentials go to the grocery list, once.
+  const steak = page.locator('.kcard', { has: page.getByRole('link', { name: 'Lean grilled steak with rice and tomato salad' }) });
+  await expect(steak.getByText('Missing: Beef (plain, lean)')).toBeVisible();
+  await steak.getByRole('button', { name: 'Add 1 missing to grocery list' }).click();
+  await expect(steak.getByText('1 added to the grocery list.')).toBeVisible();
+  await steak.getByRole('button', { name: 'Add 1 missing to grocery list' }).click();
+  await expect(steak.getByText('0 added to the grocery list, 1 already there.')).toBeVisible();
+
+  // Removing an ingredient updates the confirmation, count and results at once, and can be undone.
+  await chips.getByRole('button', { name: 'Remove Rice (white)' }).click();
+  await expect(page.getByRole('list', { name: /My kitchen \(4\)/ })).toBeVisible();
+  await expect(page.getByText('Added to your kitchen: Chicken breast, Salt, Lime, Paprika.')).toBeVisible();
+  await expect(page.getByText('Removed: Rice (white).')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByRole('list', { name: /My kitchen \(5\)/ })).toBeVisible();
+  await expect(page.getByText('Added to your kitchen: Chicken breast, Salt, Lime, Paprika, Rice (white).')).toBeVisible();
+
+  // The adapted recipe page shows the changes and the adjusted method, and links to the original.
+  await plate.getByRole('link', { name: 'View adapted recipe' }).click();
+  await expect(page.getByText('Adapted recipe', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText('(use lime instead of lemon)', { exact: false })).toBeVisible();
+  await expect(page.getByText('Meanwhile steam or boil the carrots', { exact: false })).toHaveCount(0);
+  await page.goBack();
 
   // Rice search: one vinegar, rice varieties first.
   await input.fill('Rice');
@@ -195,7 +219,8 @@ test('What Can I Cook?: the iPhone example, bulk entry, review, results, planner
   await context.setOffline(false);
   await page.goto('/planner');
   await expect(page.getByText('1 of 28 meals planned', { exact: false })).toBeVisible();
-  await expect(page.getByRole('combobox', { name: 'Monday Lunch' })).toHaveValue('prato-feito-frango-grelhado');
+  await expect(page.getByRole('combobox', { name: 'Monday Lunch' })).toHaveValue('prato-feito-frango-grelhado~a~carrots.spinach~lemon_lime');
+  await expect(page.getByRole('combobox', { name: 'Monday Lunch' })).toContainText('adapted recipe');
 
   // Clear all asks first.
   await page.goto('/matcher');
@@ -343,7 +368,9 @@ test('Portuguese food guide, recipe page, planner and matcher', async ({ page })
   await expect(page.getByRole('heading', { name: 'O Que Posso Cozinhar?', level: 1 })).toBeVisible();
   await page.getByRole('textbox', { name: 'Ingredientes que você tem' }).fill('Frango, sal, limão, páprica, arroz');
   await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
-  await expect(page.getByRole('heading', { name: /Quase lá \(2\)/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Prontas com adaptações \(3\)/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Quase lá \(4\)/ })).toBeVisible();
+  await expect(page.getByText('Adicionado à sua cozinha: Peito de frango', { exact: false })).toBeVisible();
   await expect(page.getByText('“Frango” adicionado como Peito de frango.', { exact: false })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Ver \d+ receitas$/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Arroz branco com frango grelhado e legumes' })).toBeVisible();
@@ -458,4 +485,34 @@ test('Settings shows the version and checks for updates without changing saved d
   await expect(page.getByText('You have the latest version.')).toBeVisible();
   await page.reload();
   await expect(page.locator('#profile-name')).toHaveValue('Update test');
+});
+
+test('photo labels stay on one line at iPhone width, in both languages (v1.1.5)', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const path of ['/recipes', '/matcher']) {
+    await page.goto(path);
+    if (path === '/matcher') {
+      await page.getByRole('textbox', { name: 'Ingredients you have' }).fill('Chicken, salt, lime, paprika, rice');
+      await page.getByRole('button', { name: 'Add', exact: true }).click();
+      await expect(page.locator('.kcard').first()).toBeVisible();
+    }
+    const tags = page.locator('.rimg .photo-tag');
+    await expect(tags.first()).toBeVisible();
+    const bad = await tags.evaluateAll((els) =>
+      els
+        .filter((e) => (e as HTMLElement).offsetParent)
+        .filter((e) => {
+          const el = e as HTMLElement;
+          const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.3;
+          const host = el.parentElement!.getBoundingClientRect();
+          const r = el.getBoundingClientRect();
+          return el.clientHeight > lh * 1.6 || r.right > host.right + 1 || r.left < host.left - 1;
+        })
+        .map((e) => e.textContent),
+    );
+    expect(bad, path).toEqual([]);
+  }
+  // The replaced photo of the chicken-and-rice plate.
+  await page.goto('/recipes/prato-feito-frango-grelhado');
+  await expect(page.locator('img[src*="prato-feito-frango-grelhado"]').first()).toHaveAttribute('alt', /grilled chicken breast with seasoned rice/);
 });

@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { RECIPES, RECIPE_BY_ID } from '../data/recipes';
+import { getRecipe } from '../lib/adapt';
 import { MEALS, type Meal, type Recipe } from '../data/types';
 import { evaluateRecipe } from '../lib/analysis';
 import { progress } from '../lib/listModel';
@@ -35,7 +36,7 @@ export function HomePage() {
     const d = new Date();
     const rand = mulberry32(d.getFullYear() * 1000 + d.getMonth() * 40 + d.getDate());
     return MEALS.map((meal): { meal: Meal; recipe: Recipe | undefined; planned: boolean } => {
-      const planned = day?.[meal] ? RECIPE_BY_ID.get(day[meal]!) : undefined;
+      const planned = day?.[meal] ? getRecipe(day[meal]!) : undefined;
       if (planned) return { meal, recipe: planned, planned: true };
       const pool = eligible.filter((r) => r.meal === meal);
       return { meal, recipe: pool.length ? pool[Math.floor(rand() * pool.length)] : undefined, planned: false };
@@ -61,7 +62,7 @@ export function HomePage() {
     const checks = plan.days
       .flatMap((d) => MEALS.map((m) => d[m]))
       .filter((id): id is string => !!id)
-      .filter((id) => evaluateRecipe(RECIPE_BY_ID.get(id)!, prefs).verdict === 'check').length;
+      .filter((id) => { const r = getRecipe(id); return !!r && evaluateRecipe(r, prefs).verdict === 'check'; }).length;
     // The grocery list itself (shared or not) is what counts once it exists.
     const shared = plan.sharedListId ? profile.sharedLists.find((r) => r.listId === plan.sharedListId) : undefined;
     const doc = shared ? effectiveDoc(shared) : plan.grocery;

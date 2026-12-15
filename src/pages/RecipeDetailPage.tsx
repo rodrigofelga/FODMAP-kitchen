@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { RECIPE_BY_ID } from '../data/recipes';
+import { baseId, getRecipe } from '../lib/adapt';
 import { analyzeRecipe, dietLabels, evaluateRecipe } from '../lib/analysis';
 import { formatAmount } from '../lib/ingredients';
 import { imageFor } from '../lib/images';
@@ -8,11 +8,11 @@ import { useStore } from '../lib/store';
 import { FavButton, RecipeImage, StatusBadge, VerdictBadge } from '../components/RecipeBits';
 import { NotFoundPage } from './NotFoundPage';
 import { useI18n } from '../i18n/context';
-import { ingredientNote, recipeDescription, recipeSteps, recipeSubstitutions, recipeTips, recipeTitle } from '../i18n/content';
+import { adaptationNotes, ingredientNote, recipeDescription, recipeSteps, recipeSubstitutions, recipeTips, recipeTitle } from '../i18n/content';
 
 export function RecipeDetailPage() {
   const { id } = useParams();
-  const recipe = id ? RECIPE_BY_ID.get(id) : undefined;
+  const recipe = id ? getRecipe(id) : undefined;
   const { profile } = useStore();
   const { m } = useI18n();
   const d = m.detail;
@@ -22,7 +22,8 @@ export function RecipeDetailPage() {
   const analysis = analyzeRecipe(recipe);
   const ev = evaluateRecipe(recipe, profile.prefs);
   const factor = servings / recipe.servings;
-  const img = imageFor(recipe.id);
+  const img = imageFor(baseId(recipe));
+  const changes = adaptationNotes(recipe);
   const diets = dietLabels(recipe);
   const excluded = new Set(profile.prefs.excluded);
   const title = recipeTitle(recipe);
@@ -37,7 +38,7 @@ export function RecipeDetailPage() {
         <div>
           <div className="detail-hero" style={{ position: 'relative' }}>
             <RecipeImage recipe={recipe} sizes="(min-width: 900px) 520px, 100vw" eager />
-            <FavButton id={recipe.id} title={title} />
+            <FavButton id={baseId(recipe)} title={title} />
           </div>
           {img.match !== 'placeholder' && img.source === 'Owner-supplied' ? (
             <p className="small muted" style={{ marginTop: 6 }}>
@@ -68,6 +69,21 @@ export function RecipeDetailPage() {
             {recipe.brazilian ? d.brazilianStyle : ''}
           </span>
           <h1>{title}</h1>
+          {recipe.adaptation && (
+            <div className="notice info" role="note" style={{ display: 'grid', gap: 6 }}>
+              <span>
+                <span className="badge adapted">{m.adapt.badge}</span> {m.adapt.banner}
+              </span>
+              <strong>{m.adapt.changes}</strong>
+              <ul style={{ margin: 0, paddingLeft: '1.2em' }}>
+                {changes.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+                <li>{m.adapt.reassessed}</li>
+              </ul>
+              <Link to={`/recipes/${recipe.adaptation.from}`}>{m.adapt.original}</Link>
+            </div>
+          )}
           <p>{recipeDescription(recipe)}</p>
           <div className="row">
             <VerdictBadge verdict={ev.verdict} />

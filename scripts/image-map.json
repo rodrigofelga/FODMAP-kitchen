@@ -100,9 +100,16 @@
     "alt": "Bowl of yogurt with fresh strawberries"
   },
   "prato-feito-frango-grelhado": {
-    "slug": "delicious-chicken-and-rice-meal-prep",
+    "slug": "delicious-grilled-chicken-with-yellow-rice",
     "match": "representative",
-    "alt": "Meal-prep container of chicken and rice on a work desk"
+    "alt": "Sliced grilled chicken breast with seasoned rice and parsley on a dark plate",
+    "crop": {
+      "left": 0,
+      "top": 0.26,
+      "width": 0.664,
+      "height": 0.498
+    },
+    "replaced": "v1.1.5: the previous photo (delicious-chicken-and-rice-meal-prep) showed a laptop, phone and desk instead of the dish."
   },
   "galinhada-acafrao": {
     "file": "assets/owner-photos/galinhada-acafrao.png",

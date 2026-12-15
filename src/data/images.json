@@ -245,18 +245,18 @@
   },
   "prato-feito-frango-grelhado": {
     "match": "representative",
-    "alt": "Meal-prep container of chicken and rice on a work desk",
+    "alt": "Sliced grilled chicken breast with seasoned rice and parsley on a dark plate",
     "src480": "/images/recipes/prato-feito-frango-grelhado-480.webp",
     "src960": "/images/recipes/prato-feito-frango-grelhado-960.webp",
     "source": "Foodiesfeed",
-    "photoPage": "https://www.foodiesfeed.com/free-food-photo/delicious-chicken-and-rice-meal-prep",
-    "assetUrl": "https://pub-aaa82e9851064d22b954c3ebbafc9ae6.r2.dev/generated/webp/delicious-chicken-and-rice-meal-prep-Pl4_4YiBhnPmc80_2XtkP.webp",
-    "title": "Delicious Chicken and Rice Meal Prep",
+    "photoPage": "https://www.foodiesfeed.com/free-food-photo/delicious-grilled-chicken-with-yellow-rice",
+    "assetUrl": "https://pub-aaa82e9851064d22b954c3ebbafc9ae6.r2.dev/generated/webp/delicious-grilled-chicken-with-yellow-rice-yUPRRgLvn21JRwM7Npu3m.webp",
+    "title": "Delicious Grilled Chicken with Yellow Rice",
     "author": "AI-Generated Food Photography",
     "aiGenerated": true,
     "license": "Foodiesfeed License (CC0-equivalent, no attribution required)",
     "licenseUrl": "https://www.foodiesfeed.com/license",
-    "retrieved": "2026-11-21"
+    "retrieved": "2026-12-15"
   },
   "galinhada-acafrao": {
     "match": "exact",

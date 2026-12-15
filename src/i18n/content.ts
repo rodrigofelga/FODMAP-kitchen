@@ -52,9 +52,12 @@ export function dayName(i: number, l: Lang = getLang()): string {
   return messages(l).days[i] ?? '';
 }
 
+/** Adapted recipes use the text of the recipe they come from. */
 function ptText(r: Recipe, l: Lang): RecipeText | undefined {
-  return isPt(l) ? RECIPE_TEXT_PT[r.id] : undefined;
+  return isPt(l) ? RECIPE_TEXT_PT[r.adaptation?.from ?? r.id] : undefined;
 }
+
+const listOf = (ids: string[], l: Lang) => ids.map((id) => ingredientName(id, l).toLowerCase()).join(', ');
 
 /** Display title. */
 export function recipeTitle(r: Recipe, l: Lang = getLang()): string {
@@ -65,8 +68,42 @@ export function recipeDescription(r: Recipe, l: Lang = getLang()): string {
   return ptText(r, l)?.description ?? r.description;
 }
 
+/**
+ * Method steps. For an adapted recipe: steps that only prepared a left-out side dish are removed, and every
+ * step that mentions a left-out or replaced ingredient says what to do instead.
+ */
 export function recipeSteps(r: Recipe, l: Lang = getLang()): string[] {
-  return ptText(r, l)?.steps ?? r.steps;
+  const steps = ptText(r, l)?.steps ?? r.steps;
+  const a = r.adaptation;
+  if (!a) return steps;
+  const t = messages(l).adapt;
+  return steps.flatMap((s, i) => {
+    const plan = a.steps[i];
+    if (!plan) return [s];
+    if (plan.drop) return [];
+    const notes = [
+      ...plan.subs.map(([need, have]) => t.useInstead(ingredientName(have, l).toLowerCase(), ingredientName(need, l).toLowerCase())),
+      ...(plan.omit.length ? [t.leaveOut(listOf(plan.omit, l))] : []),
+    ];
+    return [notes.length ? `${s} (${notes.join('; ')})` : s];
+  });
+}
+
+/** Summary of how an adapted recipe differs from the original, including cooking adjustments. */
+export function adaptationNotes(r: Recipe, l: Lang = getLang()): string[] {
+  const a = r.adaptation;
+  if (!a) return [];
+  const t = messages(l).adapt;
+  const chicken = /^chicken-(breast|thighs|legs|drumsticks)$/;
+  const dropped = a.steps.filter((s) => s.drop).length;
+  return [
+    ...a.subs.map(([need, have]) => t.using(ingredientName(have, l).toLowerCase(), ingredientName(need, l).toLowerCase())),
+    ...(a.omit.length ? [t.leftOut(listOf(a.omit, l))] : []),
+    ...(dropped ? [t.droppedSteps(dropped)] : []),
+    ...(a.subs.some(([n, h]) => chicken.test(n) && chicken.test(h)) ? [t.chickenCut] : []),
+    ...(a.subs.some(([n]) => n === 'butter') ? [t.fatSwap] : []),
+    ...(dropped || a.omit.length ? [t.times] : []),
+  ];
 }
 
 export function recipeSubstitutions(r: Recipe, l: Lang = getLang()): string[] {
@@ -80,7 +117,7 @@ export function recipeTips(r: Recipe, l: Lang = getLang()): string[] | undefined
 
 export function ingredientNote(r: Recipe, ing: RecipeIngredient, l: Lang = getLang()): string | undefined {
   if (!ing.note) return undefined;
-  return ptText(r, l)?.notes?.[ing.id] ?? ing.note;
+  return ptText(r, l)?.notes?.[ing.replaces ?? ing.id] ?? ing.note;
 }
 
 /** Photo alt text; `english` is the alt stored with the image metadata. */

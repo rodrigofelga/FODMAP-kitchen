@@ -32,6 +32,20 @@ export interface RecipeIngredient {
   note?: string;
   /** Recipe still works without it; the matcher treats it as non-essential. */
   optional?: boolean;
+  /** Adapted recipes only: the original recipe's ingredient this one stands in for. */
+  replaces?: string;
+}
+
+/** How an adapted recipe differs from its original (see src/lib/adapt.ts). */
+export interface Adaptation {
+  /** Original recipe id. */
+  from: string;
+  /** Ingredients left out (sides, garnishes, herbs only). */
+  omit: string[];
+  /** Approved substitutions: [ingredient the recipe asks for, ingredient used instead]. */
+  subs: [string, string][];
+  /** One entry per original step: dropped (it only prepared a left-out side), or the changes it mentions. */
+  steps: { drop: boolean; omit: string[]; subs: [string, string][] }[];
 }
 
 export interface Recipe {
@@ -49,6 +63,8 @@ export interface Recipe {
   steps: string[];
   substitutions: string[];
   tips?: string[];
+  /** Present only on adapted versions built by What Can I Cook?; the original recipe is never changed. */
+  adaptation?: Adaptation;
 }
 
 export function ing(id: string, qty: number, unit: Unit, note?: string, optional?: boolean): RecipeIngredient {

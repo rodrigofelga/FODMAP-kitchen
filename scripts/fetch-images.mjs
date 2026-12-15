@@ -11,7 +11,11 @@
  * appear on Foodiesfeed pages (affiliate stock ads) are never used: only the photo's
  * own asset on the Foodiesfeed storage host is downloaded.
  *
- * Usage: node scripts/fetch-images.mjs [--sheet <out.jpg>]
+ * Optional per-photo `crop` ({ left, top, width, height } as fractions of the original) keeps only the
+ * part of a photo that shows the dish (used to leave out a side sauce that is not in the recipe).
+ *
+ * Usage: node scripts/fetch-images.mjs [--sheet <out.jpg>] [--only <recipe-id>]
+ *   --only updates one recipe's photo and leaves every other file and manifest entry untouched.
  */
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -82,9 +86,13 @@ async function main() {
   await mkdir(cacheDir, { recursive: true });
   await mkdir(outDir, { recursive: true });
   const map = JSON.parse(await readFile(join(root, 'scripts', 'image-map.json'), 'utf8'));
-  const manifest = {};
+  const onlyIdx = process.argv.indexOf('--only');
+  const only = onlyIdx > -1 ? process.argv[onlyIdx + 1] : null;
+  if (only && !map[only]) throw new Error(`--only: ${only} is not in image-map.json`);
+  const manifest = only ? JSON.parse(await readFile(join(root, 'src', 'data', 'images.json'), 'utf8')) : {};
   const tiles = [];
   for (const [recipeId, entry] of Object.entries(map)) {
+    if (only && recipeId !== only) continue;
     if (entry.file) {
       // Photo supplied by the app owner (stored in assets/owner-photos/).
       const src = join(root, entry.file);
@@ -111,8 +119,15 @@ async function main() {
       continue;
     }
     const { meta, imgPath, fetched } = await getPhoto(entry.slug);
+    let source = sharp(imgPath);
+    if (entry.crop) {
+      const { width, height } = await sharp(imgPath).metadata();
+      const c = entry.crop;
+      source = sharp(await sharp(imgPath).extract({ left: Math.round(c.left * width), top: Math.round(c.top * height), width: Math.round(c.width * width), height: Math.round(c.height * height) }).toBuffer());
+    }
     for (const w of [480, 960]) {
-      await sharp(imgPath)
+      await source
+        .clone()
         .resize(w, Math.round((w * 3) / 4), { fit: 'cover', position: sharp.strategy.attention })
         .webp({ quality: w === 480 ? 70 : 74, effort: 5 })
         .toFile(join(outDir, `${recipeId}-${w}.webp`));

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { RECIPES, RECIPE_BY_ID } from '../data/recipes';
+import { RECIPES } from '../data/recipes';
+import { getRecipe } from '../lib/adapt';
 import { MEALS, type Meal } from '../data/types';
 import { evaluateRecipe } from '../lib/analysis';
 import { DAY_NAMES, emptyDay, generateWeek, newPlan, planRecipeCount, type MealPlan } from '../lib/planner';
@@ -129,7 +130,7 @@ export function PlannerPage() {
                 <h3 id={`day-${di}`}>{msg.days[di]}</h3>
                 {MEALS.map((m) => {
                   const rid = day[m];
-                  const r = rid ? RECIPE_BY_ID.get(rid) : undefined;
+                  const r = rid ? getRecipe(rid) : undefined;
                   const ev = r ? evaluateRecipe(r, prefs) : null;
                   return (
                     <div key={m} className="slot">
@@ -147,6 +148,11 @@ export function PlannerPage() {
                           }}
                         >
                           <option value="">{t.notPlanned}</option>
+                          {r?.adaptation && (
+                            <option value={r.id}>
+                              {recipeTitle(r)} — {msg.adapt.badge.toLowerCase()}
+                            </option>
+                          )}
                           {options[m].map((o) => (
                             <option key={o.id} value={o.id} disabled={o.excluded && o.id !== rid}>
                               {o.title}

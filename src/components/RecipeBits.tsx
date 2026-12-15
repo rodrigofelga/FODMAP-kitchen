@@ -3,6 +3,7 @@ import type { Recipe } from '../data/types';
 import type { Verdict } from '../lib/analysis';
 import type { IngredientStatus } from '../lib/ingredients';
 import { imageFor } from '../lib/images';
+import { baseId } from '../lib/adapt';
 import { useStore } from '../lib/store';
 import { useI18n } from '../i18n/context';
 import { photoAlt, recipeTitle } from '../i18n/content';
@@ -18,9 +19,10 @@ export function VerdictBadge({ verdict }: { verdict: Verdict }) {
   return <span className={`badge ${verdict}`}>{m.verdict[verdict]}</span>;
 }
 
-export function RecipeImage({ recipe, sizes, eager }: { recipe: Recipe; sizes: string; eager?: boolean }) {
+/** `compact`: small thumbnails get a short photo label that fits on one line. */
+export function RecipeImage({ recipe, sizes, eager, compact }: { recipe: Recipe; sizes: string; eager?: boolean; compact?: boolean }) {
   const { m } = useI18n();
-  const img = imageFor(recipe.id);
+  const img = imageFor(baseId(recipe));
   if (img.match === 'placeholder') {
     return (
       <div className="rimg">
@@ -43,7 +45,11 @@ export function RecipeImage({ recipe, sizes, eager }: { recipe: Recipe; sizes: s
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />
-      {img.match === 'representative' && <span className="photo-tag">{m.recipe.representativeTag}</span>}
+      {img.match === 'representative' && (
+        <span className={compact ? 'photo-tag compact' : 'photo-tag'} title={m.recipe.representativeTag}>
+          {compact ? m.recipe.representativeShort : m.recipe.representativeTag}
+        </span>
+      )}
     </div>
   );
 }

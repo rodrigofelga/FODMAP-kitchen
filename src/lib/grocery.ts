@@ -1,6 +1,6 @@
 import { FOOD_BY_ID, FOODS, type FoodCategory } from '../data/foods';
 import { PANTRY, PANTRY_BY_ID } from '../data/pantry';
-import { RECIPE_BY_ID } from '../data/recipes';
+import { getRecipe } from './adapt';
 import { MEALS } from '../data/types';
 import { formatNumber, getLang } from '../i18n/core';
 import { FOOD_NAMES_PT, PANTRY_PT } from '../i18n/data/foods.pt-BR';
@@ -198,7 +198,7 @@ export function generateList(plan: MealPlan, people: number, now = Date.now()): 
   for (const day of plan.days) {
     for (const meal of MEALS) {
       const rid = day[meal];
-      const r = rid ? RECIPE_BY_ID.get(rid) : undefined;
+      const r = rid ? getRecipe(rid) : undefined;
       if (!r) continue;
       const factor = p / r.servings;
       for (const ing of r.ingredients) {
