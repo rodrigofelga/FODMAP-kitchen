@@ -18,14 +18,18 @@ const all = (g: ReturnType<typeof matchRecipes>) => [...g.ready, ...g.almost, ..
 afterEach(() => setLang('en'));
 
 describe('bulk ingredient entry', () => {
-  it('"Chicken, salt, lime, paprika, rice" is five separate ingredients; chicken asks which cut', () => {
+  it('"Chicken, salt, lime, paprika, rice" is five ingredients, all added at once (chicken as breast, changeable)', () => {
     const r = recogniseAll('Chicken, salt, lime, paprika, rice');
-    expect(ids(r)).toEqual(['?chicken-breast', 'salt', 'lime', 'paprika', 'rice-white']);
+    expect(ids(r)).toEqual(['chicken-breast', 'salt', 'lime', 'paprika', 'rice-white']);
     const chicken = r[0];
-    expect(chicken.kind === 'ambiguous' && chicken.options).toEqual(['chicken-breast', 'chicken-thighs', 'chicken-legs', 'chicken-whole']);
+    expect(chicken.kind === 'recognised' && chicken.alternatives).toEqual(['chicken-breast', 'chicken-thighs', 'chicken-legs', 'chicken-whole']);
   });
   it('"Frango, sal, limão, páprica, arroz" gives the same ingredients in Portuguese', () => {
-    expect(ids(recogniseAll('Frango, sal, limão, páprica, arroz'))).toEqual(['?chicken-breast', 'salt', 'lime', 'paprika', 'rice-white']);
+    expect(ids(recogniseAll('Frango, sal, limão, páprica, arroz'))).toEqual(['chicken-breast', 'salt', 'lime', 'paprika', 'rice-white']);
+  });
+  it('only interchangeable families are defaulted; foods that differ still ask', () => {
+    expect(recognise('oil').kind).toBe('recognised');
+    for (const w of ['milk', 'yogurt', 'pepper', 'beef']) expect(recognise(w).kind).toBe('ambiguous');
   });
   it('mixed languages, semicolons, line breaks, case, accents and plurals', () => {
     expect(ids(recogniseAll('OVOS; Tomatoes\nbatatas\r\nlimões; Paprica; Basmati rice'))).toEqual(['eggs', 'tomatoes', 'potatoes-white', 'lime', 'paprika', 'rice-basmati']);

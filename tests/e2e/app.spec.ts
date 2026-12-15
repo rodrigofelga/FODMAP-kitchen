@@ -130,7 +130,7 @@ test('What Can I Cook? recommends from selected ingredients', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'What Can I Cook?', level: 1 })).toBeVisible();
   await page.getByRole('textbox', { name: 'Ingredients you have' }).fill('Eggs, Butter, Spinach, Tomatoes');
   await page.getByRole('button', { name: 'Add', exact: true }).click();
-  await page.getByRole('button', { name: 'Add 4 to my kitchen' }).click();
+  // No confirmation step: recognised ingredients go straight in and the recipes appear.
   await expect(page.getByRole('heading', { name: /Ready to cook/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Scrambled eggs with spinach and tomatoes' })).toBeVisible();
 });
@@ -142,21 +142,24 @@ test('What Can I Cook?: the iPhone example, bulk entry, review, results, planner
   await input.fill('Chicken, salt, lime, paprika, rice, xyzzy');
   await input.press('Enter');
   await expect(input).toHaveValue('');
-  const review = page.getByRole('region', { name: 'Check these ingredients' });
-  await expect(review.getByText('Which “Chicken”?')).toBeVisible();
-  await expect(review.getByText('“xyzzy” was not recognised.')).toBeVisible();
-  await expect(review.getByText('1 still needs your choice.', { exact: false })).toHaveCount(0);
-  await review.getByRole('button', { name: /Chicken breast/ }).click();
-  await expect(review.getByText('1 still needs your choice.')).toBeVisible();
-  await review.getByRole('button', { name: 'Add 5 to my kitchen' }).click();
+  // Everything recognised is in the kitchen at once and the recipes are already showing.
+  const chips = page.getByRole('list', { name: /My kitchen \(5\)/ });
+  for (const n of ['Chicken breast', 'Salt', 'Lime', 'Paprika', 'Rice (white)']) await expect(chips.getByRole('button', { name: `Remove ${n}`, exact: true })).toBeVisible();
+  await expect(page.getByText('0 ready to cook · 2 almost ready')).toBeVisible();
+  await expect(page.getByText('“Chicken” added as Chicken breast.', { exact: false })).toBeVisible();
+  // Changing the defaulted cut swaps it, then back.
+  await page.getByRole('button', { name: 'Change' }).click();
+  await page.getByRole('status').getByRole('button', { name: /Chicken thighs/ }).click();
+  await expect(chips.getByRole('button', { name: 'Remove Chicken thighs (plain)' })).toBeVisible();
+  await page.getByRole('button', { name: 'Change' }).click();
+  await page.getByRole('status').getByRole('button', { name: /Chicken breast/ }).click();
+  await expect(chips.getByRole('button', { name: 'Remove Chicken breast', exact: true })).toBeVisible();
   // The unrecognised word is kept for correction, never dropped.
+  const review = page.getByRole('region', { name: 'Needs your choice' });
   await expect(review.getByText('“xyzzy” was not recognised.')).toBeVisible();
   await review.getByRole('button', { name: 'Remove xyzzy' }).click();
   await expect(review).toHaveCount(0);
-
-  const chips = page.getByRole('list', { name: /My kitchen \(5\)/ });
-  for (const n of ['Chicken breast', 'Salt', 'Lime', 'Paprika', 'Rice (white)']) await expect(chips.getByRole('button', { name: `Remove ${n}`, exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Find recipes' }).click();
+  await expect(page.getByRole('button', { name: /^See \d+ recipes$/ })).toBeVisible();
   await expect(page.getByText('0 ready to cook · 2 almost ready')).toBeVisible();
   await expect(page.getByText('No recipe has everything yet. The closest ones are below.')).toBeVisible();
   const plate = page.locator('.kcard', { has: page.getByRole('link', { name: 'White rice, grilled chicken, carrots and spinach' }) });
@@ -340,11 +343,9 @@ test('Portuguese food guide, recipe page, planner and matcher', async ({ page })
   await expect(page.getByRole('heading', { name: 'O Que Posso Cozinhar?', level: 1 })).toBeVisible();
   await page.getByRole('textbox', { name: 'Ingredientes que você tem' }).fill('Frango, sal, limão, páprica, arroz');
   await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
-  const review = page.getByRole('region', { name: 'Confira estes ingredientes' });
-  await review.getByRole('button', { name: /Peito de frango/ }).click();
-  await review.getByRole('button', { name: 'Adicionar 5 à minha cozinha' }).click();
-  await page.getByRole('button', { name: 'Encontrar Receitas' }).click();
   await expect(page.getByRole('heading', { name: /Quase lá \(2\)/ })).toBeVisible();
+  await expect(page.getByText('“Frango” adicionado como Peito de frango.', { exact: false })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Ver \d+ receitas$/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Arroz branco com frango grelhado e legumes' })).toBeVisible();
 });
 

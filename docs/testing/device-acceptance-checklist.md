@@ -1,4 +1,4 @@
-# Device acceptance checklist (v1.1.3)
+# Device acceptance checklist (v1.1.4)
 
 Manual checks on real phones. **Nothing here counts as passed until it has been done on a physical device.** Automated browser tests (Playwright on desktop Edge, including a 375 × 812 "mobile" viewport) and text-only OCR fixtures do not replace these checks. In particular, a text fixture does not show how well OCR reads a real photograph.
 
@@ -6,7 +6,7 @@ Mark each cell ✅ pass, ❌ fail (with a note) or — not applicable. Record th
 
 | # | Check | iPhone Safari | iPhone PWA (Home Screen) | Android Chrome | Android PWA |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Settings shows version 1.1.3; an older installed app offers "Update" and keeps all data after updating | | | | |
+| 1 | Settings shows version 1.1.4; an older installed app offers "Update" and keeps all data after updating | | | | |
 | 1a | Home Screen app: after switching away and back (no reinstall), the "new version is ready" notice appears when a new version is live | | | | |
 | 1b | Settings → "Check for updates" says "You have the latest version" when up to date, or offers "Update" when a new version is waiting | | | | |
 | 2 | Barcode: camera opens with the rear lens, reads a real EAN-13/UPC-A, and the camera light goes off on close | | | | |
@@ -31,9 +31,9 @@ Mark each cell ✅ pass, ❌ fail (with a note) or — not applicable. Record th
 | 21 | Portuguese: switching the language translates the scanner, OCR and journal screens | | | | |
 | 22 | Scanner: a beer whose name says beer and whose list shows barley or malt is LIMIT (beer), with alcohol and carbonation tags | | | | |
 | 23 | Scanner: lactose-free milk or yogurt listing lactase is EAT when nothing else is high-FODMAP; regular milk is AVOID | | | | |
-| 24 | What Can I Cook?: typing "Chicken, salt, lime, paprika, rice" and tapping Add (or return) shows a review: choose the chicken cut, then "Add 5 to my kitchen"; the five chips appear and the field is cleared | | | | |
+| 24 | What Can I Cook?: typing "Chicken, salt, lime, paprika, rice" and tapping Add (or return) puts all five in the kitchen at once (chicken as Chicken breast, with "Change"), clears the field and scrolls to the recipes — no extra confirmation | | | | |
 | 25 | What Can I Cook?: the same in Portuguese ("Frango, sal, limão, páprica, arroz"), and pasting a list with line breaks | | | | |
-| 26 | What Can I Cook?: Find recipes scrolls to the results; "Almost ready" shows the chicken-and-rice plate missing carrots and spinach; Add to meal planner and Add missing to grocery list work | | | | |
+| 26 | What Can I Cook?: "See N recipes" scrolls to the results; "milk" asks regular or lactose-free and adds on tap; "Almost ready" shows the chicken-and-rice plate missing carrots and spinach; Add to meal planner and Add missing to grocery list work | | | | |
 | 27 | What Can I Cook?: typing "Rice" lists rice varieties first, vinegar once, and rice flour/noodles under "Related products" | | | | |
 | 28 | What Can I Cook?: the kitchen chips are still there after closing and reopening the Home Screen app, after an update, offline, and after switching language | | | | |
 

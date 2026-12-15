@@ -169,6 +169,13 @@ const GENERIC: Record<string, string | string[]> = {
   tomate: 'tomatoes',
 };
 
+/**
+ * Family words whose options are interchangeable in this app's recipes (every plain chicken cut stands in for
+ * another; the neutral cooking oils likewise). They go straight into the kitchen as the first option, which the
+ * user can change, instead of blocking on a question. Only when every option has the same Food Guide rating.
+ */
+const DEFAULTED = new Set(['chicken', 'frango', 'galinha', 'oil', 'cooking oil', 'oleo']);
+
 const keyOf = (s: string) =>
   normName(s)
     .replace(/[^a-z0-9 ]+/g, ' ')
@@ -196,7 +203,7 @@ function known(id: string): boolean {
 }
 
 export type Recognised =
-  | { input: string; kind: 'recognised'; id: string }
+  | { input: string; kind: 'recognised'; id: string; alternatives?: string[] }
   | { input: string; kind: 'ambiguous'; options: string[] }
   | { input: string; kind: 'unknown'; suggestions: string[] };
 
@@ -210,6 +217,8 @@ export function recognise(input: string): Recognised {
     if (typeof g === 'string' && known(g)) return { input: text, kind: 'recognised', id: kitchenId(g) };
     if (Array.isArray(g)) {
       const options = g.filter(known).map(kitchenId);
+      const sameRating = options.every((o) => rank(o) === rank(options[0]));
+      if (options.length && DEFAULTED.has(f) && sameRating) return { input: text, kind: 'recognised', id: options[0], alternatives: options };
       if (options.length) return { input: text, kind: 'ambiguous', options };
     }
   }

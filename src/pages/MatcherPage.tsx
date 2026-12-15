@@ -185,8 +185,13 @@ function Group({ id, title, body, items, initial }: { id: string; title: string;
 
 // ---------- Page ----------
 
-type Pending = Recognised & { key: number; chosen?: string };
+type Pending = Exclude<Recognised, { kind: 'recognised' }> & { key: number };
 let pendingKey = 0;
+/** What the last Add put in the kitchen, for the confirmation line (and to change a defaulted choice). */
+interface AddedNote {
+  ids: string[];
+  defaulted: { input: string; id: string; alternatives: string[] }[];
+}
 
 export function MatcherPage() {
   const { profile, updateProfile } = useStore();
@@ -217,39 +222,59 @@ export function MatcherPage() {
   const single = text.trim() && splitIngredients(text).length === 1 && !/[,;\n]/.test(text) ? text.trim() : '';
   const hits = useMemo(() => (single.length >= 2 ? searchIngredients(single, 10) : []), [single]);
 
+  const [addedNote, setAddedNote] = useState<AddedNote | null>(null);
+  const [changing, setChanging] = useState<string | null>(null);
+
+  const scrollToResults = () =>
+    requestAnimationFrame(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      resultsRef.current?.focus({ preventScroll: true });
+    });
+
+  /** Recognised ingredients go straight into the kitchen; only real questions and unknown words wait for the user. */
   const process = (raw: string) => {
     const found = recogniseAll(raw);
     if (!found.length) return;
-    // A single recognised ingredient goes straight in; anything else is shown for review first.
-    if (found.length === 1 && found[0].kind === 'recognised') {
-      addIds([found[0].id]);
-    } else {
-      setPending((prev) => [...prev.filter((x) => !found.some((f) => f.input.toLowerCase() === x.input.toLowerCase())), ...found.map((f) => ({ ...f, key: ++pendingKey }))]);
+    const ok = found.filter((f): f is Extract<Recognised, { kind: 'recognised' }> => f.kind === 'recognised');
+    const open = found.filter((f): f is Exclude<Recognised, { kind: 'recognised' }> => f.kind !== 'recognised');
+    if (ok.length) {
+      addIds(ok.map((f) => f.id));
+      setAddedNote({
+        ids: [...new Set(ok.map((f) => f.id))],
+        defaulted: ok.filter((f) => f.alternatives).map((f) => ({ input: f.input, id: f.id, alternatives: f.alternatives! })),
+      });
+      setChanging(null);
     }
+    setPending((prev) => [...prev.filter((x) => !found.some((f) => f.input.toLowerCase() === x.input.toLowerCase())), ...open.map((f) => ({ ...f, key: ++pendingKey }))]);
     setText('');
+    if (!open.length && ok.length) scrollToResults();
   };
 
-  const confirmable = pending.filter((p) => p.kind === 'recognised' || p.chosen);
-  const unresolved = pending.length - confirmable.length;
-  const confirm = () => {
-    addIds(confirmable.map((p) => (p.kind === 'recognised' ? p.id : p.chosen!)));
-    setPending((prev) => prev.filter((p) => !(p.kind === 'recognised' || p.chosen)));
-  };
   const drop = (key: number) => setPending((prev) => prev.filter((p) => p.key !== key));
-  const choose = (key: number, id: string) => setPending((prev) => prev.map((p) => (p.key === key ? { ...p, chosen: p.chosen === id ? undefined : id } : p)));
+  const choose = (key: number, id: string) => {
+    addIds([id]);
+    drop(key);
+  };
   const editPending = (p: Pending) => {
     drop(p.key);
     setText(p.input);
     inputRef.current?.focus();
   };
+  /** Swaps a defaulted choice ("Chicken" → breast) for another option. */
+  const swap = (from: string, to: string) => {
+    if (from !== to)
+      updateProfile((p) => {
+        const cur = p.pantrySelection.map(kitchenId).filter((x) => x !== from);
+        return { ...p, pantrySelection: [...new Set([...cur, to])] };
+      });
+    setAddedNote((n) => n && { ids: n.ids.map((x) => (x === from ? to : x)), defaulted: n.defaulted.map((d) => (d.id === from ? { ...d, id: to } : d)) });
+    setChanging(null);
+  };
 
   const find = () => {
     if (text.trim()) process(text);
-    if (confirmable.length && !unresolved) confirm();
-    requestAnimationFrame(() => {
-      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      resultsRef.current?.focus({ preventScroll: true });
-    });
+    else if (!kitchen.length) inputRef.current?.focus();
+    else scrollToResults();
   };
 
   const basicsNames = [...new Set(PANTRY_BASICS.map(name))].join(', ');
@@ -337,23 +362,42 @@ export function MatcherPage() {
           </div>
         )}
 
+        {addedNote && (
+          <div className="notice info" role="status" style={{ display: 'grid', gap: 6 }}>
+            <span>
+              <span aria-hidden="true">✓ </span>
+              {t.added(addedNote.ids.map(name).join(', '))}
+            </span>
+            {addedNote.defaulted.map((d) => (
+              <div key={d.input} style={{ display: 'grid', gap: 6 }}>
+                <span className="small">
+                  {t.countedAs(d.input, name(d.id))}{' '}
+                  <button type="button" className="btn small ghost" aria-expanded={changing === d.input} onClick={() => setChanging(changing === d.input ? null : d.input)}>
+                    {t.change}
+                  </button>
+                </span>
+                {changing === d.input && (
+                  <div className="pickgrid">
+                    {d.alternatives.map((id) => (
+                      <button key={id} type="button" className="pick" aria-pressed={d.id === id} onClick={() => swap(d.id, id)}>
+                        <Dot id={id} />
+                        {name(id)}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
         {pending.length > 0 && (
           <div className="notice info" role="region" aria-labelledby="review-h" style={{ display: 'grid', gap: 8 }}>
             <strong id="review-h">{t.reviewTitle}</strong>
+            <span className="small">{t.pendingNote}</span>
             <ul className="review" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
               {pending.map((p) => (
                 <li key={p.key} className="review-row">
-                  {p.kind === 'recognised' && (
-                    <div className="row">
-                      <span aria-hidden="true">✓</span>
-                      <span>
-                        <Dot id={p.id} /> <strong>{name(p.id)}</strong> <span className="small muted">({p.input}{selected.has(p.id) ? ` · ${t.already}` : ''})</span>
-                      </span>
-                      <button type="button" className="btn small ghost" aria-label={t.remove(name(p.id))} onClick={() => drop(p.key)}>
-                        ✕
-                      </button>
-                    </div>
-                  )}
                   {p.kind === 'ambiguous' && (
                     <div style={{ display: 'grid', gap: 6 }}>
                       <div className="row">
@@ -365,7 +409,7 @@ export function MatcherPage() {
                       </div>
                       <div className="pickgrid">
                         {p.options.map((id) => (
-                          <button key={id} type="button" className="pick" aria-pressed={p.chosen === id} onClick={() => choose(p.key, id)}>
+                          <button key={id} type="button" className="pick" onClick={() => choose(p.key, id)}>
                             <Dot id={id} />
                             {name(id)}
                           </button>
@@ -389,7 +433,7 @@ export function MatcherPage() {
                         <div className="pickgrid">
                           <span className="small muted">{t.didYouMean}</span>
                           {p.suggestions.map((id) => (
-                            <button key={id} type="button" className="pick" aria-pressed={p.chosen === id} onClick={() => choose(p.key, id)}>
+                            <button key={id} type="button" className="pick" onClick={() => choose(p.key, id)}>
                               <Dot id={id} />
                               {name(id)}
                             </button>
@@ -403,15 +447,6 @@ export function MatcherPage() {
                 </li>
               ))}
             </ul>
-            <div className="row">
-              <button type="button" className="btn primary small" disabled={!confirmable.length} onClick={confirm}>
-                {t.addConfirmed(confirmable.length)}
-              </button>
-              <button type="button" className="btn small ghost" onClick={() => setPending([])}>
-                {t.cancel}
-              </button>
-              {unresolved > 0 && <span className="small">{t.stillPending(unresolved)}</span>}
-            </div>
           </div>
         )}
 
@@ -468,7 +503,7 @@ export function MatcherPage() {
           </span>
         </label>
         <button type="button" className="btn primary" style={{ width: '100%' }} onClick={find}>
-          {t.find}
+          {kitchen.length && !text.trim() ? t.seeRecipes(total) : t.find}
         </button>
         <p className="small muted" style={{ margin: 0 }}>
           <span className="dot eat" style={{ display: 'inline-block' }} />
@@ -483,7 +518,7 @@ export function MatcherPage() {
       </section>
 
       <section className="section" aria-labelledby="results-h">
-        <h2 id="results-h" ref={resultsRef} tabIndex={-1} style={{ scrollMarginTop: 72 }}>
+        <h2 id="results-h" ref={resultsRef} tabIndex={-1} style={{ scrollMarginTop: 72, outline: 'none' }}>
           {t.step3}
         </h2>
         {kitchen.length === 0 ? (
@@ -496,10 +531,7 @@ export function MatcherPage() {
               <button
                 type="button"
                 className="btn small"
-                onClick={() => {
-                  setText(t.exampleText);
-                  inputRef.current?.focus();
-                }}
+                onClick={() => process(t.exampleText)}
               >
                 {t.tryExample}
               </button>

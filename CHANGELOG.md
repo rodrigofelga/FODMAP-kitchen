@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.4 — 2026-12-15
+
+### What Can I Cook? — one step instead of three
+From physical iPhone testing of 1.1.3: after tapping Add, nothing went into the kitchen until "Chicken" was answered and "Add N to my kitchen" was tapped, so no recipes appeared.
+- Recognised ingredients go straight into your kitchen when you tap Add (or return), and the screen scrolls to the recipes. A line confirms what was added.
+- "Chicken"/"Frango" and "oil"/"óleo" no longer stop to ask: they are added as chicken breast or olive oil, and any plain cut or neutral oil already counts in recipes. "Change" swaps the choice. This only happens when every option has the same Food Guide rating.
+- Words whose options are different foods (milk, yogurt, pepper, beef) still ask under "Needs your choice", and tapping an option adds it at once. Unrecognised words stay there with suggestions, as before.
+- The button below your kitchen shows how many recipes were found ("See 24 recipes"). "Try this example" now adds the example straight away.
+
+
 ## 1.1.3 — 2026-12-14
 
 ### What Can I Cook? (was Ingredient Matcher)
