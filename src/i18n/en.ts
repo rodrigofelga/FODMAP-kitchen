@@ -247,6 +247,11 @@ export const en = {
   },
   detail: {
     allRecipes: '← All recipes',
+    share: 'Share',
+    shareLabel: (title: string) => `Share the recipe ${title}`,
+    shareText: (title: string) => `${title} — a recipe from My FODMAP Kitchen`,
+    linkCopied: 'Link copied. Paste it into a message to share this recipe.',
+    shareFailed: 'Could not share. The link is: ',
     photoExact: 'Photo of this dish',
     photoRepresentative: 'Representative photo — a similar dish, not this exact recipe',
     ownerSupplied: 'Supplied by the app owner.',

@@ -5,6 +5,8 @@ import { analyzeRecipe, dietLabels, evaluateRecipe } from '../lib/analysis';
 import { formatAmount } from '../lib/ingredients';
 import { imageFor } from '../lib/images';
 import { useStore } from '../lib/store';
+import { IconShare } from '../components/Icons';
+import { recipeUrl, shareRecipe } from '../lib/share';
 import { FavButton, RecipeImage, StatusBadge, VerdictBadge } from '../components/RecipeBits';
 import { NotFoundPage } from './NotFoundPage';
 import { useI18n } from '../i18n/context';
@@ -17,6 +19,7 @@ export function RecipeDetailPage() {
   const { m } = useI18n();
   const d = m.detail;
   const [servings, setServings] = useState(recipe?.servings ?? 1);
+  const [shareMsg, setShareMsg] = useState<string | null>(null);
   if (!recipe) return <NotFoundPage />;
 
   const analysis = analyzeRecipe(recipe);
@@ -31,9 +34,27 @@ export function RecipeDetailPage() {
 
   return (
     <article>
-      <p className="small no-print">
-        <Link to="/recipes">{d.allRecipes}</Link>
-      </p>
+      <div className="detail-top no-print">
+        <Link to="/recipes" className="small">
+          {d.allRecipes}
+        </Link>
+        <button
+          type="button"
+          className="btn small"
+          aria-label={d.shareLabel(title)}
+          onClick={async () => {
+            const r = await shareRecipe(recipe.id, title, d.shareText(title));
+            setShareMsg(r === 'copied' ? d.linkCopied : r === 'failed' ? d.shareFailed + recipeUrl(recipe.id) : null);
+          }}
+        >
+          <IconShare width={18} height={18} aria-hidden="true" /> {d.share}
+        </button>
+      </div>
+      {shareMsg && (
+        <p className="small notice info no-print" role="status" data-testid="share-msg" style={{ wordBreak: 'break-all' }}>
+          {shareMsg}
+        </p>
+      )}
       <div className="detail-grid">
         <div>
           <div className="detail-hero" style={{ position: 'relative' }}>

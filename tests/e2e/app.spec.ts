@@ -516,3 +516,48 @@ test('photo labels stay on one line at iPhone width, in both languages (v1.1.5)'
   await page.goto('/recipes/prato-feito-frango-grelhado');
   await expect(page.locator('img[src*="prato-feito-frango-grelhado"]').first()).toHaveAttribute('alt', /grilled chicken breast with seasoned rice/);
 });
+
+test('every recipe page has a Share button: share sheet, copy-link fallback, and the link opens the recipe (v1.1.6)', async ({ page, browser, baseURL }) => {
+  // Share sheet available (iPhone, Home Screen app): it receives the recipe title and public link only.
+  await page.addInitScript(() => {
+    (window as unknown as { __shared: unknown[] }).__shared = [];
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async (d: unknown) => void (window as unknown as { __shared: unknown[] }).__shared.push(d),
+    });
+  });
+  await page.goto('/recipes/bolo-de-fuba');
+  await page.getByRole('button', { name: 'Share the recipe Brazilian cornmeal cake' }).click();
+  const shared = (await page.evaluate(() => (window as unknown as { __shared: unknown[] }).__shared)) as { title: string; text: string; url: string }[];
+  expect(shared).toHaveLength(1);
+  expect(shared[0].url).toBe(new URL('/recipes/bolo-de-fuba', page.url()).href);
+  expect(shared[0].title).toBe('Brazilian cornmeal cake');
+  expect(Object.keys(shared[0]).sort()).toEqual(['text', 'title', 'url']);
+  expect(shared[0].text).toBe('Brazilian cornmeal cake — a recipe from My FODMAP Kitchen');
+  await expect(page.getByTestId('share-msg')).toHaveCount(0);
+
+  // No share sheet: the link is copied instead.
+  const ctx = await browser.newContext({ baseURL });
+  const p2 = await ctx.newPage();
+  await p2.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (t: string) => void ((window as unknown as { __copied: string }).__copied = t) },
+    });
+  });
+  await p2.goto('/recipes/prato-feito-frango-grelhado');
+  await p2.getByRole('button', { name: /^Share the recipe/ }).click();
+  await expect(p2.getByTestId('share-msg')).toContainText('Link copied');
+  const copied = await p2.evaluate(() => (window as unknown as { __copied: string }).__copied);
+  expect(copied).toBe(new URL('/recipes/prato-feito-frango-grelhado', p2.url()).href);
+
+  // Someone opening the link lands straight on the recipe; Portuguese label too.
+  const p3 = await ctx.newPage();
+  await p3.goto(copied);
+  await expect(p3.getByRole('heading', { level: 1 })).toBeVisible();
+  await p3.evaluate(() => localStorage.setItem('fodmap-kitchen:lang', 'pt-BR'));
+  await p3.reload();
+  await expect(p3.getByRole('button', { name: /^Compartilhar a receita/ })).toBeVisible();
+  await ctx.close();
+});

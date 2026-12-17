@@ -241,6 +241,11 @@ export const ptBR: Messages = {
   },
   detail: {
     allRecipes: '← Todas as receitas',
+    share: 'Compartilhar',
+    shareLabel: (title: string) => `Compartilhar a receita ${title}`,
+    shareText: (title: string) => `${title} — uma receita do My FODMAP Kitchen`,
+    linkCopied: 'Link copiado. Cole numa mensagem para compartilhar esta receita.',
+    shareFailed: 'Não foi possível compartilhar. O link é: ',
     photoExact: 'Foto deste prato',
     photoRepresentative: 'Foto ilustrativa — um prato parecido, não exatamente esta receita',
     ownerSupplied: 'Enviada pelo dono do app.',

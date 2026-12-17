@@ -72,5 +72,27 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
+/** The public link to a recipe page. Carries only the recipe id: no profile, kitchen or health data. */
+export function recipeUrl(id: string, origin: string = location.origin): string {
+  return `${origin}/recipes/${encodeURIComponent(id)}`;
+}
+
+export type RecipeShareResult = ShareResult | 'copied';
+
+/** System share sheet where available (iPhone, Android, Home Screen app), otherwise copy the link. */
+export async function shareRecipe(id: string, title: string, text: string): Promise<RecipeShareResult> {
+  const url = recipeUrl(id);
+  if (canShareNatively()) {
+    try {
+      await navigator.share({ title, text, url });
+      return 'shared';
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
+      // Fall through to copying the link.
+    }
+  }
+  return (await copyText(url)) ? 'copied' : 'failed';
+}
+
 export const whatsappUrl = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
 export const mailtoUrl = (subject: string, text: string) => `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;

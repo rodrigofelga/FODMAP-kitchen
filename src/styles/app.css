@@ -686,6 +686,14 @@ main {
   height: 22px;
 }
 
+.detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
 /* ───────── Food guide ───────── */
 .food-group {
   margin-bottom: 20px;
