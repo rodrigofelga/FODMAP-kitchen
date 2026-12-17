@@ -7,6 +7,7 @@ From iPhone use of 1.1.5: in the Home Screen app there is no address bar, so the
 - Every recipe page, including adapted recipes, has a **Share** button at the top (beside "All recipes"). It opens the phone's share sheet (Messages, WhatsApp, Mail…) with the recipe name and its link. Where there is no share sheet (most desktop browsers) the link is copied instead, with a confirmation.
 - Only the recipe name and link are shared. Nothing from your kitchen, favourites, settings, scanner or symptom journal is included. Whoever opens the link sees the recipe in their own language and with their own settings.
 - English and Brazilian Portuguese ("Compartilhar").
+- Released: commit c9bffac, Cloudflare version d505f5e4-fac5-4f60-8fd8-30a1b02f57b3. Rollback to 1.1.5: `npx wrangler rollback 04e733bf-59cd-4d4a-8525-dd56253cb042`.
 
 ## 1.1.5 — 2026-12-15
 
