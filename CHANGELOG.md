@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.7 — 2026-12-17
+
+### Shared recipe links show the recipe photo
+From iPhone testing of 1.1.6: a recipe shared on WhatsApp showed the app logo and the app's general description instead of the dish.
+- Recipe links now carry that recipe's link-preview (Open Graph) tags: its photo, its name and its description. The Worker adds them only for `/recipes/<id>` pages; every other page is served exactly as before, and the app itself is unchanged.
+- Links shared from the Portuguese app end in `?l=pt-BR`, so the preview is in Portuguese. The app ignores it: whoever opens the link keeps their own language.
+- Adapted recipes use their original recipe's photo. Recipes without a matching photo keep the app logo.
+- Previews use a JPEG copy of each recipe photo (81 files, 960 × 720, uncropped, 164 KB at most; `npm run share-images`), because not every app shows WebP previews. They are not added to the offline cache.
+- WhatsApp remembers a preview per link, so a link already sent before this update may keep showing the logo.
+
 ## 1.1.6 — 2026-12-16
 
 ### Share a recipe

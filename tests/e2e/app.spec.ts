@@ -561,3 +561,26 @@ test('every recipe page has a Share button: share sheet, copy-link fallback, and
   await expect(p3.getByRole('button', { name: /^Compartilhar a receita/ })).toBeVisible();
   await ctx.close();
 });
+
+test('shared recipe links carry that recipe\'s photo and title for link previews (v1.1.7)', async ({ request, page }) => {
+  // What WhatsApp / Messages fetch: the raw page, without running the app.
+  const res = await request.get('/recipes/bolo-de-fuba?l=pt-BR');
+  expect(res.status()).toBe(200);
+  const html = await res.text();
+  const og = (p: string) => html.match(new RegExp(`<meta property="${p}" content="([^"]*)"`))?.[1];
+  expect(og('og:title')).toBe('Bolo de fubá — My FODMAP Kitchen');
+  expect(og('og:image')).toMatch(/\/images\/share\/bolo-de-fuba\.jpg$/);
+  expect(html).toContain('<title>Bolo de fubá — My FODMAP Kitchen</title>');
+  const img = await request.get(new URL(og('og:image')!).pathname);
+  expect(img.status()).toBe(200);
+  expect(img.headers()['content-type']).toBe('image/jpeg');
+  expect((await request.get('/recipes/bolo-de-fuba')).ok()).toBe(true);
+  expect(await (await request.get('/recipes/bolo-de-fuba')).text()).toContain('content="Brazilian cornmeal cake — My FODMAP Kitchen"');
+  // Pages that are not recipes keep the plain app page.
+  expect(await (await request.get('/recipes/not-a-recipe')).text()).not.toContain('og:image');
+  expect(await (await request.get('/')).text()).not.toContain('og:image');
+
+  // The app still opens the recipe, in the reader's own language (English by default), from a link with ?l=pt-BR.
+  await page.goto('/recipes/bolo-de-fuba?l=pt-BR');
+  await expect(page.getByRole('heading', { level: 1, name: 'Brazilian cornmeal cake' })).toBeVisible();
+});

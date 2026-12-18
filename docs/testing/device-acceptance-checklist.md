@@ -1,4 +1,4 @@
-# Device acceptance checklist (v1.1.6)
+# Device acceptance checklist (v1.1.7)
 
 Manual checks on real phones. **Nothing here counts as passed until it has been done on a physical device.** Automated browser tests (Playwright on desktop Edge, including a 375 × 812 "mobile" viewport) and text-only OCR fixtures do not replace these checks. In particular, a text fixture does not show how well OCR reads a real photograph.
 
@@ -45,6 +45,7 @@ Mark each cell ✅ pass, ❌ fail (with a note) or — not applicable. Record th
 | 35 | The chicken-and-rice plate shows the new photo (sliced grilled chicken with rice and parsley on a dark plate), not the laptop/desk photo | | | | |
 | 36 | No photo label ("Similar dish" / "Ilustrativa", "Representative photo" / "Foto ilustrativa") breaks across lines on the iPhone, on Recipes and on What Can I Cook? | | | | |
 | 37 | **v1.1.6** Open any recipe (for example Brazilian cornmeal cake) in the Home Screen app and tap **Share** (top right, beside "All recipes"): the share sheet opens with the recipe name and link. Send it to yourself (Messages or WhatsApp); opening the link shows that recipe. Closing the sheet without choosing does nothing | | | | |
+| 38 | **v1.1.7** Share a recipe (for example Brazilian cornmeal cake) to WhatsApp from the Portuguese app: before sending, the preview shows the cake photo and "Bolo de fubá — My FODMAP Kitchen", not the app logo. From the English app it shows "Brazilian cornmeal cake". Opening the link shows the recipe in your own language | | | | |
 
 ## Results
 

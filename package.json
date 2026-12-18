@@ -1,7 +1,7 @@
 {
   "name": "fodmap-kitchen",
   "private": true,
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "My FODMAP Kitchen — a mobile-first, offline-capable low-FODMAP food guide, recipe library and meal planner.",
   "type": "module",
   "engines": {
@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
-    "images": "node scripts/fetch-images.mjs",
+    "images": "node scripts/fetch-images.mjs && node scripts/make-share-images.mjs",
+    "share-images": "node scripts/make-share-images.mjs",
     "icons": "node scripts/make-icons.mjs",
     "deploy": "npm run check && wrangler deploy"
   },

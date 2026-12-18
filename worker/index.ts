@@ -17,6 +17,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { handleProducts } from './products';
+import { previewTags, recipePreview, type RecipePreview } from './recipePreview';
 import { applyOp, sanitizeDoc, sanitizeOp, type ListDoc, type ListOp } from '../src/lib/listModel';
 
 const MAX_BODY = 256 * 1024;
@@ -61,9 +62,27 @@ async function readJson(req: Request): Promise<unknown> {
 
 const LIST_ID = /^[A-Za-z0-9_-]{22}$/;
 
+/** The app page with this recipe's preview tags, title and description. */
+async function recipePage(req: Request, assets: Fetcher, p: RecipePreview): Promise<Response> {
+  const page = await assets.fetch(new Request(new URL('/', req.url), { headers: req.headers }));
+  if (!page.ok || !(page.headers.get('content-type') ?? '').includes('text/html')) return page;
+  const res = new HTMLRewriter()
+    .on('title', { element: (e) => void e.setInnerContent(p.title) })
+    .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', p.description) })
+    .on('head', { element: (e) => void e.append(previewTags(p), { html: true }) })
+    .transform(page);
+  const headers = new Headers(res.headers);
+  headers.set('cache-control', 'no-cache');
+  return new Response(res.body, { status: 200, headers });
+}
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/recipes/') && (req.method === 'GET' || req.method === 'HEAD')) {
+      const preview = recipePreview(url);
+      return preview ? recipePage(req, env.ASSETS, preview) : env.ASSETS.fetch(req);
+    }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (url.pathname.startsWith('/api/products/')) {
       // One reserved instance of the existing Durable Object namespace keeps the provider quota

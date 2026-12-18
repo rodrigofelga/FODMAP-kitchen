@@ -1,4 +1,5 @@
 import { messages } from '../i18n/content';
+import { getLang, type Lang } from '../i18n/core';
 import { listAsText } from './grocery';
 import type { ListDoc } from './listModel';
 import { buildListPdf, pdfFileName } from './pdf';
@@ -72,9 +73,13 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** The public link to a recipe page. Carries only the recipe id: no profile, kitchen or health data. */
-export function recipeUrl(id: string, origin: string = location.origin): string {
-  return `${origin}/recipes/${encodeURIComponent(id)}`;
+/**
+ * The public link to a recipe page. Carries only the recipe id and, in Portuguese, `?l=pt-BR` so the
+ * link preview (WhatsApp, Messages…) is in the sharer's language. No profile, kitchen or health data.
+ * The app ignores `l`: whoever opens the link keeps their own language.
+ */
+export function recipeUrl(id: string, origin: string = location.origin, lang: Lang = getLang()): string {
+  return `${origin}/recipes/${encodeURIComponent(id)}${lang === 'pt-BR' ? '?l=pt-BR' : ''}`;
 }
 
 export type RecipeShareResult = ShareResult | 'copied';
