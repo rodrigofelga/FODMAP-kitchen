@@ -9,6 +9,7 @@ From iPhone testing of 1.1.6: a recipe shared on WhatsApp showed the app logo an
 - Adapted recipes use their original recipe's photo. Recipes without a matching photo keep the app logo.
 - Previews use a JPEG copy of each recipe photo (81 files, 960 × 720, uncropped, 164 KB at most; `npm run share-images`), because not every app shows WebP previews. They are not added to the offline cache.
 - WhatsApp remembers a preview per link, so a link already sent before this update may keep showing the logo.
+- Released: commit 43994ca, Cloudflare version ce276f93-e565-4e3f-8cba-e2f35c148924. Rollback to 1.1.6: `npx wrangler rollback d505f5e4-fac5-4f60-8fd8-30a1b02f57b3`.
 
 ## 1.1.6 — 2026-12-16
 
